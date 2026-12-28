@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Gym</title>
+<meta name="theme-color" id="meta-theme-color" content="#090a0d">
+<meta name="color-scheme" id="meta-color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" id="meta-apple-status" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../ortak/ikon-192.png">
+<link rel="apple-touch-icon" href="../ortak/ikon-180.png">
+<script src="js/tema-erken.js"></script>
+<link rel="stylesheet" href="css/gym.css">
+<link rel="stylesheet" href="css/telefon.css">
+<script type="module" src="js/uygulama.js"></script>
+</head>
+<body>
+
+<div id="app-screen">
+  <header>
+    <div class="header-top">
+      <div class="brand-row" data-is="ana" title="Gym ana ekranı">
+        <div class="brand-mark">T</div>
+        <h1>TRAK <span>FITNESS</span></h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-elegance-btn icon-only" data-is="ayarlar" title="Tema & Ayarlar" aria-label="Ayarlar">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+        <button class="icon-elegance-btn icon-only" id="theme-toggle-btn" data-is="tema" title="Koyu/Açık Tema" aria-label="Temayı Değiştir">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"></main>
+  <footer>Trak Fitness altyapısıyla · Kayıtların yalnız bu telefonda durur, ara sıra yedek al.</footer>
+  <nav id="gym-menu" aria-label="Gym sayfaları">
+    <a href="../" aria-label="Ana ekrana dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>Ana</a>
+    <button type="button" data-ekran="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
+    <button type="button" data-ekran="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Program</button>
+    <button type="button" data-ekran="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="m8 14 3.5-4 3 2.5L20 7"/></svg>Geçmiş</button>
+    <button type="button" data-ekran="7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Koç</button>
+  </nav>
+</div>
+
+<div id="workout-mode-screen" style="display: none;">
+  <header class="wm-top">
+    <div class="wm-brand-group">
+      <div class="wm-brand-mark">T</div>
+      <div class="wm-brand-copy">
+        <div class="wm-brand-kicker">TRAK FITNESS <span> / SESSION MODE</span></div>
+        <strong id="wm-session-title">Antrenman</strong>
+        <small id="wm-session-subtitle">Odaklan · Setini tamamla · Gelişimini kaydet</small>
+      </div>
+    </div>
+    <div class="wm-top-right">
+      <div class="wm-global-timer-container">
+        <div class="wm-global-label"><i></i> TOPLAM SÜRE</div>
+        <div class="wm-global-timer" id="wm-global-timer">00:00</div>
+      </div>
+      <div class="wm-top-actions">
+        <button class="wm-wake-btn" id="wm-wake-lock" data-is="ekran" title="Ekranı açık tut" aria-label="Ekranı açık tut" aria-pressed="false"><span class="wm-wake-icon" aria-hidden="true">◉</span><span class="wm-wake-label">Ekranı açık tut</span></button>
+        <button class="wm-end-btn" id="wm-end-btn" data-is="bitir"><span>Bitir & Kaydet</span><b>↗︎</b></button>
+      </div>
+    </div>
+  </header>
+  <div class="wm-mini-timer" id="wm-mini-timer"><span>Aktif hareket</span><strong>Hazır</strong><button data-is="sure-eksi" aria-label="15 saniye azalt">−15</button><button data-is="sure-arti" aria-label="15 saniye artır">+15</button></div>
+  <div class="wm-carousel" id="wm-carousel-container">
+    <div class="wm-track" id="wm-track"></div>
+    <aside class="wm-side-panel" id="wm-side-panel">
+      <div class="wm-side-heading"><div><span>SESSION FLOW</span><strong>Bugünkü akış</strong></div><b id="wm-queue-summary">0 / 0</b></div>
+      <div class="wm-queue-list" id="wm-queue"></div>
+      <div class="wm-side-foot"><span class="wm-side-foot-dot"></span> Tamamladığın setler otomatik kaydedilir.</div>
+    </aside>
+  </div>
+  <div class="wm-progress-container">
+    <div class="wm-progress-heading"><span>OTURUM İLERLEMESİ</span><b id="wm-progress-detail">0 / 0 SET</b></div>
+    <div class="wm-progress-bar-bg"><div class="wm-progress-bar-fill" id="wm-progress-fill"></div></div>
+    <div class="wm-progress-text" id="wm-progress-text">İlerleme: %0</div>
+  </div>
+</div>
+
+<!-- GÖRSEL ARAMA MODALI -->
+<div id="ex-modal" class="ex-modal">
+  <div class="ex-modal-content">
+    <div class="ex-modal-header">
+      <h3 id="ex-modal-title" style="margin:0; font-family:'Barlow Condensed'; font-size:20px; color:var(--accent);">Görsel Arama</h3>
+      <button class="ex-modal-close" data-is="gorsel-kapat">✕</button>
+    </div>
+    <div class="ex-modal-body">
+      <iframe id="ex-modal-iframe" src="" frameborder="0"></iframe>
+    </div>
+    <div class="ex-modal-footer">
+      <button class="ex-modal-btn" data-is="gorsel-ac">Yüklenmezse Tarayıcıda Aç</button>
+    </div>
+  </div>
+</div>
+
+<!-- YARIM KALAN ANTRENMAN KURTARMA -->
+<div id="recovery-modal" class="ex-modal">
+  <div class="ex-modal-content" style="height:auto; max-width:350px; text-align:center; padding:24px;">
+    <h3 style="margin:0 0 10px 0; color:var(--accent); font-family:'Barlow Condensed'; font-size:24px; text-transform:uppercase;">Yarım Kalan Antrenman</h3>
+    <p style="font-size:13.5px; color:var(--text-dim); margin-bottom:20px; line-height:1.5;">Devam etmekte olan bir antrenman algılandı. Kaldığınız yerden devam etmek ister misiniz?</p>
+    <div style="display:flex; gap:10px;">
+      <button class="ex-modal-btn" style="flex:1;" data-is="yarim-sil">İptal Et</button>
+      <button class="ex-modal-btn" style="flex:1; background:var(--accent-grad); color:var(--btn-text); border:none;" data-is="yarim-surdur">Devam Et</button>
+    </div>
+  </div>
+</div>
+
+<!-- ONAY MODALI -->
+<dialog id="confirm-modal" class="ex-modal" aria-labelledby="confirm-modal-title">
+  <div class="ex-modal-content" style="height:auto; max-width:370px; text-align:center; padding:24px;">
+    <h3 id="confirm-modal-title" style="margin:0 0 10px 0; color:var(--accent); font-family:'Barlow Condensed'; font-size:23px; text-transform:uppercase;">Onay</h3>
+    <p id="confirm-modal-text" style="font-size:13.5px; color:var(--text-dim); margin-bottom:16px; line-height:1.5;"></p>
+    <textarea id="confirm-modal-note" class="session-note-box" placeholder="Antrenman notu (opsiyonel)..." style="display:none; margin-top:0; margin-bottom:16px; text-align:left;"></textarea>
+    <div style="display:flex; gap:10px;">
+      <button class="ex-modal-btn" style="flex:1;" data-is="vazgec">Vazgeç</button>
+      <button class="ex-modal-btn" id="confirm-modal-ok" style="flex:1; background:var(--accent-grad); color:var(--btn-text); border:none;">Onayla</button>
+    </div>
+  </div>
+</dialog>
+
+<input type="file" id="import-json-input" accept="application/json" style="display:none;" />
+<div id="global-toast" role="status" popover="manual"></div>
+</body>
+</html>

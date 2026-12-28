@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+// Ekran modülleri yüklenirken tarayıcı ister; burada yalnız hesaplar denenir
+const hic = () => ({}), dugum = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : dugum), apply: () => dugum, set: () => true });
+Object.assign(globalThis, { localStorage: { getItem: () => null, setItem: hic, removeItem: hic }, sessionStorage: { getItem: () => null, setItem: hic, removeItem: hic }, document: { getElementById: () => dugum, addEventListener: hic, querySelector: () => null }, window: { addEventListener: hic, matchMedia: () => ({ matches: false }) }, history: {} });
+const { S } = await import('../gym/js/durum.js'), I = await import('../gym/js/istatistik.js');
+const seans = (gun, exercises) => ({ id: `${gun}`, created_at: new Date(Date.now() - gun * 864e5).toISOString(), workout_data: { exercises } });
+const kur = (liste) => { S.gecmis = liste; S.surum++; };
+
+test('ısınma setleri sayılmaz, vücut ağırlığı setleri sayılır', () => {
+  assert.equal(I.calismaSeti({ setDetails: [{ w: 20, r: 8, type: 'W' }, { w: 60, r: 8, type: 'N' }, { w: 0, r: 12, type: 'N' }] }), 2);
+  assert.equal(I.calismaSeti({ setDetails: [{ w: 0, r: 0, type: 'N' }] }), 0); assert.equal(I.calismaSeti({ sets: '3' }), 3);
+  assert.equal(I.hareketHacmi({ setDetails: [{ w: 20, r: 8, type: 'W' }, { w: 60, r: 10, type: 'N' }] }), 600);
+});
+test('1RM Epley ile, rekorlar en iyi seansa göre', () => {
+  assert.equal(I.calcEstimated1RM(100, 1), 100); assert.equal(Math.round(I.calcEstimated1RM(100, 10)), 133);
+  kur([seans(1, [{ name: 'Barbell Squat', sets: 1, setDetails: [{ w: 100, r: 5, type: 'N' }] }]), seans(8, [{ name: 'barbell  squat', sets: 1, setDetails: [{ w: 110, r: 1, type: 'N' }] }])]);
+  const k = I.getExerciseHistoryStats('Barbell Squat'); assert.deepEqual([k.series.length, k.bestWeight, k.best1RM, k.last.weight], [2, 110, 116.7, 100]);
+  assert.equal(I.getAllPRMap().length, 1); assert.equal(I.getExerciseHistoryStats('yok').last, null);
+});
+test('kas hacminde ana kas 1, yardımcı kas yarım sayılır', () => {
+  kur([seans(1, [{ name: 'Barbell Bench Press', sets: 4, setDetails: Array(4).fill({ w: 60, r: 8, type: 'N' }) }])]);
+  const v = I.aggregateMuscleVolume(7); assert.deepEqual([v.sets.gogus, v.sets.triceps, v.frequency.gogus], [4, 2, 1]);
+});
+test('önbellek geçmiş değişince yenilenir, haftalık seri boş haftada kopar', () => {
+  kur([seans(0, [{ name: 'A', weight: 10, sets: 1 }]), seans(7, [{ name: 'A', weight: 10, sets: 1 }]), seans(28, [{ name: 'A', weight: 10, sets: 1 }])]);
+  assert.equal(I.getExerciseHistoryStats('A').series.length, 3); assert.equal(I.getDashboardStats().streakWeeks, 2);
+  kur([]); assert.equal(I.getExerciseHistoryStats('A').series.length, 0);
+});

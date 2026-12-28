@@ -1,0 +1,58 @@
+@font-face{font-family:Fredoka;src:url(../food/yazi/fredoka-tr-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../food/yazi/fredoka-tr-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(../gym/yazi/barlow-800.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-011D,U+0120-012F,U+0131-015D,U+0160-FFFF}
+@font-face{font-family:Barlow;src:url(../gym/yazi/barlow-800-tr.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:#0B0D11;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.35 Fredoka,ui-rounded,system-ui,sans-serif;color:#3B2130;-webkit-tap-highlight-color:transparent}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Ekran ikiye bölünür: üst yarı Gym, alt yarı Food */
+main{display:grid;grid-template-rows:1fr 1fr;min-height:100dvh}
+.yari{--ic:24px;position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:var(--ic);text-decoration:none;color:inherit;min-height:330px;touch-action:manipulation}
+.gym{background:#0B0D11;color:#F3F5F8;padding-top:calc(var(--ic) + env(safe-area-inset-top))}
+.food{background:#FFD25A;padding-bottom:calc(var(--ic) + env(safe-area-inset-bottom))}
+.ad{line-height:.9}
+.gym .ad{font:800 5.5rem/.8 Barlow,"Arial Narrow",sans-serif;text-transform:uppercase;color:#C6F432;padding-top:.06em}
+.food .ad{font-size:4.75rem;font-weight:700;letter-spacing:-.02em}
+.durum{position:relative;z-index:1;display:grid;gap:2px;margin-top:16px;max-width:24ch}
+.durum b{font-size:1.375rem;line-height:1.2;text-wrap:balance}
+.gym .durum span{color:#A9B2C0}
+.food .durum span{color:#6B4A3A}
+.resim{position:absolute;user-select:none;-webkit-user-drag:none;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.gym .resim{right:-26px;bottom:-14px;width:min(52vw,250px);rotate:-8deg}
+.food .resim{right:-18px;bottom:calc(10px + env(safe-area-inset-bottom));width:min(56vw,270px)}
+.yari:active .resim{transform:scale(1.07)}
+:focus-visible{outline:3px solid #2A86DB;outline-offset:-5px}
+
+.hafta{position:relative;z-index:1;display:flex;gap:6px;margin-top:auto}
+.hafta span{display:grid;justify-items:center;gap:5px;font-size:.75rem;color:#A9B2C0}
+.hafta i{width:14px;height:34px;border-radius:7px;background:#232833}
+.hafta i.dolu{background:#C6F432}
+.hafta i.bugun:not(.dolu){box-shadow:inset 0 0 0 2px #C6F432}
+.olcekler{position:relative;z-index:1;display:grid;gap:10px;margin-top:auto;width:38%;max-width:220px;font-size:.9375rem}
+.olcekler span{display:grid;gap:4px}
+.olcekler i{height:9px;border-radius:9px;background:rgb(59 33 48/.16);overflow:hidden}
+.olcekler svg{display:block;width:100%;height:100%}
+.olcekler .protein{fill:#E94B35}.olcekler .su{fill:#2A86DB}
+
+.kose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#1B1F29;color:#F3F5F8;display:grid;place-items:center;cursor:pointer}
+.kose svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;border-radius:28px;padding:24px;width:min(calc(100% - 32px),400px);margin:auto;color:inherit;background:#fff}
+dialog::backdrop{background:rgb(11 13 17/.6)}
+dialog h2{font-size:1.5rem}
+dialog p{margin:8px 0 18px}
+.dizi{display:grid;gap:10px}
+.dizi button{font:700 1.0625rem Fredoka,sans-serif;color:inherit;border:0;border-radius:18px;min-height:52px;background:#EDE6F0;cursor:pointer}
+.dizi .ana{background:#E94B35;color:#fff}
+.dizi .sade{background:none;color:#755F6B}
+
+/* Yatay ve geniş ekranda yan yana */
+@media(min-width:760px),(orientation:landscape){
+  main{grid-template:1fr/1fr 1fr}
+  .yari{--ic:clamp(24px,4vw,56px)}
+  .gym .resim,.food .resim{width:min(34vw,46vh,430px)}
+}
+@media(max-height:680px) and (max-width:759px){.yari{min-height:300px}.gym .ad{font-size:4.5rem}.food .ad{font-size:4rem}.durum{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.resim{transition:none}}

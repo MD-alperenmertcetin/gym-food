@@ -1,0 +1,2 @@
+{ "name": "Gym ve Food", "short_name": "Gym Food", "lang": "tr", "start_url": "./", "scope": "./", "id": "./", "display": "standalone", "orientation": "portrait", "background_color": "#0B0D11", "theme_color": "#0B0D11",
+  "icons": [ { "src": "ortak/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }, { "src": "ortak/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }, { "src": "ortak/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }
