@@ -11,6 +11,7 @@ import { renderExerciseLibrary, renderVersionManager } from './programaraclari.j
 import { programPaylas } from './paylas.js';
 import { createPageTopNav, openSpecificProgram, openWorkoutListsMenu, renderView, sayfayaGit } from './gezinti.js';
 import { kurulumKarti } from './kurulum.js';
+import { bagSinifi, bolgeliMi, bolgeyeGore } from './sirala.js';
 import { getProgramList, taslagiAc, taslakDolu } from './olusturucu.js';
 import { pencereAc } from './pencere.js';
 import { PENCIL_SVG, clearPageIntervals, escapeHtml, openImageModal, showAppToast, showConfirmModal } from './ortak.js';
@@ -156,11 +157,12 @@ function gunEkrani(day, main) {
   liste.className = 'bolum';
   day.exercises.forEach((ex, i) => {
     const d = document.createElement('details'), kg = getWeight(day.id, i, ex, ex.start || 0), g = getExerciseHistoryStats(ex.name), not = getExNote(day.id, i, ex);
-    d.className = 'acilir satir';
-    d.innerHTML = `<summary><span class="sol"><b>${escapeHtml(ex.name)}</b><small>${escapeHtml(String(ex.sr || `${ex.sets}x${ex.reps || ''}`).replace('x', '×').replace('undefined', ''))}, ${parseRestSeconds(ex.rest)} sn mola${ex.superset && day.exercises[i + 1] ? ', sonrakiyle süper set' : ''}</small></span><span class="sag"><b>${kg ? `${kg.toLocaleString('tr-TR')} kg` : ''}</b></span></summary>
+    d.className = `acilir satir${bagSinifi(day.exercises, i)}`;
+    d.innerHTML = `<summary><span class="sol"><b>${escapeHtml(ex.name)}</b><small>${escapeHtml(String(ex.sr || `${ex.sets}x${ex.reps || ''}`).replace('x', '×').replace('undefined', ''))}, ${parseRestSeconds(ex.rest)} sn mola${bagSinifi(day.exercises, i) ? ', süper set' : ''}</small></span><span class="sag"><b>${kg ? `${kg.toLocaleString('tr-TR')} kg` : ''}</b></span></summary>
       <div><p>${g.last ? `Geçen sefer <b>${g.last.weight.toLocaleString('tr-TR')} kg × ${g.last.repsAvg.toLocaleString('tr-TR')}</b>. Rekorun <b>${g.bestWeight.toLocaleString('tr-TR')} kg</b>.` : 'Bu hareketi henüz yapmadın.'}</p>${not ? `<p>Notun: ${escapeHtml(not)}</p>` : ''}<button type="button" class="bugun-ikinci">Görsellerde ara</button></div>`;
     d.querySelector('button').onclick = () => openImageModal(ex.name); liste.append(d);
   });
   if (day.cardio) { const c = day.cardio, p = document.createElement('p'); p.className = 'gun-kardiyo'; p.textContent = [c.type || 'Kardiyo', `${c.minutes || 0} dk`, c.distance && `${c.distance} km`, c.speed && `${c.speed} km/sa`, c.incline && `%${c.incline} eğim`].filter(Boolean).join(', '); liste.append(p); }
+  if (!bolgeliMi(day.exercises)) { const b = document.createElement('button'); b.type = 'button'; b.className = 'bugun-ikinci'; b.textContent = 'Aynı bölgeleri yan yana getir'; b.onclick = () => { day.exercises.forEach((e, i) => { e.id ??= String(i); }); day.exercises = bolgeyeGore(day.exercises); kaydet(); renderView(); showAppToast('Hareketler bölgeye göre sıralandı.'); }; liste.prepend(b); }
   main.append(kart, liste);
 }

@@ -14,6 +14,7 @@ import { molaKopegi, molaSus, oneriKopegi, rekorAni, zorlukSorusu } from './kope
 import { clearPageIntervals, cpUid, escapeHtml, fmtTime, openImageModal, showAppToast, showConfirmModal } from './ortak.js';
 import { showWorkoutCompletionSummary } from './ozet.js';
 import { pencereAc, pencereKapat } from './pencere.js';
+import { bagSinifi, bolgeliMi, bolgeyeGore, siralanabilir, tasi, tutamac } from './sirala.js';
 
 const $ = (id) => document.getElementById(id), tr = (n) => (Math.round(n * 100) / 100).toLocaleString('tr-TR'), GECICI = 'gecici-';
 let kartlar = [], molaBorcu = null; // molaBorcu: hareket bitince başlayan, sonraki harekette görünen mola
@@ -112,8 +113,9 @@ function kartKur(ex, i) {
     <section class="wm-rest-panel" aria-label="Mola sayacı">
       <div class="wm-mola"><span>Mola</span><div class="timer-display"></div><button class="timer-btn start">Başlat</button></div>
       <div class="wm-mola-ayar"><button class="timer-btn timer-adjust" data-seconds="-15">−15 sn</button><button class="timer-btn timer-adjust" data-seconds="15">+15 sn</button><button class="timer-btn reset">Molayı geç</button></div>
-      <div class="kopek-mola" aria-live="polite" hidden></div>
     </section>
+    <div class="wm-gecis"><button class="wm-versiyon-btn">Farklı versiyon</button><button class="wm-skip-btn"></button></div>
+    <div class="kopek-mola" aria-live="polite" hidden></div>
     <details class="wm-fazla">
       <summary>Daha fazla</summary>
       <div class="hareket-kaslari"></div>
@@ -123,8 +125,7 @@ function kartKur(ex, i) {
       <button class="link-btn">Hareketi görsellerde ara</button>
       <button class="set-reset">Setleri sıfırla</button>
     </details>
-    <dialog class="set-details-panel" aria-label="Set düzenleme"></dialog>
-    <div class="wm-gecis"><button class="wm-dolu-btn">Makine dolu</button><button class="wm-skip-btn"></button></div>`;
+    <dialog class="set-details-panel" aria-label="Set düzenleme"></dialog>`;
 
   const setler = () => getSetLogs(gunId, ex.originalIdx, ex, ex.setsTotal, ex.weight, ex.defaultReps), yazSet = (s) => saveSetLogs(gunId, ex.originalIdx, ex, s);
   const calisma = (s) => s.filter(x => x.type !== 'W'), kg = q('.wm-ayar .wnum-input'), tekrar = q('.tekrar-input'), saat = q('.timer-display'), dugme = q('.timer-btn.start'), kopekKutu = q('.kopek-mola');
@@ -150,7 +151,7 @@ function kartKur(ex, i) {
     q('.pr-live-slot').innerHTML = hist.bestWeight > 0 && ex.weight > hist.bestWeight ? '<span class="pr-badge">★ Rekor</span>' : '';
     oneriKopegi(q('.kopek-oneri'), { sinyal, son: hist.last?.weight || 0, enIyi: hist.bestWeight, agirlik: ex.weight, gizle: ex.setsDone > 0, adim: adim() }, kiloKoy);
     card.querySelectorAll('[data-adim]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.adim) === adim())));
-    q('.wm-dolu-btn').hidden = !sira; q('.wm-skip-btn').textContent = siradaki(i) === -1 ? 'Antrenmanı bitir' : 'Sonraki hareket';
+    q('.wm-skip-btn').textContent = siradaki(i) === -1 ? 'Antrenmanı bitir' : 'Sonraki hareket';
     if (detayDa) detay?.refresh(); ilerlemeYaz();
   }
 
@@ -219,7 +220,7 @@ function kartKur(ex, i) {
   };
   q('.link-btn').onclick = () => openImageModal(ex.name);
   q('.set-reset').onclick = () => { const s = setler(); s.forEach(x => { x.done = false; }); yazSet(s); setSetsDone(gunId, ex.originalIdx, ex, 0); molaBitir(); tazele(); sakla(); };
-  q('.wm-skip-btn').onclick = ilerle; q('.wm-dolu-btn').onclick = () => makineDolu(i);
+  q('.wm-skip-btn').onclick = ilerle; q('.wm-versiyon-btn').onclick = () => versiyonSec(i);
   molaYaz(); return { card, tazele, molaBaslat, durdur };
 }
 
@@ -243,14 +244,29 @@ function ilerlemeYaz() {
   $('wm-progress-fill').style.width = `${toplam ? Math.round(biten / toplam * 100) : 0}%`; $('wm-progress-detail').textContent = `${biten}/${toplam} set`;
 }
 
-/* ---------- Bugünkü hareketler, ekleme, makine dolu ---------- */
+/* ---------- Bugünkü hareketler: sıralama, ekleme, versiyon değiştirme ---------- */
 export function akisiAc() {
-  const { govde, kapat } = pencereAc('Bugünkü hareketler', 'akis'), ekle = document.createElement('button');
-  govde.append(...S.wmState.map((ex, i) => {
-    const b = document.createElement('button'), tamam = !eksik(i); b.type = 'button'; b.className = `akis-satiri${i === S.wmActiveIndex ? ' simdi' : ''}${tamam ? ' tamam' : ''}`;
-    b.innerHTML = `<i aria-hidden="true">${tamam ? '✓' : i + 1}</i><span><b>${escapeHtml(ex.name)}</b><small>${ex.setsDone}/${ex.setsTotal} set${ex.superset && S.wmState[i + 1] ? ', sonrakiyle süper set' : ''}</small></span>`; b.onclick = () => { kapat(); git(i); }; return b;
-  }));
-  ekle.type = 'button'; ekle.className = 'bugun-ikinci'; ekle.textContent = 'Hareket ekle'; ekle.onclick = () => { kapat(); hareketEkle(); }; govde.append(ekle);
+  const { govde, kapat } = pencereAc('Bugünkü hareketler', 'akis'), liste = document.createElement('div'), alt = document.createElement('div'); liste.className = 'akis-liste'; alt.className = 'akis-alt'; let degisti = false;
+  const dugme = (metin, tik, sinif = 'bugun-ikinci') => { const b = document.createElement('button'); b.type = 'button'; b.className = sinif; b.textContent = metin; b.onclick = tik; return b; };
+  const yeniSira = (is) => { const simdiki = S.wmState[S.wmActiveIndex]; S.wmActiveIndex = S.wmState.indexOf(is() || simdiki); degisti = true; kartlariKur(); sakla(); ciz(); };
+  function ciz() {
+    liste.replaceChildren(...S.wmState.map((ex, i) => {
+      const s = document.createElement('div'), b = document.createElement('button'), tamam = !eksik(i); s.className = `akis-satiri${i === S.wmActiveIndex ? ' simdi' : ''}${tamam ? ' tamam' : ''}${bagSinifi(S.wmState, i)}`; b.type = 'button'; b.className = 'git';
+      b.innerHTML = `<i aria-hidden="true">${tamam ? '✓' : i + 1}</i><span><b>${escapeHtml(ex.name)}</b><small>${[MUSCLE_LABELS[kasBilgisi(ex).muscleKey], `${ex.setsDone}/${ex.setsTotal} set`, bagSinifi(S.wmState, i) && 'süper set'].filter(Boolean).join(', ')}</small></span>`; b.onclick = () => { kapat(); git(i); }; s.append(b, tutamac(ex.name)); return s;
+    }));
+    alt.replaceChildren(...[
+      degisti && programGunu() && dugme('Bu sırayı programıma da kaydet', () => { siraKaydet(); degisti = false; ciz(); showAppToast('Programının sırası değişti.'); }, 'bugun-basla'),
+      !bolgeliMi(S.wmState) && dugme('Aynı bölgeleri yan yana getir', () => yeniSira(() => { S.wmState = bolgeyeGore(S.wmState); return null; })), dugme('Hareket ekle', () => { kapat(); hareketEkle(); })].filter(Boolean));
+  }
+  // Henüz başlanmamış hareketin önüne çekilen hareket, sıradaki hareket olur
+  siralanabilir(liste, (eski, yeni) => yeniSira(() => { const h = S.wmState[eski], a = S.wmState[S.wmActiveIndex]; tasi(S.wmState, eski, yeni); return !a.setsDone && h.setsDone < h.setsTotal && S.wmState.indexOf(h) < S.wmState.indexOf(a) ? h : a; }), govde);
+  govde.append(Object.assign(document.createElement('p'), { className: 'akis-not', textContent: 'Sırayı değiştirmek için sağdaki üç çizgiyi basılı tutup sürükle.' }), liste, alt); ciz();
+}
+// Programdaki asıl gün; yarım kalan antrenmanda dayObj kopya olduğu için kimlikle aranır
+const programGunu = () => S.veri.saved_programs.flatMap(p => p.days || []).find(d => d.id === S.wmCurrentDayObj.id && d.exercises?.every(e => e.id !== undefined));
+function siraKaydet() {
+  const gun = programGunu(), sira = new Map(S.wmState.map((x, i) => [x.id, i])); let son = -1; const yer = new Map(gun.exercises.map(e => { son = sira.has(e.id) ? sira.get(e.id) : son + .01; return [e, son]; }));
+  gun.exercises.sort((a, b) => yer.get(a) - yer.get(b)); gun.exercises.forEach((e, i) => { const k = sira.get(e.id); if (k !== undefined) e.superset = Boolean(S.wmState[k].superset && S.wmState[k + 1]?.id === gun.exercises[i + 1]?.id); }); kaydet();
 }
 const yeniHareket = (h, ek = {}) => durumKur({ id: GECICI + cpUid(), name: h.name, muscleKey: h.muscleKey, secondaryMuscles: h.secondaryMuscles || [], sets: 3, reps: h.reps || '8-12', rest: '90 sn', start: getExerciseHistoryStats(h.name).last?.weight || 0, ...ek }, S.wmState.length + 1);
 function hareketEkle() {
@@ -259,16 +275,17 @@ function hareketEkle() {
     kartlariKur(); sakla(); showAppToast(`${h.name} sona eklendi.`);
   } });
 }
-// Yer değişince süper set bağı kopar; yoksa ilgisiz iki hareket birbirine bağlanırdı
-function bagiKopar(i) { S.wmState[i].superset = false; if (S.wmState[i - 1]) S.wmState[i - 1].superset = false; }
-function makineDolu(i) {
-  const ex = S.wmState[i], ust = document.createElement('div'); ust.className = 'dolu-ust';
+function versiyonSec(i) {
+  const ex = S.wmState[i], ust = document.createElement('div'), asil = programGunu()?.exercises.find(e => e.id === ex.id); ust.className = 'dolu-ust';
   if (i < S.wmState.length - 1) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'bugun-basla'; b.textContent = 'Sonra yapayım, sona at'; ust.append(b);
-    b.onclick = () => { pencereKapat(); bagiKopar(i); S.wmState.push(...S.wmState.splice(i, 1)); kartlariKur(); sakla(); showAppToast(`${ex.name} sona alındı.`); };
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bugun-ikinci'; b.textContent = 'Makine dolu, sona at'; ust.append(b);
+    b.onclick = () => { pencereKapat(); tasi(S.wmState, i, S.wmState.length - 1); kartlariKur(); sakla(); showAppToast(`${ex.name} sona alındı.`); };
   }
-  ust.append(Object.assign(document.createElement('p'), { textContent: 'Ya da aynı kas için başka bir hareket seç. Programın değişmez.' }));
-  hareketSec({ baslik: 'Makine dolu', kas: kasBilgisi(ex).muscleKey || '', haric: S.wmState.map(x => x.name), ust, secince: (h) => degistir(i, h) });
+  if (asil) ust.insertAdjacentHTML('beforeend', '<label class="kalici"><input type="checkbox"> Programımda da değişsin</label>');
+  hareketSec({ baslik: 'Farklı versiyon seç', kas: kasBilgisi(ex).muscleKey || '', versiyonu: ex.name, haric: S.wmState.map(x => x.name), ust, secince: (h) => {
+    const kalici = ust.querySelector('input')?.checked; degistir(i, h);
+    if (kalici) { Object.assign(asil, { id: cpUid(), name: h.name, muscleKey: h.muscleKey, secondaryMuscles: h.secondaryMuscles || [], blok: MUSCLE_LABELS[h.muscleKey] || '', start: 0 }); kaydet(); }
+  } });
 }
 // Yapılmış setler eski harekette kalır, yalnız kalan setler yeni harekete geçer
 function degistir(i, h) {

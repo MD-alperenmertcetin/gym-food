@@ -4,12 +4,15 @@ import { getCustomExercises, getMergedExerciseDB, saveCustomExercises } from './
 import { getAllPRMap } from './istatistik.js';
 import { escapeHtml, normalizeExerciseName } from './ortak.js';
 import { pencereAc } from './pencere.js';
+import { aile, alet, yakinlik } from './versiyon.js';
 
 const sade = normalizeExerciseName;
 const gorselAra = (ad) => window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${ad} exercise form`)}`, '_blank', 'noopener');
 /* secince(hareket) her seçimde çağrılır. coklu ise pencere açık kalır.
+   versiyonu: verilirse o hareketin versiyonları (dambıl, makine...) ayrı başlıkla en üstte.
    ust: listenin üstüne konacak öğe. haric: gösterilmeyecek adlar. */
-export function hareketSec({ baslik, kas = '', haric = [], coklu = false, ust = null, secince }) {
+export function hareketSec({ baslik, kas = '', haric = [], coklu = false, ust = null, versiyonu = '', secince }) {
+  const ilkKas = kas, kok = versiyonu && aile(versiyonu, kas);
   const { d, govde, kapat } = pencereAc(baslik, 'hareket-sec'), gizli = new Set(haric.map(sade)), eklenen = new Set();
   const son = new Map(getAllPRMap().map(h => [sade(h.name), h]));
   const ara = document.createElement('input'), suz = document.createElement('div'), liste = document.createElement('div');
@@ -19,13 +22,14 @@ export function hareketSec({ baslik, kas = '', haric = [], coklu = false, ust = 
   function ciz() {
     const q = sade(ara.value), hepsi = Object.entries(getMergedExerciseDB()).flatMap(([k, l]) => l.map(h => ({ ...h, muscleKey: k }))).filter(h => !gizli.has(sade(h.name)));
     const uyan = hepsi.filter(h => (!kas || h.muscleKey === kas) && (!q || sade(h.name).includes(q) || sade(MUSCLE_LABELS[h.muscleKey]).includes(q))), puan = (h) => son.get(sade(h.name))?.series.length || (h.isCustom ? .5 : 0);
-    uyan.sort((a, b) => puan(b) - puan(a));
+    const versiyonMu = (h) => Boolean(kok) && kas === ilkKas && !q && aile(h.name, h.muscleKey) === kok; uyan.sort((a, b) => versiyonMu(b) - versiyonMu(a) || puan(b) - puan(a) || (versiyonMu(a) ? yakinlik(versiyonu, b.name) - yakinlik(versiyonu, a.name) : 0)); const adet = uyan.filter(versiyonMu).length;
     suz.replaceChildren(...[['', 'Hepsi'], ...Object.entries(MUSCLE_LABELS)].map(([k, ad]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ad; b.setAttribute('aria-pressed', String(k === kas)); b.onclick = () => { kas = k; ciz(); liste.scrollTop = 0; }; return b; }));
     liste.replaceChildren(...uyan.slice(0, 80).map(h => {
       const s = document.createElement('div'), b = document.createElement('button'), g = document.createElement('button'), eski = son.get(sade(h.name)), var_ = eklenen.has(sade(h.name));
       s.className = 'hareket-satiri'; b.type = g.type = 'button'; b.className = 'sec'; g.className = 'gor'; g.textContent = 'Gör'; g.setAttribute('aria-label', `${h.name} görsellerine bak`); g.onclick = () => gorselAra(h.name);
-      b.innerHTML = `<b>${escapeHtml(h.name)}</b><small>${var_ ? 'Eklendi' : eski?.last ? `Son ${eski.last.weight.toLocaleString('tr-TR')} kg` : escapeHtml(MUSCLE_LABELS[h.muscleKey])}</small>`; b.classList.toggle('eklendi', var_); b.onclick = () => secildi(h); s.append(b, g); return s;
+      b.innerHTML = `<b>${escapeHtml(h.name)}</b><small>${var_ ? 'Eklendi' : escapeHtml([alet(h.name) || MUSCLE_LABELS[h.muscleKey], eski?.last && `son ${eski.last.weight.toLocaleString('tr-TR')} kg`].filter(Boolean).join(', '))}</small>`; b.classList.toggle('eklendi', var_); b.onclick = () => secildi(h); s.append(b, g); return s;
     }));
+    if (adet) { const baslikKoy = (metin, once) => { const h = document.createElement('h3'); h.textContent = metin; liste.insertBefore(h, once); }; const l = [...liste.children]; baslikKoy('Aynı hareketin versiyonları', l[0]); if (l[adet]) baslikKoy('Aynı kas, farklı hareket', l[adet]); }
     const yazi = ara.value.trim().slice(0, 90);
     if (yazi && !hepsi.some(h => sade(h.name) === q)) {
       const f = document.createElement('div'); f.className = 'kendi-hareketin';

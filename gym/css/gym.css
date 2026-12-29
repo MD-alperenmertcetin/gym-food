@@ -778,6 +778,11 @@ main {
   border-color: transparent;
   font-weight: 700;
 }
+.timer-btn.pause {
+  background: var(--surface-3);
+  border-color: var(--line);
+  color: var(--text);
+}
 .timer-btn.reset {
   width: 38px;
   flex: none;
@@ -1821,6 +1826,11 @@ body {
   background: var(--accent-grad) !important;
   color: var(--btn-text) !important;
   border: 0 !important;
+}
+#workout-mode-screen .wm-rest-panel .timer-btn.pause {
+  background: var(--surface-3) !important;
+  color: var(--accent) !important;
+  border: 1px solid rgba(198,244,50,.3) !important;
 }
 #workout-mode-screen .details-toggle-btn {
   border: 1px dashed var(--line-strong) !important;

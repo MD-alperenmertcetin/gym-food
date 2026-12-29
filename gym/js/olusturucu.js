@@ -6,6 +6,7 @@ import { createPageTopNav, sayfayaGit } from './gezinti.js';
 import { MUSCLE_LABELS } from './hareket-verisi.js';
 import { hareketSec } from './hareketsec.js';
 import { programAnalizi } from './kasmodeli.js';
+import { bagSinifi, bolgeliMi, bolgeyeGore, siralanabilir, tasi, tutamac } from './sirala.js';
 import { cpUid, escapeHtml, showAppToast, showConfirmModal } from './ortak.js';
 
 export const getProgramList = () => S.veri.saved_programs;
@@ -43,21 +44,23 @@ export function renderBuilder() {
   liste.className = 'bolum';
   liste.append(...gun.exercises.map((ex, i) => {
     ex.sets = parseSetsTotal(ex.sets ?? ex.sr); ex.reps = String(ex.reps ?? String(ex.sr || '').split('x')[1] ?? '').replace('undefined', '').trim() || '8-12'; ex.id ??= cpUid(); let mola = parseRestSeconds(ex.rest); ex.rest = `${mola} sn`;
-    const d = document.createElement('details'), ozet = document.createElement('summary'), ic = document.createElement('div'), son = i === gun.exercises.length - 1;
-    const ozetYaz = () => { ozet.innerHTML = `<span class="sol"><b>${escapeHtml(ex.name)}</b><small>${ex.sets}×${escapeHtml(ex.reps)}, ${mola} sn mola${ex.superset && !son ? ', sonrakiyle süper set' : ''}</small></span>`; sureYaz(); }, degis = () => { ozetYaz(); sakla(); };
-    const tekrar = document.createElement('label'), g = document.createElement('input'), isler = document.createElement('div'), tasi = (k) => { [gun.exercises[i], gun.exercises[k]] = [gun.exercises[k], gun.exercises[i]]; yenile(); };
-    d.className = 'acilir satir hareket-ayari'; d.open = acikHareket === ex.id; d.ontoggle = () => { if (d.open) acikHareket = ex.id; else if (acikHareket === ex.id) acikHareket = null; };
+    const d = document.createElement('details'), ozet = document.createElement('summary'), ic = document.createElement('div'), son = i === gun.exercises.length - 1, cizgi = tutamac(ex.name);
+    const ozetYaz = () => { ozet.innerHTML = `<span class="sol"><b>${escapeHtml(ex.name)}</b><small>${ex.sets}×${escapeHtml(ex.reps)}, ${mola} sn mola${bagSinifi(gun.exercises, i) ? ', süper set' : ''}</small></span>`; ozet.append(cizgi); sureYaz(); }, degis = () => { ozetYaz(); sakla(); };
+    const tekrar = document.createElement('label'), g = document.createElement('input'), isler = document.createElement('div');
+    d.className = `acilir satir hareket-ayari${bagSinifi(gun.exercises, i)}`; d.open = acikHareket === ex.id; d.ontoggle = () => { if (d.open) acikHareket = ex.id; else if (acikHareket === ex.id) acikHareket = null; };
     g.className = 'reps-input'; g.value = ex.reps; g.maxLength = 12; g.oninput = () => { ex.reps = g.value.trim() || '8-12'; degis(); }; tekrar.className = 'sayac'; tekrar.append(Object.assign(document.createElement('span'), { textContent: 'Tekrar' }), g);
     isler.className = 'hareket-isleri';
-    if (i) isler.append(dugme('Yukarı', '', () => tasi(i - 1))); if (!son) isler.append(dugme('Aşağı', '', () => tasi(i + 1)));
-    if (!son) { const b = dugme('Sonrakiyle süper set', 'genis', () => { ex.superset = !ex.superset; b.setAttribute('aria-pressed', String(ex.superset)); degis(); }); b.setAttribute('aria-pressed', String(Boolean(ex.superset))); isler.append(b); }
+    
+    if (!son) { const b = dugme('Sonrakiyle süper set', 'genis', () => { ex.superset = !ex.superset; b.setAttribute('aria-pressed', String(ex.superset)); yenile(); }); b.setAttribute('aria-pressed', String(Boolean(ex.superset))); isler.append(b); }
     isler.append(dugme('Çıkar', 'sil', () => { gun.exercises.splice(i, 1); if (gun.exercises[i - 1] && i === gun.exercises.length) gun.exercises[i - 1].superset = false; yenile(); }));
     ic.append(sayac('Set', ex.sets, (n) => n, (k) => { ex.sets = Math.min(10, Math.max(1, ex.sets + k)); degis(); programAnalizi(p, analiz); return ex.sets; }), tekrar, sayac('Mola', mola, (n) => `${n} sn`, (k) => { mola = Math.min(600, Math.max(0, mola + k * 15)); ex.rest = `${mola} sn`; degis(); return mola; }), isler);
     ozetYaz(); d.append(ozet, ic); return d;
   }));
 
+  siralanabilir(liste, (eski, yeni) => { tasi(gun.exercises, eski, yeni); acikHareket = null; yenile(); });
+  const bolge = !bolgeliMi(gun.exercises) && dugme('Aynı bölgeleri yan yana getir', 'bugun-ikinci', () => { gun.exercises = bolgeyeGore(gun.exercises); yenile(); });
   const ekle = dugme('Hareket ekle', 'bugun-ikinci', () => hareketSec({ baslik: 'Hareket ekle', coklu: true, haric: gun.exercises.map(e => e.name), secince: (h) => { gun.exercises.push({ id: cpUid(), name: h.name, muscleKey: h.muscleKey, sets: 3, reps: h.reps || '8-12', rest: '90 sn', secondaryMuscles: h.secondaryMuscles || [] }); yenile(); } }));
-  kart.className = 'gun-duzenle'; kart.append(gunUst, sure, liste, ekle, kardiyo(gun, yenile));
+  kart.className = 'gun-duzenle'; kart.append(...[gunUst, sure, liste, bolge, ekle, kardiyo(gun, yenile)].filter(Boolean));
 
   const hata = document.createElement('p'), kaydetB = dugme(p.editing_id ? 'Değişiklikleri kaydet' : 'Programı kaydet', 'bugun-basla save-name-btn', () => {
     if (!p.name?.trim()) { hata.textContent = 'Programa bir ad ver.'; ad.focus(); return; } if (!taslakDolu()) { hata.textContent = 'En az bir güne hareket ekle.'; return; }

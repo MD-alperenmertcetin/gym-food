@@ -10,6 +10,7 @@
 import { EXERCISE_DB } from './hareket-verisi.js';
 import { kasBilgisi } from './hareketler.js';
 import { cpUid } from './ortak.js';
+import { bolgeyeGore } from './sirala.js';
 
 export const KAYNAKLAR = [
   ['Haftada kas başına en az 10 set kas gelişimini artırıyor. Güç için ağır yük, 2-3 set ve haftada en az 2 gün.', 'ACSM kılavuzu, 2026', '10.1249/MSS.0000000000003897'],
@@ -101,6 +102,8 @@ export function programKur({ name, days, goal = 'hypertrophy', equipment = 'gym'
     }
     if (!eklendi) break;
   }
+  // Aynı bölge peş peşe gelir. Güçte ağır halter hareketleri yine en başta kalır (ACSM 2026: günün başında yapılan daha çok gelişiyor)
+  gunler.forEach(g => { const sirala = (l) => bolgeyeGore(l.map(x => ({ ...x.h, x }))).map(h => h.x), agir = goal === 'strength' ? g.l.filter(x => ANA.includes(x.yuva)) : []; g.l = [...sirala(agir), ...sirala(g.l.filter(x => !agir.includes(x)))]; });
   const not = goal === 'strength' ? 'Ana hareketlerde 2-3 tekrar daha yapabilecekken bırak, molayı kısaltma.' : level === 'yeni' ? 'İlk hafta hafif başla. Sonra her seti 2-3 tekrar daha yapabilecekken bitir.' : 'Her seti 1-2 tekrar daha yapabilecekken bitir.';
   return { id: cpUid(), name, createdAt: new Date().toISOString(), days: gunler.map(g => {
     const exercises = g.l.map(({ yuva, h, set }) => { const [reps, mola] = tekrarMola(yuva, h, goal, s, equipment); return { id: cpUid(), name: h.name, muscleKey: h.muscleKey, sets: set, reps, sr: `${set}x${reps}`, rest: `${mola} sn`, start: 0, superset: false, secondaryMuscles: h.secondaryMuscles || [] }; });

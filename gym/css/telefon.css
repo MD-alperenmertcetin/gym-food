@@ -56,7 +56,8 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 #workout-mode-screen .wm-global-timer { font: 600 17px 'Inter', sans-serif !important; font-variant-numeric: tabular-nums; color: var(--text-dim) !important; }
 #workout-mode-screen .wm-end-btn { flex: none; width: auto !important; min-width: 76px; height: 44px !important; min-height: 44px !important; padding: 0 16px !important; border: 0 !important; border-radius: 13px !important; background: var(--surface-2) !important; color: var(--text) !important; box-shadow: none !important; font: 700 15px 'Inter', sans-serif !important; text-transform: none !important; }
 #workout-mode-screen .wm-progress-container { display: grid !important; grid-template-columns: 1fr auto; gap: 8px; width: 100%; padding: 12px 16px calc(14px + var(--alt)) !important; border: 0 !important; border-top: 1px solid var(--line) !important; background: var(--surface) !important; color: var(--text) !important; font: 600 15px 'Inter', sans-serif; text-align: left; cursor: pointer; }
-.wm-progress-container > span::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 1px 9px; border: solid currentColor; border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.wm-progress-container > span { display: flex; align-items: center; gap: 10px; }
+.wm-progress-container svg { width: 22px; margin: -4px 0; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .wm-progress-container b { font-variant-numeric: tabular-nums; }
 .wm-progress-container > i { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--surface-3); overflow: hidden; }
 /* Yalnız ortadaki alan kayar; kart kısaysa ekranı doldurur, geçiş düğmeleri altta kalır */
@@ -89,7 +90,7 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 #workout-mode-screen .wm-card .set-dot.filled { display: grid; place-items: center; width: auto !important; height: 28px !important; padding: 0 10px; border: 0; border-radius: 9px; background: var(--surface-3) !important; color: var(--text); font: 600 14px 'Inter', sans-serif; font-variant-numeric: tabular-nums; }
 #workout-mode-screen .wm-card .set-dot.isinma { opacity: .55; }
 #workout-mode-screen .wm-card:not(.active) { display: none !important; }
-#workout-mode-screen .last-session-pill[hidden], #workout-mode-screen .wm-dolu-btn[hidden] { display: none !important; }
+#workout-mode-screen .last-session-pill[hidden] { display: none !important; }
 #workout-mode-screen .last-session-pill:disabled { opacity: 1; }
 .ss-es { margin-top: 3px !important; }
 .kilo-adimi { display: flex; align-items: center; gap: 6px; padding: 8px 0 10px; }
@@ -116,7 +117,7 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 .wm-fazla summary::-webkit-details-marker { display: none; }
 .wm-fazla[open] summary { color: var(--text); }
 #workout-mode-screen .wm-fazla button { display: block !important; width: 100% !important; min-height: 50px !important; margin: 0 !important; padding: 0 6px !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-align: left !important; color: var(--text) !important; font: 500 15px 'Inter', sans-serif !important; }
-.wm-gecis { display: flex; gap: 8px; margin-top: auto; }
+.wm-gecis { display: flex; gap: 8px; margin-top: -4px; }
 #workout-mode-screen .wm-card.bitti :is(.wm-ikili, .last-session-pill, .wm-rest-panel) { display: none !important; }
 #workout-mode-screen .wm-gecis button { flex: 1; min-height: 52px !important; margin: 0 !important; border: 1px solid var(--line) !important; border-radius: 14px !important; background: none !important; color: var(--text) !important; font: 600 15px 'Inter', sans-serif !important; text-transform: none !important; }
 
@@ -144,7 +145,7 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 .bugun-hafta .gunler .simdi:not(.dolu) i { box-shadow: inset 0 0 0 2px var(--accent); }
 #main .bugun-hafta button { width: 100%; padding: 0; border: 0; background: none; text-align: left; font: 500 14px 'Inter', sans-serif; color: var(--text-dim); }
 #main .bugun-hafta button b { color: var(--text); }
-#main .bugun-kart .yorgun { display: block; width: 100%; margin-top: 4px; border: 0; background: none; color: var(--text-dim); font: 500 14px 'Inter', sans-serif; }
+#main :is(.bugun-kart, .olustur-alt, .kardiyo-form) .yorgun { display: block; width: 100%; margin-top: 4px; border: 0; background: none; color: var(--text-dim); font: 500 14px 'Inter', sans-serif; }
 
 /* Gelişim */
 .gelisim { display: grid; gap: 14px; }
@@ -324,12 +325,40 @@ dialog.pencere::backdrop { background: rgb(0 0 0 / .62); }
 .kendi-hareketin button { min-height: 50px; border: 0; border-radius: 13px; background: var(--accent); color: var(--btn-text); font: 700 15px 'Inter', sans-serif; overflow-wrap: anywhere; }
 .dolu-ust { flex: none; display: grid; gap: 10px; }
 .dolu-ust p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--text-dim); }
-.akis-satiri { flex: none; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 14px 8px 10px; border: 0; border-radius: 16px; background: none; color: var(--text); text-align: left; font: 600 16px/1.25 'Inter', sans-serif; }
+.akis-not { margin: 0; font-size: 14px; line-height: 1.4; color: var(--text-dim); }
+.akis-liste, .akis-alt { display: grid; gap: 6px; }
+.akis-alt { gap: 8px; margin-top: 6px; }
+.akis-satiri { display: flex; align-items: stretch; border-radius: 16px; background: var(--surface); }
+.akis-satiri .git { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 4px 8px 10px; border: 0; border-radius: 16px; background: none; color: var(--text); text-align: left; font: 600 16px/1.25 'Inter', sans-serif; }
 .akis-satiri i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-3); font: 700 15px 'Inter', sans-serif; }
-.akis-satiri span { display: grid; gap: 2px; }
+.akis-satiri span { display: grid; gap: 2px; min-width: 0; }
 .akis-satiri small { font-size: 13px; font-weight: 500; color: var(--text-dim); }
 .akis-satiri.simdi { background: var(--surface-2); }
 .akis-satiri.tamam i { background: var(--accent); color: var(--btn-text); }
+/* Süper set bağı: antrenman listesinde numaraları, program listelerinde kartları birleştiren çizgi */
+.akis-satiri { position: relative; }
+.akis-satiri:is(.bagli, .bagli-alt) i { box-shadow: 0 0 0 3px var(--accent); }
+.akis-satiri.bagli::after, .akis-satiri.bagli-alt::before { content: ""; position: absolute; z-index: 1; left: 25px; width: 4px; background: var(--accent); pointer-events: none; }
+.akis-satiri.bagli::after { top: calc(50% + 19px); bottom: -3px; }
+.akis-satiri.bagli-alt::before { top: -3px; bottom: calc(50% + 19px); }
+.bolum > .satir { position: relative; }
+.bolum > .satir:is(.bagli, .bagli-alt)::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent); border-radius: 5px; pointer-events: none; }
+.bolum > .satir.bagli::before { bottom: -9px; border-radius: 5px 5px 0 0; }
+.bolum > .satir.bagli-alt:not(.bagli)::before { border-radius: 0 0 5px 5px; }
+.bolum > .satir.bagli.bagli-alt::before { border-radius: 0; }
+.siralaniyor > *::after, .siralaniyor > *::before { opacity: 0; }
+/* Sürükleme tutamacı: üstünde sayfa kaymaz, seçim ve basılı tutma menüsü açılmaz */
+.tutamac, #main .tutamac { flex: none; width: 54px; min-height: 54px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--text-dim); touch-action: none; cursor: grab; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.tutamac svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+.siralaniyor > * { transition: transform .18s; }
+.siralaniyor > .suruklenen { position: relative; z-index: 3; transition: none; box-shadow: 0 10px 28px rgb(0 0 0 / .45); background: var(--surface-3); }
+.siralaniyor .suruklenen .tutamac { color: var(--accent); cursor: grabbing; }
+.hareket-ayari > summary .tutamac { margin: -8px 0; }
+.hareket-listesi h3 { margin: 16px 0 2px; font: 700 15px 'Inter', sans-serif; color: var(--text-dim); }
+.hareket-listesi h3:first-child { margin-top: 4px; }
+.kalici { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 500; }
+.pencere .kalici input { width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); }
+#workout-mode-screen .wm-card.bitti :is(.wm-versiyon-btn, .kopek-mola) { display: none !important; }
 .seans-duzelt section { padding: 4px 0 12px; border-bottom: 1px solid var(--line); }
 .duzelt-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
 .seans-duzelt section b { font-size: 16px; }

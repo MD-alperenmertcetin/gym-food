@@ -1,7 +1,7 @@
 /* Bu dosyayı elle değiştirme: araclar/surum.mjs üretir, kaynağı araclar/sw-kaynak.js.
    Dosyalar önce telefondaki kopyadan açılır, salonda çekmeyen internet uygulamayı bekletmez.
    Yeni sürüm arkada iner ve bir sonraki sayfa geçişinde devreye girer. */
-const DEPO = 'gym-food-d746f5affb';
+const DEPO = 'gym-food-8e66ee2a93';
 const DOSYALAR = [
  "./",
  "food/",
@@ -166,9 +166,11 @@ const DOSYALAR = [
  "gym/js/programaraclari.js",
  "gym/js/programkur.js",
  "gym/js/seansduzelt.js",
+ "gym/js/sirala.js",
  "gym/js/tema-erken.js",
  "gym/js/temizle.js",
  "gym/js/uygulama.js",
+ "gym/js/versiyon.js",
  "gym/yazi/barlow-600-tr.woff2",
  "gym/yazi/barlow-600.woff2",
  "gym/yazi/barlow-700-tr.woff2",
