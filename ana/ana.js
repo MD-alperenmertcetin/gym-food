@@ -16,7 +16,7 @@ function gymCiz() {
     : sira?.offset === 0 ? [`Bugün ${sira.day.name}`, `${sira.day.exercises?.length || 0} hareket`]
     : sira ? ['Bugün dinlenme', `${gunAdi(sira.offset)}: ${sira.day.name}`]
     : veri.saved_programs?.length ? ['Antrenmana başla', `${veri.saved_programs.length} programın hazır`] : ['İlk programını oluştur', ''];
-  $('gym-baslik').textContent = baslik; $('gym-alt').textContent = alt;
+  $('gym-baslik').textContent = baslik; const yakilan = foodBugun()?.yakilan; $('gym-alt').textContent = [alt, yakilan && `${tr(yakilan)} kalori yaktın`].filter(Boolean).join(', ');
   $('gym-hafta').replaceChildren(...dolu.map((d, i) => {
     const gun = document.createElement('span'), e = document.createElement('i');
     e.className = `${d ? 'dolu' : ''}${i === (simdi.getDay() + 6) % 7 ? ' bugun' : ''}`; gun.append(e, HAFTA[i]); return gun;

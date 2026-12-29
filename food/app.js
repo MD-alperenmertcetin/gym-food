@@ -6,6 +6,7 @@ import { kurulumAc, SORULAR } from './kurulum.js';
 import { cubukGrafik, donemAdi } from './egzersiz.js';
 import { planAc, halka, saatGrafigi, sureYaz, sureUzun, pencere } from './oruc.js';
 import { lira, makroAc, makroSatiri, makroSayfasi, siparisAc, siparisSayfasi, siparisSozu } from './besin.js';
+import { mutfakAc, mutfakSayfasi, tarifOgunu } from './mutfak.js';
 import { cal, titret, hisAyari, hisKur, titresimVar } from './his.js';
 import { kaydirKur, kayiyor } from './kaydir.js';
 import { giydir, kopekBasi } from './dolap.js';
@@ -23,7 +24,7 @@ let d = oku();
 let gun = H.gunAnahtari();
 let sayfa = 'bugun';
 
-function bosVeri() { return { surum: 1, profil: null, hedefler: [], ogunler: [], egzersiz: [], su: {}, kilo: {}, plan: null, ayar: { ses: true, titresim: true }, oduller: {}, taki: {}, ozetGoruldu: null, yedekGunu: null, favori: [], siparisSiniri: null, hesapSurumu: H.HESAP_SURUMU }; }
+function bosVeri() { return { surum: 1, profil: null, hedefler: [], ogunler: [], egzersiz: [], su: {}, kilo: {}, plan: null, ayar: { ses: true, titresim: true }, oduller: {}, taki: {}, ozetGoruldu: null, yedekGunu: null, favori: [], siparisSiniri: null, tarifler: [], malzemeler: [], dolap: [], hesapSurumu: H.HESAP_SURUMU }; }
 function oku() {
   try {
     const ham = localStorage.getItem(ANAHTAR);
@@ -123,8 +124,7 @@ function bugunCiz(soz) {
   $('#kalan-ad').textContent = kalan >= 0 ? 'kalori kaldı' : 'kalori fazla';
   $('#yenen').textContent = `${tr(h.kcal)} kalorinin ${tr(yenen)} kadarını yedin`;
   $('#makro').replaceChildren(makroSutun('i-tavuk', 'Protein', topla(o, 'protein'), h.protein, '#E94B35'), makroSutun('i-ekmek', 'Karbonhidrat', topla(o, 'karb'), m.karb, '#E09112'), makroSutun('i-avokado', 'Yağ', topla(o, 'yag'), m.yag, '#4F9A3A'));
-  $('#egz-serit').hidden = !eg.adet;
-  $('#egz-serit').replaceChildren(resim('i-ates'), el('span', {}, `${tr(eg.dk)} dakika egzersiz`), el('b', {}, `${tr(eg.kcal)} kalori`));
+  $('#egz-serit').replaceChildren(resim('i-ates'), el('span', {}, eg.adet ? `${tr(eg.dk)} dakika egzersiz` : 'Egzersiz yaptın mı?'), el('b', {}, eg.adet ? `${tr(eg.kcal)} kalori` : 'Ekle'));
   seriKartCiz(); orucKartCiz(); siparisKartCiz();
   $('#su-yazi').textContent = `${tr(su / 1000, 1)} / ${tr(suH / 1000, 1)} litre`;
   $('#su-dolgu').style.height = su ? `${Math.min(100, (su / suH) * 100)}%` : '0';
@@ -162,7 +162,8 @@ function sikYenenler() {
     const k = kucuk(o.ad), v = o.ogun === simdi ? 1 : 0; const e = m.get(k);
     if (!e) m.set(k, { o, n: 1, v }); else { e.n += 1; e.v += v; if (o.zaman > e.o.zaman) e.o = o; }
   }
-  return [...m.values()].filter((e) => e.o.ad !== 'Öğün').sort((a, b) => favoriMi(b.o.ad) - favoriMi(a.o.ad) || b.v - a.v || b.n - a.n || b.o.zaman - a.o.zaman).slice(0, 12).map((e) => e.o);
+  for (const x of d.tarifler) { const e = m.get(kucuk(x.ad)); m.set(kucuk(x.ad), { n: 0, v: 0, ...e, o: { ...tarifOgunu(x), ogun: e?.o.ogun ?? simdi, zaman: 0 }, tarif: 1 }); } // tarifin güncel hâli gösterilir
+  return [...m.values()].filter((e) => e.o.ad !== 'Öğün').sort((a, b) => favoriMi(b.o.ad) - favoriMi(a.o.ad) || (b.tarif || 0) - (a.tarif || 0) || b.v - a.v || b.n - a.n || b.o.zaman - a.o.zaman).slice(0, 12).map((e) => e.o);
 }
 // Bir öğünün istenen porsiyondaki hâli. Yarım porsiyon eklenmiş kayıttan da tam porsiyon doğru çıkar.
 function porsiyonla(o, p) { const c = p / (o.porsiyon || 1), x = (n) => (n == null ? null : Math.round(n * c)); return { ad: o.ad, kcal: Math.max(1, x(o.kcal)), protein: x(o.protein), karb: x(o.karb), yag: x(o.yag), yer: o.yer ?? 'ev', tutar: o.yer && o.yer !== 'ev' ? x(o.tutar) : null, porsiyon: p }; }
@@ -206,7 +207,7 @@ function ogunAc(eski) {
   const yerKutu = el('div', {}), tutarKutu = el('label', {}, 'Ne kadar tuttu? (₺)', tutar), yerKoy = (y) => { yer = y; tutarKutu.hidden = !y || y === 'ev'; yerKutu.replaceChildren(dilimli('Nereden?', H.YER, yer, yerKoy)); };
   const oku = () => {
     if (!cevap.value.trim()) { bulundu.textContent = ''; return; }
-    const s = H.cevabiOku(cevap.value); detay.hidden = false; elle.hidden = true;
+    const s = H.cevabiOku(cevap.value); detay.hidden = false; yollar.hidden = true;
     if (!s) { bulundu.textContent = 'Toplam kaloriyi bulamadım. Aşağıya kendin yaz.'; return; }
     kcal.value = s.kcal; if (s.ad) ad.value = s.ad; for (const a in gram) gram[a].value = s[a] ?? ''; if (s.tutar) { tutar.value = s.tutar; if (!yer || yer === 'ev') yerKoy('siparis'); }
     const u = H.uyusmazlik(s), ne = `${tr(s.kcal)} kalori${s.tutar ? ` ve ${lira(s.tutar)}` : ''}`;
@@ -234,14 +235,14 @@ function ogunAc(eski) {
     el('label', {}, 'Ne yedin?', ad), el('div', {}, el('p', { class: 'alan-adi' }, 'Nereden?'), yerKutu), tutarKutu,
     el('div', { class: 'vakit', role: 'radiogroup', 'aria-label': 'Hangi öğün?' }, Object.entries(OGUN).map(([v, m]) => el('label', {}, el('input', { type: 'radio', name: 'ogun', value: v, checked: v === (eski?.ogun ?? vakit()), onchange: () => { turElle = true; } }), el('span', {}, resim(`i-${v}`), m)))),
     hata, el('button', { class: 'ana' }, eski ? 'Kaydet' : 'Ekle'));
-  const elle = el('button', { type: 'button', class: 'ikinci', hidden: Boolean(eski), onclick: () => { detay.hidden = false; elle.hidden = true; kcal.focus(); detay.scrollIntoView({ block: 'nearest' }); } }, 'Kendim yazayım');
+  const elle = el('button', { type: 'button', onclick: () => { detay.hidden = false; yollar.hidden = true; kcal.focus(); detay.scrollIntoView({ block: 'nearest' }); } }, 'Kendim yazayım'), mutfak = el('button', { type: 'button', onclick: () => { k.close(); mutfakAc(vakit()); git('mutfak'); } }, 'Mutfaktan yap'), yollar = el('div', { class: 'iki' }, elle, mutfak);
   const yapistir = async () => { try { const m = await navigator.clipboard.readText(); if (!m.trim()) throw new Error('boş'); cevap.value = m; oku(); detay.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { bulundu.textContent = 'Panoya ulaşamadım. Kutuya basılı tutup kendin yapıştır.'; cevap.focus(); } };
   form.append(...[!eski && el('div', { class: 'gemini' },
       el('p', {}, 'Yemeğin ya da sipariş ekranının fotoğrafını bu soruyla Gemini\'ye gönder.'),
       el('div', { class: 'iki' },
         el('button', { type: 'button', onclick: async (e) => { const b = e.currentTarget; b.textContent = (await kopyala(H.GEMINI_SORUSU)) ? 'Kopyalandı' : 'Kopyalanamadı'; setTimeout(() => { b.textContent = '1. Soruyu kopyala'; }, 2000); } }, '1. Soruyu kopyala'),
         el('a', { href: 'https://gemini.google.com/app', target: '_blank', rel: 'noopener noreferrer' }, '2. Gemini\'yi aç')),
-      navigator.clipboard?.readText && el('button', { type: 'button', class: 'yapistir', onclick: yapistir }, '3. Cevabı yapıştır'), cevap, bulundu), elle, detay,
+      navigator.clipboard?.readText && el('button', { type: 'button', class: 'yapistir', onclick: yapistir }, '3. Cevabı yapıştır'), cevap, bulundu), !eski && yollar, detay,
     eski && el('button', { type: 'button', onclick: (e) => { const a = kucuk(eski.ad); d.favori = favoriMi(a) ? d.favori.filter((x) => x !== a) : [...d.favori, a]; yaz(); e.currentTarget.textContent = favoriYazi(eski.ad); } }, favoriYazi(eski.ad)),
     eski && el('button', { type: 'button', class: 'sade tehlike', 'data-ses': 'geri', onclick: () => {
       k.close(); const yedek = d.ogunler; d.ogunler = d.ogunler.filter((x) => x.id !== eski.id); yaz(); ciz();
@@ -285,7 +286,7 @@ function seriCiz() {
   if (haftaKayma === -1 && d.ozetGoruldu !== h.bas) { d.ozetGoruldu = h.bas; yaz(); }
   $('#g-seri').replaceChildren(el('div', { class: 'geri-bas' }, el('button', { type: 'button', class: 'yuvarlak', 'aria-label': 'Bugün sayfasına dön', onclick: () => git('bugun') }, '‹'), el('h1', {}, 'Serin')),
     seriUst(v), el('h2', {}, 'Haftan'), haftaKutusu({ ozet: h, bugun: v.bugun, kayma: haftaKayma, ad: donemAdi('hafta', h), makro: H.makroOrt(H.makroGunleri({ ogunler: d.ogunler, hedef: makroHedefi, bugun: v.bugun, bas: h.bas, bit: h.bit })), kaydir: (n) => { haftaKayma += n; seriCiz(); } }),
-    el('h2', {}, 'Dolap'), dolapKutusu({ s: v.s, alinan: d.oduller, taki: d.taki, sec: (o, acik) => {
+    el('h2', {}, 'Gardırop'), dolapKutusu({ s: v.s, alinan: d.oduller, taki: d.taki, sec: (o, acik) => {
       if (!acik) { bildir(kosulCumlesi(o, v.s)); return; }
       d.taki = { ...d.taki, [o.yer]: d.taki[o.yer] === o.id ? null : o.id }; if (yaz()) { const y = window.scrollY; seriCiz(); window.scrollTo(0, y); }
     } }),
@@ -304,6 +305,12 @@ function odulKontrol(gecikme) {
     const e = H.kiloEgilimi(d.kilo), t = H.kiloTaslari(d.kilo, d.profil.hedefKilo).find((x) => x.id === id);
     kutla($('#kutla-d'), { gorsel: resim('k-madalya', 'kutla-poz'), baslik: t.hedef ? 'Hedef kilondasın!' : `${t.kg} kilo ${d.profil.hedefKilo > e[0].kg ? 'aldın' : 'gitti'}!`, metin: `${tr(e[0].kg, 1)} kilodan 7 günlük ortalaman ${tr(e.at(-1).ortalama, 1)} kiloya ${d.profil.hedefKilo > e[0].kg ? 'çıktı' : 'indi'}.`, dugme: 'Harika', tamam: devam });
   }, gecikme);
+}
+
+/* ---------- Mutfak ---------- */
+function mutfakCiz() {
+  const y = window.scrollY, bg = H.gunAnahtari();
+  $('#g-mutfak').replaceChildren(...mutfakSayfasi({ d, yaz, yenile: mutfakCiz, bildir, dilimli, kimlik, sayi: H.sayi, gunYazi: gun === bg ? '' : gunAdi(gun), ekle: (o) => { git('bugun'); ogunKaydet({ ...o, saat: gun === H.gunAnahtari() ? H.saateYaz(H.simdiDk(), ':') : null }); } })); window.scrollTo(0, y);
 }
 
 /* ---------- Makrolar ve siparişler ---------- */
@@ -375,9 +382,12 @@ function planCiz(tek) {
 }
 
 /* ---------- Egzersiz ---------- */
-const EGZ_IKON = { yuruyus: 'e-yuruyus', kosu: 'e-kosu', bisiklet: 'i-bisiklet', eliptik: 'e-eliptik', kurek: 'e-kurek', yuzme: 'e-yuzme', ip: 'e-ip', futbol: 'e-futbol', agirlik: 'i-halter', diger: 'i-ates' };
+const EGZ_IKON = { yuruyus: 'e-yuruyus', kosu: 'e-kosu', bisiklet: 'i-bisiklet', eliptik: 'e-eliptik', kurek: 'e-kurek', yuzme: 'e-yuzme', ip: 'e-ip', futbol: 'e-futbol', agirlik: 'i-halter', diger: 'i-ates' }, EGZ_EMOJI = { boks: '🥊', fonksiyonel: '🤸' };
+let gymden = false; // egzersiz sayfası Gym'den açıldıysa geri tuşu oraya döner
+const egzIkon = (t) => (EGZ_EMOJI[t] ? el('span', { class: 'emoji', 'aria-hidden': 'true' }, EGZ_EMOJI[t]) : resim(EGZ_IKON[t]));
 const eg = { tur: 'hafta', kayma: 0, olcu: 'kcal' };
 const sonKilo = () => (Object.keys(d.kilo).length ? H.kiloEgilimi(d.kilo).at(-1).ortalama : d.profil.kilo);
+const geriBaslik = (ad, soz, geri) => el('div', { class: 'geri-bas' }, el('button', { type: 'button', class: 'yuvarlak', 'aria-label': soz ?? 'Bugün sayfasına dön', onclick: geri ?? (() => git('bugun')) }, '‹'), el('h1', {}, ad));
 function dilimli(ad, secenek, secili, sec) {
   return el('div', { class: 'dilimli', role: 'group', 'aria-label': ad }, Object.entries(secenek).map(([k, m]) => el('button', { type: 'button', 'aria-pressed': String(k === secili), onclick: () => sec(k) }, m)));
 }
@@ -387,7 +397,7 @@ function egzersizCiz() {
   const degis = (y) => { Object.assign(eg, y); egzersizCiz(); };
   const liste = d.egzersiz.filter((e) => e.gun >= p.bas && e.gun <= p.bit).sort((a, b) => (a.gun === b.gun ? b.zaman - a.zaman : a.gun < b.gun ? 1 : -1));
   const oncekiAd = { hafta: 'Önceki hafta', ay: 'Önceki ay', '6ay': 'Önceki 6 ay' }[eg.tur];
-  $('#g-egzersiz').replaceChildren(el('h1', {}, 'Egzersiz'),
+  $('#g-egzersiz').replaceChildren(geriBaslik('Egzersiz', gymden ? 'Gym’e dön' : null, gymden ? () => { location.href = '../gym/'; } : null),
     el('div', { class: 'kutu egz-ust' }, el('div', { class: 'egz-yazi' }, el('p', {}, 'Bu hafta'), el('p', { class: 'buyuk' }, tr(hafta.dk), el('small', {}, ' dakika')), el('p', {}, `${tr(hafta.kcal)} kalori yaktın`)), resim('k-kos'),
       el('div', { class: 'egz-hedef' }, el('div', { class: 'cubuk', role: 'progressbar', 'aria-label': 'Haftalık 150 dakika', 'aria-valuemin': 0, 'aria-valuemax': H.HAFTALIK_DAKIKA, 'aria-valuenow': Math.min(hafta.esdeger, H.HAFTALIK_DAKIKA) }, el('i', { style: `width:${Math.min(100, (hafta.esdeger / H.HAFTALIK_DAKIKA) * 100)}%` })),
         el('p', {}, kalan > 0 ? `Haftalık 150 dakikaya ${tr(kalan)} kaldı. Koşu gibi yoğun dakikalar iki sayılır, ağırlık bu hedefe girmez.` : 'Haftalık 150 dakikayı doldurdun!'))),
@@ -399,7 +409,7 @@ function egzersizCiz() {
       dilimli('Grafikte göster', { kcal: 'Kalori', dk: 'Dakika' }, eg.olcu, (k) => degis({ olcu: k })),
       once.adet ? el('p', { class: 'ikincil', style: 'margin-top:12px' }, `${oncekiAd} ${tr(once.dk)} dakika, ${tr(once.kcal)} kaloriydi.`) : ''),
     el('h2', {}, 'Yaptıkların'),
-    el('div', { class: 'liste' }, liste.length ? liste.map((e) => el('button', { type: 'button', class: 'satir', onclick: () => egzersizAc(e) }, resim(EGZ_IKON[e.tur]), el('span', {}, el('b', {}, H.EGZERSIZ[e.tur].ad), el('small', { class: 'ikincil' }, `${gunAdi(e.gun)}, ${tr(e.dk)} dakika`)), el('span', { class: 'deger' }, tr(e.kcal)))) : el('p', { class: 'bos-yazi' }, 'Bu dönemde egzersiz yok.')),
+    el('div', { class: 'liste' }, liste.length ? liste.map((e) => el('button', { type: 'button', class: 'satir', onclick: () => egzersizAc(e) }, egzIkon(e.tur), el('span', {}, el('b', {}, H.EGZERSIZ[e.tur].ad), el('small', { class: 'ikincil' }, `${gunAdi(e.gun)}, ${tr(e.dk)} dakika`)), el('span', { class: 'deger' }, tr(e.kcal)))) : el('p', { class: 'bos-yazi' }, 'Bu dönemde egzersiz yok.')),
     el('p', { class: 'ikincil', style: 'margin:20px 6px 0' }, 'Yaktığın kalori günlük kalori hedefine eklenmez. Hedefin seçtiğin hareket düzeyindeki sporu zaten içeriyor, eklersek iki kez sayılırdı. O günün su hedefi ise saat başına yarım litre artar.'));
 }
 function egzersizAc(eski) {
@@ -425,7 +435,7 @@ function egzersizAc(eski) {
     if (!yaz()) return; k.close(); eg.kayma = 0; egzersizCiz();
     if (!eski) { window.scrollTo({ top: 0, behavior: 'smooth' }); bildir(`${H.EGZERSIZ[y.tur].ad} eklendi`, () => { d.egzersiz = onceki; yaz(); egzersizCiz(); }); }
   } },
-    el('div', { class: 'egz-tur', role: 'radiogroup', 'aria-label': 'Ne yaptın?' }, Object.entries(H.EGZERSIZ).map(([v, e]) => el('label', {}, el('input', { type: 'radio', name: 'tur', value: v, checked: v === (eski?.tur ?? d.egzersiz.at(-1)?.tur ?? 'yuruyus'), onchange: () => tahmin() }), el('span', {}, resim(EGZ_IKON[v]), e.ad)))),
+    el('div', { class: 'egz-tur', role: 'radiogroup', 'aria-label': 'Ne yaptın?' }, Object.entries(H.EGZERSIZ).map(([v, e]) => el('label', {}, el('input', { type: 'radio', name: 'tur', value: v, checked: v === (eski?.tur ?? d.egzersiz.at(-1)?.tur ?? 'yuruyus'), onchange: () => tahmin() }), el('span', {}, egzIkon(v), e.ad)))),
     el('div', { class: 'iki' }, el('label', {}, 'Dakika', dk), el('label', {}, 'Yakılan kalori', kcal)), not, el('label', {}, 'Gün', tarih), hata,
     el('button', { class: 'ana' }, eski ? 'Kaydet' : 'Ekle'),
     eski && el('button', { type: 'button', class: 'sade tehlike', onclick: () => { const onceki = d.egzersiz; d.egzersiz = onceki.filter((x) => x.id !== eski.id); yaz(); k.close(); egzersizCiz(); bildir('Egzersiz silindi', () => { d.egzersiz = onceki; yaz(); egzersizCiz(); }); } }, 'Egzersizi sil'));
@@ -524,7 +534,7 @@ function ayarCiz() {
     else { hedefKoy({ kcal: Math.round(k), su: Math.round(s), protein: Math.round(p) }); if (yaz()) { ayarCiz(); bildir('Hedeflerin kaydedildi'); } }
   } }, el('label', {}, 'Kalori', g('kcal', h.kcal)), el('div', { class: 'iki' }, el('label', {}, 'Su (ml)', g('su', h.su)), el('label', {}, 'Protein (gram)', g('protein', h.protein))), el('p', { class: 'ikincil' }, `Geri kalan kalori yaklaşık ${tr(H.makrolar(h).karb)} g karbonhidrat ve ${tr(H.makrolar(h).yag)} g yağ eder.`), hata, el('button', { class: 'ana' }, 'Hedefleri kaydet'));
   const dosya = el('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: () => yedekYukle(dosya) });
-  $('#g-ayar').replaceChildren(el('h1', {}, 'Ayarlar'),
+  $('#g-ayar').replaceChildren(geriBaslik('Ayarlar'),
     el('div', { class: 'kutu liste-kutu' }, SORULAR.filter((s) => s.alan !== 'kilo').map((s) => el('button', { type: 'button', class: 'ayar-satir', onclick: () => git('kurulum', s.alan) }, el('span', {}, s.etiket), el('b', {}, s.yaz(d.profil))))),
     el('h2', {}, 'Günlük hedeflerin'), el('div', { class: 'kutu' }, form),
     el('details', { class: 'kutu kaynak' }, el('summary', {}, 'Bu sayılar nereden geliyor?'),
@@ -566,8 +576,8 @@ function git(s, tek) {
   gorun(s); ciz(tek); window.scrollTo(0, 0);
   g.classList.remove('sagdan', 'soldan'); if (fark) { void g.offsetWidth; g.classList.add(fark > 0 ? 'sagdan' : 'soldan'); }
 }
-const ALT = ['seri', 'besin', 'siparis']; // Bugün'den açılan sayfalar
-const SIRA = ['bugun', 'oruc', 'egzersiz', 'kilo', 'ayar'], sira = (s) => SIRA.indexOf(s);
+const ALT = ['seri', 'besin', 'siparis', 'egzersiz', 'ayar']; // Bugün'den açılan sayfalar
+const SIRA = ['bugun', 'mutfak', 'oruc', 'kilo'], sira = (s) => SIRA.indexOf(s);
 function isaretKoy(i, yumusak = true) { const x = $('#menu .isaret'); x.classList.toggle('surukle', !yumusak); x.style.transform = `translateX(calc(${i} * (100% + 4px)))`; }
 function gorun(s) {
   sayfa = s; const menu = ALT.includes(s) ? 'bugun' : s;
@@ -579,7 +589,7 @@ function gorun(s) {
 function ciz(tek) {
   renkler(); if (sayfa === 'kurulum') kurulumCiz(tek); else if (sayfa === 'plan') planCiz(tek); else CIZ[sayfa]();
 }
-const CIZ = { bugun: () => bugunCiz(), oruc: orucCiz, egzersiz: egzersizCiz, kilo: kiloCiz, ayar: ayarCiz, seri: seriCiz, besin: besinCiz, siparis: siparisCiz };
+const CIZ = { bugun: () => bugunCiz(), mutfak: mutfakCiz, oruc: orucCiz, egzersiz: egzersizCiz, kilo: kiloCiz, ayar: ayarCiz, seri: seriCiz, besin: besinCiz, siparis: siparisCiz };
 function renkler() {
   const st = new Date().getHours(), gece = st >= 20 || st < 6;
   document.body.classList.toggle('gece', gece);
@@ -590,7 +600,7 @@ $('#gun-ileri').onclick = () => { if (gun < H.gunAnahtari()) { gun = H.gunKaydir
 document.querySelectorAll('[data-su]').forEach((b) => { b.onclick = () => suEkle(Number(b.dataset.su)); });
 $('#su-geri').onclick = suGeri;
 $('#ekle').onclick = () => ogunAc();
-$('#egz-serit').onclick = () => git('egzersiz');
+$('#egz-serit').onclick = () => { gymden = false; git('egzersiz'); }; $('#ayar-ac').onclick = () => git('ayar');
 $('#oruc-kart').onclick = () => git('oruc');
 $('#seri-kart').onclick = () => { haftaKayma = 0; git('seri'); };
 $('#makro').onclick = () => { makroAc({ ogunler: d.ogunler, hedef: makroHedefi, bugun: H.gunAnahtari() }); git('besin'); }; $('#siparis-kart').onclick = () => { siparisAc(); git('siparis'); };
@@ -600,11 +610,11 @@ hisAyari(d.ayar); const his = hisKur();
 kaydirKur({
   kok: $('#kok'), simdi: () => sayfa, bolum: (ad) => $(`#g-${ad}`), basladi: () => { his.birak(); $(`#g-${sayfa}`).classList.remove('sagdan', 'soldan'); },
   komsu: (yon) => (ALT.includes(sayfa) ? (yon < 0 ? 'bugun' : null) : sira(sayfa) < 0 ? null : SIRA[sira(sayfa) + yon] ?? null),
-  hazirla: (ad) => { if (ad === 'bugun') gun = H.gunAnahtari(); $(`#g-${ad}`).hidden = false; CIZ[ad](); },
+  hazirla: (ad) => { if (ad === 'bugun' || ad === 'mutfak') gun = H.gunAnahtari(); if (ad === 'mutfak') mutfakAc(vakit()); $(`#g-${ad}`).hidden = false; CIZ[ad](); },
   bitir: (ad) => { gorun(ad); renkler(); window.scrollTo(0, 0); cal('gecis'); titret(6); },
   ilerle: (oran, ad, yumusak) => isaretKoy(ALT.includes(sayfa) ? 0 : sira(sayfa) + (ad ? oran : 0), Boolean(yumusak)),
 });
-$('#menu').onclick = (e) => { const b = e.target.closest('[data-git]'); if (b) { if (b.dataset.git === 'bugun') gun = H.gunAnahtari(); git(b.dataset.git); } };
+$('#menu').onclick = (e) => { const b = e.target.closest('[data-git]'); if (b) { if (b.dataset.git === 'bugun' || b.dataset.git === 'mutfak') gun = H.gunAnahtari(); if (b.dataset.git === 'mutfak') mutfakAc(vakit()); git(b.dataset.git); } };
 $('#ogun-d').addEventListener('click', (e) => { if (e.target === e.currentTarget && ![...e.currentTarget.querySelectorAll('input[type=text]')].some((i) => i.value)) e.currentTarget.close(); });
 // Uygulama gece açık kalırsa yeni güne geç
 let sonGun = H.gunAnahtari();
@@ -620,7 +630,8 @@ document.querySelectorAll('#uzun img').forEach((i) => i.addEventListener('load',
 window.addEventListener('resize', uclariOlc);
 const guncel = d.profil && hesapGuncelle();
 if (guncel) { if (yaz()) setTimeout(() => bildir(`Hedeflerin güncellendi: ${guncel}`), 600); }
-git('bugun'); odulKontrol(1400);
+gymden = location.hash === '#egzersiz' && Boolean(d.profil); if (location.hash) history.replaceState(null, '', location.pathname);
+git(gymden ? 'egzersiz' : 'bugun'); odulKontrol(1400);
 // Gym'den ya da başka sekmeden gelen değişikliği al; açık pencere ve kurulum bozulmasın
 const tazele = () => { if ($('dialog[open]') || sayfa === 'kurulum' || sayfa === 'plan') return; d = oku(); if (d.profil) ciz(); else location.reload(); };
 window.addEventListener('pageshow', (e) => { if (e.persisted) tazele(); });

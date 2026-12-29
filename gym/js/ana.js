@@ -9,7 +9,7 @@ import { kurulumKarti } from './kurulum.js';
 import { openWorkoutMode } from './odak.js';
 import { getProgramList } from './olusturucu.js';
 import { escapeHtml, getLocalDateKey } from './ortak.js';
-import { gunZamani } from '../../ortak/kopru.js';
+import { foodBugun, gunZamani } from '../../ortak/kopru.js';
 
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
 const gunAdi = (d, i) => d.name || d.title || d.shortLabel || `Gün ${i + 1}`;
@@ -68,10 +68,17 @@ function haftaKarti() {
   return kart;
 }
 
+// Koşu, yüzme, boks gibi ağırlık dışı sporlar Food'un egzersiz listesinde tutulur; yakılan kalori ikisinin toplamıdır
+function kardiyoKarti() {
+  const f = foodBugun(), a = document.createElement('a'); a.className = 'kardiyo-kart'; a.href = '../food/#egzersiz';
+  a.innerHTML = `<span><b>${f?.yakilan ? `Bugün ${f.yakilan.toLocaleString('tr-TR')} kalori yaktın` : 'Kardiyo ve diğerleri'}</b><small>${f ? 'Koşu, yüzme, boks, fonksiyonel ekle' : 'Food’u kur, yaktığın kaloriyi hesaplayayım'}</small></span><i aria-hidden="true">+</i>`;
+  return a;
+}
+
 export function renderHomeMenu() {
   const main = document.getElementById('main'), sayfa = document.createElement('div'), gunler = butunGunler(), kopek = anaKopek(renderHomeMenu, onerilenGun(gunler)?.ad);
   sayfa.className = 'bugun';
-  sayfa.append(...[kopek, antrenmanKarti(gunler), haftaKarti()].filter(Boolean));
+  sayfa.append(...[kopek, antrenmanKarti(gunler), kardiyoKarti(), haftaKarti()].filter(Boolean));
   sayfa.addEventListener('click', (e) => { const b = e.target.closest('[data-git]'); if (!b) return; if (b.dataset.git === '2') S.historySubTab = 'gecmis'; sayfayaGit(Number(b.dataset.git)); });
   main.replaceChildren(sayfa);
 }

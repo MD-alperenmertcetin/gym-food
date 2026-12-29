@@ -87,5 +87,5 @@ export function siradakiAntrenman(veri) {
 export function foodBugun() {
   const d = foodOku(); if (!d) return null;
   const g = H.gunAnahtari(), h = d.hedefler.filter((x) => x.gun <= g).at(-1) ?? d.hedefler[0], o = d.ogunler.filter((x) => x.gun === g), topla = (a) => o.reduce((t, x) => t + (x[a] || 0), 0);
-  return { isim: d.profil.isim || '', kcal: topla('kcal'), hedef: h.kcal, protein: topla('protein'), proteinHedef: h.protein, karb: topla('karb'), karbHedef: H.makrolar(h).karb, yag: topla('yag'), yagHedef: H.makrolar(h).yag, su: d.su[g] || 0, suHedef: h.su + H.egzersizSuyu(H.egzersizOzeti(d.egzersiz || [], g, g).dk) };
+  return { isim: d.profil.isim || '', yakilan: H.egzersizOzeti(d.egzersiz || [], g, g).kcal, kcal: topla('kcal'), hedef: h.kcal, protein: topla('protein'), proteinHedef: h.protein, karb: topla('karb'), karbHedef: H.makrolar(h).karb, yag: topla('yag'), yagHedef: H.makrolar(h).yag, su: d.su[g] || 0, suHedef: h.su + H.egzersizSuyu(H.egzersizOzeti(d.egzersiz || [], g, g).dk) };
 }
