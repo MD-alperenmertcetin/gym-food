@@ -3,6 +3,7 @@ import { getAppSettings, playTimerBeep, saveAppSettings, toggleTheme } from './a
 import { exportBackupJSON } from './depo.js';
 import { exportHistoryCSV } from './gecmis.js';
 import { createPageTopNav } from './gezinti.js';
+import { kopekSecici } from './kopek.js';
 import { clearPageIntervals, showAppToast } from './ortak.js';
 
 // --- AYARLAR, TEMA & YEDEKLEME ---
@@ -49,7 +50,11 @@ export function renderSettingsSection() {
     };
   });
   themeCard.querySelector('#st-light').onchange = () => toggleTheme();
-  main.appendChild(themeCard);
+  const kopekKarti = document.createElement('div');
+  kopekKarti.className = 'settings-card';
+  kopekKarti.innerHTML = '<div class="analysis-title" style="font-size:19px; margin-bottom:10px;">Antrenman arkadaşın</div>';
+  kopekKarti.appendChild(kopekSecici(renderSettingsSection));
+  main.append(kopekKarti, themeCard);
 
   const timerCard = document.createElement('div');
   timerCard.className = 'settings-card';

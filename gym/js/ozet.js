@@ -1,5 +1,6 @@
 // Antrenman sonu özeti ve paylaşım kartı
 import { renderView } from './gezinti.js';
+import { ozetKopegi } from './kopek.js';
 import { escapeHtml, getLocalDateKey, showAppToast } from './ortak.js';
 
 const fmtKg = value => `${Math.round(Number(value)||0).toLocaleString('tr-TR')} kg`;
@@ -122,6 +123,8 @@ export function showWorkoutCompletionSummary(entry, prCount) {
     ${entry.note?`<section class="tf-summary-section"><div class="tf-summary-section-head"><h2>Antrenman notu</h2><span>SESSION NOTE</span></div><div style="color:var(--text-dim);font-size:12px;line-height:1.55;white-space:pre-wrap">${escapeHtml(entry.note)}</div></section>`:''}
     <div class="tf-summary-actions"><button type="button" class="tf-summary-return" id="tf-summary-return">Antrenman sayfasına dön <span aria-hidden="true">↗︎</span></button><button type="button" class="tf-summary-share" id="tf-summary-share">Paylaşım kartını indir</button></div>
   </div>`;
+  const kopek = ozetKopegi(entry, Number(prCount) || 0);
+  if (kopek) screen.querySelector('.tf-summary-hero').after(kopek);
   screen.style.display='block';
   const returnBtn=screen.querySelector('#tf-summary-return');
   returnBtn.addEventListener('click', () => { ozetiKapat(); renderView(); showAppToast('Antrenman kaydın hazır. Güzel çalışma!'); });

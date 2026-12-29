@@ -61,3 +61,7 @@ test('ortak yedek gidip gelince aynı kalır, bozuğu reddeder', () => {
   assert.throws(() => Y.yedekCoz('x'), /yedek değil/); assert.throws(() => Y.yedekCoz('{"app":"Trak Fitness"}'), /Trak/);
   assert.throws(() => Y.yedekCoz(JSON.stringify({ ...JSON.parse(metin), food: { surum: 1 } })), /bozuk/);
 });
+test('köpek seçimi yedekten geri gelir, bilinmeyen karakter atılır', () => {
+  assert.equal(T.temizDurum({ __meta_settings: { karakter: 'sert' } }).__meta_settings.karakter, 'sert');
+  assert.equal('karakter' in T.temizDurum({ __meta_settings: { karakter: '<b>' } }).__meta_settings, false);
+});

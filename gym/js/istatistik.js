@@ -107,7 +107,7 @@ export function getExerciseHistoryStats(exName) { return hareketGecmisi().get(no
 export function getAllPRMap() { return [...hareketGecmisi().values()].filter(k => k.bestWeight > 0).sort((a, b) => b.best1RM - a.best1RM || b.last.date - a.last.date); }
 
 /* ---------- Haftalar ---------- */
-function haftaBasi(date = new Date()) {
+export function haftaBasi(date = new Date()) {
   const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   return d;

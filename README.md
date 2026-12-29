@@ -4,6 +4,7 @@ Antrenman ve beslenme takibi tek uygulamada. Yalnız telefon düzeni var. Sunucu
 
 - `index.html`, `ana/` ana ekran ve ortak yedek
 - `gym/` antrenman bölümü, Trak Fitness'tan (haktanerk/antrenmanlistesi)
+- `gym/js/kopek.js` antrenman arkadaşı: karakterler ve sözleri
 - `gym/css/telefon.css` telefon düzeni: dokunma boyutları, çentik boşlukları, alt menü
 - `food/` beslenme bölümü, Kilo Takip'ten (ambitiousslime/kilo-takip)
 - `ortak/kopru.js` iki bölümün birbirinin verisine dokunduğu tek yer

@@ -5,6 +5,7 @@ import { getAppSettings, playTimerBeep } from './ayar.js';
 import { kaydet, seansKaydet, yarimSeansOku, yarimSeansSil, yarimSeansYaz } from './depo.js';
 import { antrenmanAcik, renderView } from './gezinti.js';
 import { getExerciseHistoryStats } from './istatistik.js';
+import { molaKopegi } from './kopek.js';
 import { clearPageIntervals, escapeHtml, fmt, fmtTime, openImageModal, showAppToast, showConfirmModal } from './ortak.js';
 import { showWorkoutCompletionSummary } from './ozet.js';
 
@@ -218,7 +219,7 @@ function buildWMCarousel() {
             <button class="timer-btn reset" aria-label="Sayacı sıfırla">↺</button>
             <button class="timer-btn timer-adjust" data-seconds="15">+15</button>
           </div>
-          <div class="wm-rest-note">Her tamamlanan setten sonra otomatik başlayabilir.</div>
+          <div class="kopek-mola" aria-live="polite" hidden></div>
         </section>
       </div>
 
@@ -288,12 +289,14 @@ function buildWMCarousel() {
       timerDisplay.textContent = fmtTime(ex.timeLeft);
       timerDisplay.classList.toggle('running', ex.timerRunning);
       timerDisplay.classList.toggle('done', ex.timeLeft <= 0);
+      card.querySelector('.kopek-mola').hidden = !ex.timerRunning;
       updateWMMiniTimer();
     };
     const startWMTimer = (resetFirst = false) => {
       if (ex.timerInterval) clearInterval(ex.timerInterval);
       if (resetFirst || ex.timeLeft <= 0) ex.timeLeft = ex.restSeconds;
       ex.timerRunning = true;
+      molaKopegi(card.querySelector('.kopek-mola'), ex);
       timerStartBtn.textContent = 'Durdur';
       timerStartBtn.className = 'timer-btn pause';
       ex.targetEndTime = Date.now() + (ex.timeLeft * 1000);

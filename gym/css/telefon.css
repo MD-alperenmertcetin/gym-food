@@ -128,3 +128,28 @@ dialog.ex-modal::backdrop { background: none; }
 #main :is(.feature-action.active, .metric-pill.active, .muscle-chip.active) { background: var(--accent) !important; color: var(--btn-text) !important; border-color: transparent !important; }
 #main .weight-display { flex: 1 1 0 !important; min-width: 0 !important; gap: 6px !important; padding-inline: 6px !important; }
 #main .weight-display .wnum-input { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
+
+/* Antrenman arkadaşı köpek */
+.kopek { position: relative; display: block; flex: none; width: 92px; }
+.kopek .govde { display: block; width: 100%; height: auto; }
+.kopek .taki { position: absolute; height: auto; }
+.kopek.otur.tatli .taki { left: 34%; top: -7%; width: 32%; transform: rotate(14deg); }
+.kopek.otur.sert .taki { left: 10%; top: 13%; width: 47%; transform: rotate(1deg); }
+.kopek.kutla.tatli .taki { left: 46%; top: -6%; width: 36%; transform: rotate(24deg); }
+.kopek.kutla.sert .taki { left: 26%; top: 7%; width: 50%; transform: rotate(16deg); }
+.kopek-konus { display: flex; align-items: center; gap: 16px; padding: 8px 2px 14px; }
+.kopek-konus p { position: relative; margin: 0; padding: 12px 14px; border-radius: 16px; background: var(--surface-2); color: var(--text); font: 600 15px/1.4 'Inter', sans-serif; text-wrap: pretty; }
+.kopek-konus p::before { content: ""; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
+.kopek-konus.kutla .kopek { width: 118px; }
+.kopek-konus.kutla p { font-size: 18px; }
+#workout-mode-screen .kopek-mola { grid-column: 1 / -1; }
+#workout-mode-screen .kopek-mola .kopek-konus { padding: 6px 0 0; }
+#workout-mode-screen .kopek-mola .kopek { width: 58px; }
+#workout-mode-screen .kopek-mola p { padding: 9px 12px; font-size: 14px; background: var(--surface-3); }
+.kopek-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#main .kopek-sec button { display: grid !important; justify-items: center; align-content: end; gap: 4px; min-width: 0; padding: 18px 8px 12px !important; border: 2px solid var(--line) !important; border-radius: 16px !important; background: var(--surface-2) !important; color: var(--text) !important; font-family: 'Inter', sans-serif; cursor: pointer; }
+#main .kopek-sec button[aria-pressed=true] { border-color: var(--accent) !important; }
+.kopek-sec b { font-size: 16px; margin-top: 8px; }
+.kopek-sec small { font-size: 12px; line-height: 1.35; color: var(--text-dim); }
+#main .kopek-sec .yok { grid-column: 1 / -1; padding-block: 10px !important; }
+.kopek-sec .yok b { margin: 0; font-size: 14px; }

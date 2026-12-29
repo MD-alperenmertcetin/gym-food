@@ -1,7 +1,7 @@
 /* Bu dosyayı elle değiştirme: araclar/surum.mjs üretir, kaynağı araclar/sw-kaynak.js.
    Dosyalar önce telefondaki kopyadan açılır, salonda çekmeyen internet uygulamayı bekletmez.
    Yeni sürüm arkada iner ve bir sonraki sayfa geçişinde devreye girer. */
-const DEPO = 'gym-food-2ef1e8e888';
+const DEPO = 'gym-food-e613a043ad';
 const DOSYALAR = [
  "./",
  "food/",
@@ -91,6 +91,8 @@ const DOSYALAR = [
  "food/yazi/fredoka-tr-700.woff2",
  "gym/css/gym.css",
  "gym/css/telefon.css",
+ "gym/gorsel/gozluk.svg",
+ "gym/gorsel/kurdele.svg",
  "gym/index.html",
  "gym/js/ana.js",
  "gym/js/analiz.js",
@@ -109,6 +111,7 @@ const DOSYALAR = [
  "gym/js/koc.js",
  "gym/js/kockartlari.js",
  "gym/js/kocozeti.js",
+ "gym/js/kopek.js",
  "gym/js/listeler.js",
  "gym/js/odak.js",
  "gym/js/olcum.js",

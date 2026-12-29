@@ -3,6 +3,7 @@ import { buildInsights } from './analiz.js';
 import { S } from './durum.js';
 import { openCoachingMenu, openSettingsMenu, openSpecificProgram, openWorkoutListsMenu, sayfayaGit } from './gezinti.js';
 import { exList, getCoachPreferences, getDashboardStats, getScheduledWorkout, gorunenAd, recentRows, rowMetrics, tarihOku } from './istatistik.js';
+import { anaKopek } from './kopek.js';
 import { openWorkoutMode } from './odak.js';
 import { getProgramList } from './olusturucu.js';
 import { escapeHtml, getLocalDateKey } from './ortak.js';
@@ -181,6 +182,8 @@ export function renderHomeMenu() {
     <div class="tf9-home-note"><span><b>Hedefin:</b> ${escapeHtml(goalText)} · haftada ${Number(prefs.trainingDays)||4} gün</span><span>Tonaj tek başına performans göstergesi değildir.</span></div>
     </section>
   `;
+  const kopek = anaKopek(renderHomeMenu);
+  if (kopek) dashboard.prepend(kopek);
   main.appendChild(dashboard);
 
   const actions = {
