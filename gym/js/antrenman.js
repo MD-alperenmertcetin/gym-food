@@ -1,4 +1,5 @@
 // Program günü ekranı, set kayıtları ve ilerleme sinyali
+import { oneriKopegi } from './kopek.js';
 import { getAppSettings, playTimerBeep } from './ayar.js';
 import { kaydet, kaydetSonra, seansKaydet } from './depo.js';
 import { S } from './durum.js';
@@ -174,7 +175,7 @@ function getWorkingSetDetails(point) {
   return (point?.setDetails || []).filter(set => set.type !== 'W' && (parseFloat(set.w) || 0) > 0 && (parseFloat(set.r) || 0) > 0);
 }
 
-function getExerciseCoachingSignal(exercise, stats) {
+export function getExerciseCoachingSignal(exercise, stats) {
   const repRange = getExerciseRepRange(exercise);
   const plannedSets = parseSetsTotal(exercise.sr || exercise.sets);
   const recent = stats.series.slice(-4);
@@ -213,7 +214,7 @@ function getExerciseCoachingSignal(exercise, stats) {
   return { kind: 'observe', repRange, plannedSets, sessions, recent };
 }
 
-function getSuggestedLoadIncrement(weight) {
+export function getSuggestedLoadIncrement(weight) {
   const percentageStep = Math.round(weight * 0.025 * 2) / 2;
   return Math.round(Math.max(0.5, percentageStep) * 10) / 10;
 }
@@ -440,7 +441,7 @@ export function renderDaySection(day, main, isReadOnly) {
     }
     const lastHintHtml = (hist.last
       ? `<div class="last-session-pill" title="Dokunarak son ağırlığı uygula">Son: <b>${fmt(hist.last.weight)} kg</b> · ${hist.last.sets} set · ~${hist.last.repsAvg} tek · 1RM ~${fmt(hist.last.est1RM)} kg</div>`
-      : '') + coachingHtml;
+      : '') + (coachingHtml && `<div class="kopek-oneri">${coachingHtml}</div>`);
 
     const setsTotal = parseSetsTotal(ex.sr || ex.sets);
     const defaultReps = ex.reps || (ex.sr && String(ex.sr).includes('x') ? String(ex.sr).split('x')[1] : '10');
@@ -475,6 +476,8 @@ export function renderDaySection(day, main, isReadOnly) {
       <div class="timer-row"><button class="timer-btn timer-adjust" data-seconds="-15">−15</button><div class="timer-display">00:00</div><button class="timer-btn start">Başlat</button><button class="timer-btn reset">↺</button><button class="timer-btn timer-adjust" data-seconds="15">+15</button></div>
     `;
     card.querySelector('.link-btn').onclick = () => openImageModal(ex.name);
+    const oneri = card.querySelector('.kopek-oneri');
+    if (oneri && hist.last) oneriKopegi(oneri, { sinyal: signal, son: hist.last.weight, enIyi: hist.bestWeight, agirlik: hist.last.weight });
     let sessionExerciseName = ex.name;
 
     const wInput = card.querySelector('.wnum-input');

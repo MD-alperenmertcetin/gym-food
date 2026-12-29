@@ -127,7 +127,7 @@ export function showWorkoutCompletionSummary(entry, prCount) {
   if (kopek) screen.querySelector('.tf-summary-hero').after(kopek);
   screen.style.display='block';
   const returnBtn=screen.querySelector('#tf-summary-return');
-  returnBtn.addEventListener('click', () => { ozetiKapat(); renderView(); showAppToast('Antrenman kaydın hazır. Güzel çalışma!'); });
+  returnBtn.addEventListener('click', () => { ozetiKapat(); renderView(); window.scrollTo(0, 0); showAppToast('Antrenman kaydın hazır. Güzel çalışma!'); });
   screen.querySelector('#tf-summary-share')?.addEventListener('click',()=>{
     downloadWorkoutShareCard(entry,Number(prCount)||0);
   });

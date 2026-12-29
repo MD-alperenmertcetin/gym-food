@@ -129,27 +129,45 @@ dialog.ex-modal::backdrop { background: none; }
 #main .weight-display { flex: 1 1 0 !important; min-width: 0 !important; gap: 6px !important; padding-inline: 6px !important; }
 #main .weight-display .wnum-input { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
 
-/* Antrenman arkadaşı köpek */
-.kopek { position: relative; display: block; flex: none; width: 92px; }
-.kopek .govde { display: block; width: 100%; height: auto; }
-.kopek .taki { position: absolute; height: auto; }
-.kopek.otur.tatli .taki { left: 34%; top: -7%; width: 32%; transform: rotate(14deg); }
-.kopek.otur.sert .taki { left: 10%; top: 13%; width: 47%; transform: rotate(1deg); }
-.kopek.kutla.tatli .taki { left: 46%; top: -6%; width: 36%; transform: rotate(24deg); }
-.kopek.kutla.sert .taki { left: 26%; top: 7%; width: 50%; transform: rotate(16deg); }
+/* Antrenman arkadaşı köpek. Pozların eni değişir, boyu ekrandaki yerine göre sabittir */
+.kopek { --boy: 124px; position: relative; display: block; flex: none; max-width: 46%; }
+.kopek .govde { display: block; height: var(--boy); width: auto; max-width: 100%; object-fit: contain; }
+.kopek .atlet { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .kopek-konus { display: flex; align-items: center; gap: 16px; padding: 8px 2px 14px; }
 .kopek-konus p { position: relative; margin: 0; padding: 12px 14px; border-radius: 16px; background: var(--surface-2); color: var(--text); font: 600 15px/1.4 'Inter', sans-serif; text-wrap: pretty; }
 .kopek-konus p::before { content: ""; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
-.kopek-konus.kutla .kopek { width: 118px; }
-.kopek-konus.kutla p { font-size: 18px; }
+/* Antrenman sonu: köpek ortada ve büyük, söz altında */
+.kopek-konus.kutla { flex-direction: column; gap: 18px; padding-bottom: 20px; }
+.kopek-konus.kutla .kopek { --boy: 250px; max-width: 80%; }
+.kopek-konus.kutla p { font-size: 18px; text-align: center; }
+.kopek-konus.kutla p::before { left: 50%; top: -7px; margin: 0 0 0 -7px; }
+#workout-summary-screen .tf-summary-kpi strong { font-size: clamp(18px, 6vw, 24px) !important; letter-spacing: -.5px !important; }
 #workout-mode-screen .kopek-mola { grid-column: 1 / -1; }
 #workout-mode-screen .kopek-mola .kopek-konus { padding: 6px 0 0; }
-#workout-mode-screen .kopek-mola .kopek { width: 58px; }
+#workout-mode-screen .kopek-mola .kopek { --boy: 84px; }
 #workout-mode-screen .kopek-mola p { padding: 9px 12px; font-size: 14px; background: var(--surface-3); }
+/* Setten önceki öneri baloncuğu */
+.kopek-oneri .kopek-konus { gap: 14px; padding: 2px 0 4px; }
+.kopek-oneri .kopek { --boy: 92px; }
+.kopek-oneri .kopek-konus p { flex: 1; padding: 10px 12px; font-size: 14px; }
+#workout-mode-screen .kopek-uygula, #main .kopek-uygula { display: block; width: 100%; min-height: 44px; margin-top: 8px; border: 0; border-radius: 11px; background: var(--accent) !important; color: var(--btn-text) !important; font: 700 15px 'Inter', sans-serif; cursor: pointer; }
 .kopek-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-#main .kopek-sec button { display: grid !important; justify-items: center; align-content: end; gap: 4px; min-width: 0; padding: 18px 8px 12px !important; border: 2px solid var(--line) !important; border-radius: 16px !important; background: var(--surface-2) !important; color: var(--text) !important; font-family: 'Inter', sans-serif; cursor: pointer; }
+#main .kopek-sec button { display: grid !important; justify-items: center; align-content: end; gap: 4px; min-width: 0; padding: 16px 8px 12px !important; border: 2px solid var(--line) !important; border-radius: 16px !important; background: var(--surface-2) !important; color: var(--text) !important; font-family: 'Inter', sans-serif; cursor: pointer; }
 #main .kopek-sec button[aria-pressed=true] { border-color: var(--accent) !important; }
+.kopek-sec .kopek { max-width: 100%; }
 .kopek-sec b { font-size: 16px; margin-top: 8px; }
 .kopek-sec small { font-size: 12px; line-height: 1.35; color: var(--text-dim); }
 #main .kopek-sec .yok { grid-column: 1 / -1; padding-block: 10px !important; }
 .kopek-sec .yok b { margin: 0; font-size: 14px; }
+/* Süre bitti: köpek büyür, söz balondan taşar */
+#workout-mode-screen .kopek-mola .kopek-konus.bas { gap: 12px; }
+#workout-mode-screen .kopek-mola .bas .kopek { --boy: 124px; }
+#workout-mode-screen .kopek-mola .bas p { padding: 0; background: none; color: var(--accent); font: 800 clamp(30px, 11.5vw, 52px)/1 'Barlow Condensed', sans-serif; }
+#workout-mode-screen .kopek-mola .bas p::before { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .kopek-konus.bas .kopek { animation: kopek-bas .5s cubic-bezier(.3, 1.8, .5, 1) 3; transform-origin: 50% 100%; }
+  .kopek-konus.bas p { animation: soz-bas .35s cubic-bezier(.3, 1.8, .5, 1) both; transform-origin: 0 50%; }
+}
+@keyframes kopek-bas { 0% { transform: scale(1, .9); } 60% { transform: scale(1.06, 1.12); } 100% { transform: none; } }
+@keyframes soz-bas { from { transform: scale(.4) rotate(-8deg); opacity: 0; } to { transform: rotate(-3deg); opacity: 1; } }
+
