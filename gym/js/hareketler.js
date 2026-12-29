@@ -62,3 +62,11 @@ export function kasBilgisi(ex) {
   };
 }
 export function getExerciseMuscleKey(ex) { return kasBilgisi(ex).muscleKey; }
+
+/* + ve − düğmesinin kaç kilo oynattığı. Dambıl ve küçük kaslarda 1, barda 2,5; hareket başına değiştirilebilir. */
+export const ADIMLAR = [0.5, 1, 2.5, 5];
+export function kiloAdimi(ad) {
+  const s = S.veri.session_state.__meta_steps?.[normalizeExerciseName(ad)]; if (ADIMLAR.includes(s)) return s;
+  return /dumbbell|dambil/.test(normalizeExerciseName(ad)) || ['biceps', 'triceps', 'onkol'].includes(getExerciseInfo(ad).muscleKey) || /raise|fly|facepull/.test(normalizeExerciseName(ad)) ? 1 : 2.5;
+}
+export function adimYaz(ad, adim) { (S.veri.session_state.__meta_steps ||= {})[normalizeExerciseName(ad)] = adim; kaydetSonra(); }

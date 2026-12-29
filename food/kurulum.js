@@ -10,6 +10,9 @@ const HAREKET = {
 };
 const HIZ = { 0.25: ['i-kaplumbaga', 'Rahat', 'Haftada 0,25 kg'], 0.5: ['i-kopek', 'Dengeli', 'Haftada 0,5 kg'], 0.75: ['i-tavsan', 'Zorlayıcı', 'Haftada 0,75 kg'] };
 
+const ALMA_HIZI = { 0.15: ['i-kaplumbaga', 'Sakin', 'Haftada 0,15 kg'], 0.25: ['i-kopek', 'Dengeli', 'Haftada 0,25 kg'], 0.4: ['i-tavsan', 'Hızlı', 'Haftada 0,4 kg, bir kısmı yağ olur'] };
+const hizlar = (y) => (H.amac(y) > 0 ? ALMA_HIZI : HIZ);
+
 export const SORULAR = [
   { alan: 'ad', renk: 'sari', poz: 'k-kutu', soru: () => 'Köpeğinin adı ne olsun?', alt: () => 'Her gün onunla görüşeceksin.', etiket: 'Köpeğinin adı', yaz: (p) => p.ad },
   { alan: 'isim', renk: 'pembe', poz: 'k-otur', soru: () => 'Senin adın ne?', alt: (y) => `${y.ad || 'Köpeğin'} sana böyle seslenecek.`, etiket: 'Senin adın', yaz: (p) => p.isim || 'Yazılmadı' },
@@ -17,9 +20,9 @@ export const SORULAR = [
   { alan: 'yas', renk: 'sari', poz: 'k-pasta', soru: () => 'Kaç yaşındasın?', etiket: 'Yaş', yaz: (p) => `${p.yas}` },
   { alan: 'boy', renk: 'yesil', poz: 'k-boy', soru: () => 'Boyun kaç?', etiket: 'Boy', yaz: (p) => `${tr(p.boy, p.boy % 1 ? 1 : 0)} cm` },
   { alan: 'kilo', renk: 'mavi', poz: 'k-tarti', soru: () => 'Şu an kaç kilosun?', alt: () => 'Tam bilmiyorsan yaklaşık yaz, sonra tartılırsın.', etiket: 'Başlangıç kilosu', yaz: (p) => `${tr(p.kilo, 1)} kg` },
-  { alan: 'hedefKilo', renk: 'pembe', poz: 'k-sevinc', soru: () => 'Kaç kilo olmak istiyorsun?', etiket: 'Hedef kilo', yaz: (p) => `${tr(p.hedefKilo, 1)} kg` },
+  { alan: 'hedefKilo', renk: 'pembe', poz: 'k-sevinc', soru: () => 'Kaç kilo olmak istiyorsun?', alt: () => 'Vermek, almak ya da olduğun yerde kalmak, hepsi olur.', etiket: 'Hedef kilo', yaz: (p) => `${tr(p.hedefKilo, 1)} kg` },
   { alan: 'hareket', renk: 'yesil', poz: 'k-kos', soru: () => 'Günün nasıl geçiyor?', etiket: 'Hareket', yaz: (p) => HAREKET[p.hareket][1] },
-  { alan: 'hiz', renk: 'mor', poz: 'k-kos', soru: () => 'Ne hızla gidelim?', etiket: 'Hız', yaz: (p) => HIZ[p.hiz]?.[2] ?? `Haftada ${tr(p.hiz, 2)} kg` },
+  { alan: 'hiz', renk: 'mor', poz: 'k-kos', soru: () => 'Ne hızla gidelim?', etiket: 'Hız', yaz: (p) => (H.amac(p) ? `Haftada ${tr(H.uygunHiz(p), 2)} kg` : 'Koruma') },
 ];
 const CETVEL = {
   yas: { min: 18, max: 100, adim: 1, buyuk: 5, etiket: 5, birim: 'yaş', ilk: () => 25 },
@@ -96,7 +99,7 @@ export function kurulumAc(kok, { profil, simdiki, sonKilo, tek, bitti, vazgec })
     sonuc();
   }
   function ciz(yeni, yon) {
-    i = yeni; const s = sorular[i]; hata.textContent = '';
+    i = yeni; const s = sorular[i]; hata.textContent = ''; if (s.alan === 'hiz' && y.hiz) y.hiz = H.uygunHiz(y);
     if (s.alan in CETVEL && !Number.isFinite(y[s.alan])) y[s.alan] = CETVEL[s.alan].ilk(y);
     form.dataset.renk = s.renk; geri.style.visibility = i === 0 && !vazgec ? 'hidden' : 'visible';
     cubuk.style.width = `${((i + 1) / (sorular.length + 1)) * 100}%`; cubuk.parentElement?.setAttribute('aria-valuenow', i + 1);
@@ -107,9 +110,9 @@ export function kurulumAc(kok, { profil, simdiki, sonKilo, tek, bitti, vazgec })
       govde = el('div', {}, g, s.alan === 'ad' && el('div', { class: 'oneri' }, ['Sosis', 'Fındık', 'Karamel', 'Bonibon'].map((a) => el('button', { type: 'button', onclick: () => { g.value = a; y.ad = a; hata.textContent = ''; } }, a))));
     } else if (s.alan === 'cinsiyet') govde = el('div', { class: 'ikili' }, kartlar({ erkek: ['i-erkek', 'Erkek'], kadin: ['i-kadin', 'Kadın'] }, y.cinsiyet, (k) => sec('cinsiyet', k)));
     else if (s.alan === 'hareket') govde = kartlar(HAREKET, y.hareket, (k) => sec('hareket', k));
-    else if (s.alan === 'hiz') govde = kartlar(Object.fromEntries(Object.entries(HIZ).map(([k, v]) => { const h = H.hedefHesapla({ ...y, hiz: Number(k) }); return [k, [v[0], v[1], `${v[2]}${h.hafta ? `, yaklaşık ${h.hafta} hafta` : ''}`]]; })), y.hiz, (k) => sec('hiz', Number(k)));
+    else if (s.alan === 'hiz') govde = kartlar(Object.fromEntries(Object.entries(hizlar(y)).map(([k, v]) => { const h = H.hedefHesapla({ ...y, hiz: Number(k) }); return [k, [v[0], v[1], `${v[2]}${h.hafta ? `, yaklaşık ${h.hafta} hafta` : ''}`]]; })), y.hiz, (k) => sec('hiz', Number(k)));
     else {
-      const yazNot = () => { if (s.alan !== 'hedefKilo') return; const f = y.kilo - y.hedefKilo, m = kontrol('hedefKilo'); not.textContent = m || (f > 0.05 ? `${tr(f, 1)} kilo vereceksin.` : 'Kilonu koruyacaksın.'); };
+      const yazNot = () => { if (s.alan !== 'hedefKilo') return; const f = y.kilo - y.hedefKilo, m = kontrol('hedefKilo'); not.textContent = m || (f > 0.05 ? `${tr(f, 1)} kilo vereceksin.` : f < -0.05 ? `${tr(-f, 1)} kilo alacaksın.` : 'Kilonu koruyacaksın.'); };
       not = el('p', { class: 'k-not', role: 'status' });
       govde = el('div', {}, cetvel(CETVEL[s.alan], y[s.alan], s.etiket, (v) => { y[s.alan] = v; hata.textContent = ''; yazNot(); }), not); yazNot();
     }
@@ -122,13 +125,13 @@ export function kurulumAc(kok, { profil, simdiki, sonKilo, tek, bitti, vazgec })
   let bekle;
   function sec(alan, deger) {
     y[alan] = deger; hata.textContent = '';
-    sahne.querySelectorAll('.kart-sec').forEach((b, k) => b.setAttribute('aria-pressed', String(Object.keys(alan === 'cinsiyet' ? { erkek: 1, kadin: 1 } : alan === 'hareket' ? HAREKET : HIZ)[k] === String(deger))));
+    sahne.querySelectorAll('.kart-sec').forEach((b, k) => b.setAttribute('aria-pressed', String(Object.keys(alan === 'cinsiyet' ? { erkek: 1, kadin: 1 } : alan === 'hareket' ? HAREKET : hizlar(y))[k] === String(deger))));
     clearTimeout(bekle); const s = i; bekle = setTimeout(() => { if (i === s && form.isConnected && !tek) ileri(); }, 320);
   }
   function sonuc() {
-    clearTimeout(bekle); const s = H.hedefHesapla(y), m = H.makrolar(s), hedef = { kcal: s.kcal, su: s.su, protein: s.protein };
+    clearTimeout(bekle); y.hiz = H.uygunHiz(y); const s = H.hedefHesapla(y), m = H.makrolar(s), hedef = { kcal: s.kcal, su: s.su, protein: s.protein };
     form.dataset.renk = 'sari'; cubuk.style.width = '100%'; hata.textContent = ''; devam.hidden = true;
-    const not = y.kilo > y.hedefKilo ? (s.hafta ? `Böyle gidersen ${tr(y.hedefKilo, y.hedefKilo % 1 ? 1 : 0)} kiloya yaklaşık ${s.hafta} haftada inersin.` : 'Bu hedefle açık çok küçük kalıyor. Hareketini artırırsan daha rahat verirsin.') : 'Bu hedef kilonu korur.';
+    const not = y.kilo > y.hedefKilo ? (s.hafta ? `Böyle gidersen ${tr(y.hedefKilo, y.hedefKilo % 1 ? 1 : 0)} kiloya yaklaşık ${s.hafta} haftada inersin.` : 'Bu hedefle açık çok küçük kalıyor. Hareketini artırırsan daha rahat verirsin.') : y.kilo < y.hedefKilo ? `${s.hafta ? `Böyle gidersen ${tr(y.hedefKilo, y.hedefKilo % 1 ? 1 : 0)} kiloya yaklaşık ${s.hafta} haftada çıkarsın. ` : ''}Alınan kilonun kas olması için yanında ağırlık çalış.` : 'Bu hedef kilonu korur.';
     sahne.className = 'k-sahne sonuc';
     sahne.replaceChildren(el('div', { class: 'k-ic sagdan' }, resim('k-sevinc', 'k-poz'), el('h1', {}, tek ? 'Yeni günlük hedefin' : `Hazırız ${y.isim}!`),
       el('p', { class: 'k-sayi' }, tr(s.kcal), el('small', {}, ' kalori')), el('p', {}, not),

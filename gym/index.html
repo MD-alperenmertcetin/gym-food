@@ -29,11 +29,8 @@
         <h1>TRAK <span>FITNESS</span></h1>
       </div>
       <div class="header-actions">
-        <button class="icon-elegance-btn icon-only" data-is="ayarlar" title="Tema & Ayarlar" aria-label="Ayarlar">
+        <button class="icon-elegance-btn icon-only" data-is="ayarlar" title="Ayarlar" aria-label="Ayarlar">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        </button>
-        <button class="icon-elegance-btn icon-only" id="theme-toggle-btn" data-is="tema" title="Koyu/Açık Tema" aria-label="Temayı Değiştir">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         </button>
       </div>
     </div>
@@ -50,40 +47,9 @@
 </div>
 
 <div id="workout-mode-screen" style="display: none;">
-  <header class="wm-top">
-    <div class="wm-brand-group">
-      <div class="wm-brand-mark">T</div>
-      <div class="wm-brand-copy">
-        <div class="wm-brand-kicker">TRAK FITNESS <span> / SESSION MODE</span></div>
-        <strong id="wm-session-title">Antrenman</strong>
-        <small id="wm-session-subtitle">Odaklan · Setini tamamla · Gelişimini kaydet</small>
-      </div>
-    </div>
-    <div class="wm-top-right">
-      <div class="wm-global-timer-container">
-        <div class="wm-global-label"><i></i> TOPLAM SÜRE</div>
-        <div class="wm-global-timer" id="wm-global-timer">00:00</div>
-      </div>
-      <div class="wm-top-actions">
-        <button class="wm-wake-btn" id="wm-wake-lock" data-is="ekran" title="Ekranı açık tut" aria-label="Ekranı açık tut" aria-pressed="false"><span class="wm-wake-icon" aria-hidden="true">◉</span><span class="wm-wake-label">Ekranı açık tut</span></button>
-        <button class="wm-end-btn" id="wm-end-btn" data-is="bitir"><span>Bitir & Kaydet</span><b>↗︎</b></button>
-      </div>
-    </div>
-  </header>
-  <div class="wm-mini-timer" id="wm-mini-timer"><span>Aktif hareket</span><strong>Hazır</strong><button data-is="sure-eksi" aria-label="15 saniye azalt">−15</button><button data-is="sure-arti" aria-label="15 saniye artır">+15</button></div>
-  <div class="wm-carousel" id="wm-carousel-container">
-    <div class="wm-track" id="wm-track"></div>
-    <aside class="wm-side-panel" id="wm-side-panel">
-      <div class="wm-side-heading"><div><span>SESSION FLOW</span><strong>Bugünkü akış</strong></div><b id="wm-queue-summary">0 / 0</b></div>
-      <div class="wm-queue-list" id="wm-queue"></div>
-      <div class="wm-side-foot"><span class="wm-side-foot-dot"></span> Tamamladığın setler otomatik kaydedilir.</div>
-    </aside>
-  </div>
-  <div class="wm-progress-container">
-    <div class="wm-progress-heading"><span>OTURUM İLERLEMESİ</span><b id="wm-progress-detail">0 / 0 SET</b></div>
-    <div class="wm-progress-bar-bg"><div class="wm-progress-bar-fill" id="wm-progress-fill"></div></div>
-    <div class="wm-progress-text" id="wm-progress-text">İlerleme: %0</div>
-  </div>
+  <header class="wm-top"><strong id="wm-session-title">Antrenman</strong><div class="wm-global-timer" id="wm-global-timer" aria-label="Toplam süre">00:00</div><button class="wm-end-btn" id="wm-end-btn" data-is="bitir">Bitir</button></header>
+  <div class="wm-carousel" id="wm-carousel-container"><div class="wm-track" id="wm-track"></div></div>
+  <button class="wm-progress-container" data-is="akis"><span>Bugünkü hareketler</span><b id="wm-progress-detail">0/0 set</b><i><i id="wm-progress-fill"></i></i></button>
 </div>
 
 <!-- GÖRSEL ARAMA MODALI -->
@@ -106,9 +72,9 @@
 <div id="recovery-modal" class="ex-modal">
   <div class="ex-modal-content" style="height:auto; max-width:350px; text-align:center; padding:24px;">
     <h3 style="margin:0 0 10px 0; color:var(--accent); font-family:'Barlow Condensed'; font-size:24px; text-transform:uppercase;">Yarım Kalan Antrenman</h3>
-    <p style="font-size:13.5px; color:var(--text-dim); margin-bottom:20px; line-height:1.5;">Devam etmekte olan bir antrenman algılandı. Kaldığınız yerden devam etmek ister misiniz?</p>
+    <p style="font-size:13.5px; color:var(--text-dim); margin-bottom:20px; line-height:1.5;">Bitirmediğin bir antrenman var. Kaldığın yerden devam edelim mi?</p>
     <div style="display:flex; gap:10px;">
-      <button class="ex-modal-btn" style="flex:1;" data-is="yarim-sil">İptal Et</button>
+      <button class="ex-modal-btn" style="flex:1;" data-is="yarim-sil">Sil</button>
       <button class="ex-modal-btn" style="flex:1; background:var(--accent-grad); color:var(--btn-text); border:none;" data-is="yarim-surdur">Devam Et</button>
     </div>
   </div>

@@ -1,9 +1,11 @@
 // Bugün: tek soru, "şimdi ne yapacağım?"
-import { calcDayTime } from './antrenman.js';
+import { calcDayTime, parseSetsTotal } from './antrenman.js';
 import { S } from './durum.js';
 import { sayfayaGit } from './gezinti.js';
 import { getCoachPreferences, getDashboardStats, getScheduledWorkout, tarihOku } from './istatistik.js';
+import { kasModeli, kasSetleri, oranla } from './kasmodeli.js';
 import { anaKopek, yorgunMu, yorgunYaz } from './kopek.js';
+import { kurulumKarti } from './kurulum.js';
 import { openWorkoutMode } from './odak.js';
 import { getProgramList } from './olusturucu.js';
 import { escapeHtml, getLocalDateKey } from './ortak.js';
@@ -33,17 +35,15 @@ function neZaman(tarih) {
 function antrenmanKarti(gunler) {
   const g = gunler.find(x => x.anahtar === secilen) || onerilenGun(gunler), kart = document.createElement('section'), plan = getScheduledWorkout();
   kart.className = 'bugun-kart';
-  if (!g) {
-    kart.innerHTML = `<h2>İlk programını kur</h2><p>Hazır bir şablon seç ya da kendin oluştur.</p><button type="button" class="bugun-basla" data-git="3">Program oluştur</button><button type="button" class="bugun-ikinci" data-git="4">Arkadaşından al</button>`;
-    return kart;
-  }
+  if (!g) return kurulumKarti(() => renderHomeMenu());
   const yapildi = S.gecmis[0] && getLocalDateKey(S.gecmis[0].created_at) === getLocalDateKey(), planli = plan?.offset === 0 && plan.day.id === g.day.id, l = g.day.exercises;
   kart.innerHTML = `
     <small>${planli ? 'Bugünün planı' : yapildi ? 'Bir sonraki' : 'Sıradaki'} · ${escapeHtml(g.program.name)}</small>
     <h2>${escapeHtml(g.ad)}</h2>
     <p>${l.length} hareket, yaklaşık ${calcDayTime(g.day)} dakika</p>
-    <ol>${l.slice(0, 6).map(e => `<li>${escapeHtml(e.name)}</li>`).join('')}${l.length > 6 ? `<li class="fazla">ve ${l.length - 6} hareket daha</li>` : ''}</ol>
+    <div class="gun-ozeti"><ol>${l.slice(0, 6).map(e => `<li>${escapeHtml(e.name)}</li>`).join('')}${l.length > 6 ? `<li class="fazla">ve ${l.length - 6} hareket daha</li>` : ''}</ol></div>
     <button type="button" class="${yapildi ? 'bugun-ikinci' : 'bugun-basla'}" id="bugun-basla">${yapildi ? 'Yine de başla' : 'Başla'}</button>`;
+  const kas = kasSetleri(l, ex => parseSetsTotal(ex.sr || ex.sets)); if (Object.keys(kas).length) kart.querySelector('.gun-ozeti').append(kasModeli(oranla(kas), { kucuk: true }));
   kart.querySelector('#bugun-basla').onclick = () => { secilen = null; openWorkoutMode(g.day); };
   if (!yapildi) {
     const b = document.createElement('button'), y = yorgunMu(); b.type = 'button'; b.className = 'yorgun'; b.textContent = y ? 'Hafif gün seçili, vazgeç' : 'Bugün yorgunum, hafif geçelim'; b.onclick = () => { yorgunYaz(!y); renderHomeMenu(); }; kart.appendChild(b);

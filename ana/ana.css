@@ -9,8 +9,8 @@ body{font:400 1.0625rem/1.35 Fredoka,ui-rounded,system-ui,sans-serif;color:#3B21
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Ekran ikiye bölünür: üst yarı Gym, alt yarı Food */
-main{display:grid;grid-template-rows:1fr 1fr;min-height:100dvh}
-.yari{--ic:24px;position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:var(--ic);text-decoration:none;color:inherit;min-height:330px;touch-action:manipulation}
+main{display:flex;flex-direction:column;min-height:100dvh}
+.yari{--ic:24px;flex:1 1 0;position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:var(--ic);text-decoration:none;color:inherit;min-height:330px;touch-action:manipulation}
 .gym{background:#0B0D11;color:#F3F5F8;padding-top:calc(var(--ic) + env(safe-area-inset-top))}
 .food{background:#FFD25A;padding-bottom:calc(var(--ic) + env(safe-area-inset-bottom))}
 .ad{line-height:.9}
@@ -39,6 +39,14 @@ main{display:grid;grid-template-rows:1fr 1fr;min-height:100dvh}
 
 .kose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#1B1F29;color:#F3F5F8;display:grid;place-items:center;cursor:pointer}
 .kose svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Ayda bir yedek hatırlatması, iki yarının birleştiği yerde */
+#hatirlat{display:flex;align-items:center;padding:4px 10px 4px 12px;background:#fff}
+#hatirlat button{font:400 .9375rem/1.25 Fredoka,sans-serif;color:#6B4A3A;border:0;background:none;cursor:pointer;min-height:52px;border-radius:16px}
+#hatirlat-ac{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}
+#hatirlat-ac img{height:58px;margin:-12px 0 -4px}
+#hatirlat-ac b{display:block;font-size:1.0625rem;color:#3B2130}
+#hatirlat-sonra{padding:0 14px;font-weight:700!important}
+
 dialog{border:0;border-radius:28px;padding:24px;width:min(calc(100% - 32px),400px);margin:auto;color:inherit;background:#fff}
 dialog::backdrop{background:rgb(11 13 17/.6)}
 dialog h2{font-size:1.5rem}
@@ -50,7 +58,7 @@ dialog p{margin:8px 0 18px}
 
 /* Yatay ve geniş ekranda yan yana */
 @media(min-width:760px),(orientation:landscape){
-  main{grid-template:1fr/1fr 1fr}
+  main{flex-flow:row wrap}#hatirlat{order:-1;flex:1 0 100%}
   .yari{--ic:clamp(24px,4vw,56px)}
   .gym .resim,.food .resim{width:min(34vw,46vh,430px)}
 }

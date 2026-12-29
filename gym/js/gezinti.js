@@ -11,6 +11,7 @@ import { renderBodyMetrics } from './olcum.js';
 import { renderBuilder } from './olusturucu.js';
 import { ozetiKapat } from './ozet.js';
 import { renderSharing } from './paylas.js';
+import { pencereKapat } from './pencere.js';
 
 const EKRANLAR = [renderHomeMenu, renderWorkoutListsSection, renderGelisim, renderBuilder, renderSharing, renderBodyMetrics, renderSettingsSection];
 const UST = { 1: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 0 }; // geri düğmesinin gittiği ekran; alt menüde de o yanar
@@ -52,7 +53,7 @@ window.addEventListener('popstate', (e) => {
   const simdi = () => history.pushState(JSON.parse(sonYer), '');
   if (acik('ex-modal')) { closeImageModal(); simdi(); return; }
   if (acik('confirm-modal')) { closeConfirmModal(); simdi(); return; }
-  if (setPenceresiniKapat()) { simdi(); return; }
+  if (pencereKapat() || setPenceresiniKapat()) { simdi(); return; }
   if (antrenmanAcik()) { simdi(); confirmFinishWorkoutMode(); return; }
   if (ozetiKapat()) { simdi(); return; }
   if (!e.state || !Number.isInteger(e.state.ekran)) return;

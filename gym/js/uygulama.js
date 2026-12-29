@@ -1,20 +1,19 @@
 // Gym bölümünün girişi
-import { S } from './durum.js';
-import { applySavedTheme, toggleTheme } from './ayar.js';
+import { applySavedTheme, sesHazirla, toggleTheme } from './ayar.js';
 import { importBackupJSON, yarimSeansOku, yukle } from './depo.js';
 import { antrenmanAcik, goHomeMenu, openSettingsMenu, renderView, sayfayaGit, sonYereDon } from './gezinti.js';
-import { adjustWMTimer, alignWMTrack, confirmFinishWorkoutMode, discardActiveWorkout, resumeActiveWorkout, toggleWakeLock } from './odak.js';
-import { closeConfirmModal, closeImageModal, onayla, openExternalImg, safeGetStorage, showAppToast, showConfirmModal } from './ortak.js';
+import { akisiAc, alignWMTrack, confirmFinishWorkoutMode, discardActiveWorkout, resumeActiveWorkout } from './odak.js';
+import { closeConfirmModal, closeImageModal, onayla, openExternalImg, showAppToast, showConfirmModal } from './ortak.js';
 import { gelenProgram } from './paylas.js';
 import '../../ortak/cevrimdisi.js';
 import { FOOD, GYM_GECMIS, GYM_VERI, antrenmanlariEsitle } from '../../ortak/kopru.js';
 
 const ISLER = {
-  ana: goHomeMenu, ayarlar: openSettingsMenu, tema: toggleTheme, ekran: toggleWakeLock, bitir: confirmFinishWorkoutMode,
-  'sure-eksi': () => adjustWMTimer(-15), 'sure-arti': () => adjustWMTimer(15),
+  ana: goHomeMenu, ayarlar: openSettingsMenu, tema: toggleTheme, akis: akisiAc, bitir: confirmFinishWorkoutMode,
   'gorsel-kapat': closeImageModal, 'gorsel-ac': openExternalImg, 'yarim-sil': discardActiveWorkout, 'yarim-surdur': resumeActiveWorkout, vazgec: closeConfirmModal
 };
 document.addEventListener('click', (e) => { const el = e.target.closest('[data-is]'); if (el) ISLER[el.dataset.is]?.(); });
+document.getElementById('workout-mode-screen').addEventListener('pointerup', sesHazirla);
 document.getElementById('gym-menu').addEventListener('click', (e) => { const b = e.target.closest('[data-ekran]'); if (b) sayfayaGit(Number(b.dataset.ekran)); });
 document.getElementById('confirm-modal-ok').addEventListener('click', onayla);
 document.getElementById('confirm-modal').addEventListener('cancel', (e) => { e.preventDefault(); closeConfirmModal(); });
@@ -45,7 +44,6 @@ window.addEventListener('hashchange', gelenProgram);
 yukle();
 applySavedTheme();
 antrenmanlariEsitle();
-try { S.builderOpenPicker = JSON.parse(safeGetStorage('session', 'openPicker')) || {}; } catch { /* açık menü yok */ }
 sonYereDon();
 renderView();
 if (yarimSeansOku()) document.getElementById('recovery-modal').classList.add('active');

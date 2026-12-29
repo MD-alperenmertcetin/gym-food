@@ -33,20 +33,27 @@ export function gunlukHarcama({ cinsiyet, kilo, boy, yas, hareket }, carpan = HA
 }
 const onluk = (n) => Math.round(n / 10) * 10;
 
+// Amaç: 1 kilo alma, -1 verme, 0 koruma
+export const amac = (p) => Math.sign(Math.round((p.hedefKilo - p.kilo) * 10));
+/* Haftalık hızlar. Almada küçük fazla yeter: kas için önerilen artış haftada vücut ağırlığının yüzde 0,25-0,5'i
+   (Iraki 2019, Sports), fazlası çoğunlukla yağ olur. */
+export const HIZLAR = { ver: [0.25, 0.5, 0.75], al: [0.15, 0.25, 0.4] };
+export const uygunHiz = (p) => { const l = amac(p) > 0 ? HIZLAR.al : HIZLAR.ver; return l.includes(p.hiz) ? p.hiz : l[1]; };
+
 export function hedefHesapla(p, carpan) {
   const harcama = gunlukHarcama(p, carpan);
-  const verilecek = Math.max(0, p.kilo - p.hedefKilo);
-  const istenen = verilecek > 0 ? harcama - (p.hiz * KG_KCAL) / 7 : harcama;
+  const yon = amac(p);
+  const istenen = harcama + (yon * uygunHiz(p) * KG_KCAL) / 7;
   const taban = TABAN[p.cinsiyet];
   const tabanda = istenen < taban;
   const kcal = onluk(Math.max(istenen, taban));
-  return { kcal, harcama: onluk(harcama), protein: proteinHedefi(p), su: suHedefi(p), tabanda, hafta: verilecek > 0 ? kacHafta(p, kcal, carpan) : null };
+  return { kcal, harcama: onluk(harcama), protein: proteinHedefi(p), su: suHedefi(p), tabanda, hafta: yon ? kacHafta(p, kcal, carpan) : null };
 }
 
-/* Protein: kilo verirken kası korumak için kilo başına 1,4 g, spor yapıyorsa 1,6 g (ISSN 2017 aralığı 1,4-2,0).
+/* Protein: kilo verirken kası korumak için kilo başına 1,4 g, spor yapıyorsa ya da kilo alıyorsa 1,6 g (ISSN 2017 aralığı 1,4-2,0).
    Fazla kiloda gereksiz büyümesin diye boya göre VKİ 25'e denk gelen kilo esas alınır. */
-export function proteinHedefi({ kilo, boy, hareket }) {
-  return Math.round((Math.min(kilo, 25 * (boy / 100) ** 2) * (hareket === 'az' ? 1.4 : 1.6)) / 5) * 5;
+export function proteinHedefi({ kilo, boy, hareket, hedefKilo = kilo }) {
+  return Math.round((Math.min(kilo, 25 * (boy / 100) ** 2) * (hareket === 'az' && hedefKilo <= kilo ? 1.4 : 1.6)) / 5) * 5;
 }
 /* İçecekle alınacak su: kilo başına 30 ml. Alt sınır EFSA 2010 (toplamın içecek payı: erkek 2,0, kadın 1,6 litre),
    üst sınır ABD Ulusal Akademileri 2004 (içecekten erkek 3,0, kadın 2,2 litre). */
@@ -65,10 +72,10 @@ export function makrolar({ kcal, protein }) {
   return { yag: bes(yagKcal / 9), karb: bes((kalan - yagKcal) / 4) };
 }
 
-// Kilo azaldıkça harcama da azalır; süre hafta hafta hesaplanır. İki yılı geçerse null.
+// Kilo değiştikçe harcama da değişir; süre hafta hafta hesaplanır. İki yılı geçerse null.
 function kacHafta(p, kcal, carpan) {
-  let kilo = p.kilo;
-  for (let h = 1; h <= 104; h++) { kilo -= ((gunlukHarcama({ ...p, kilo }, carpan) - kcal) * 7) / KG_KCAL; if (kilo <= p.hedefKilo) return h; if (kilo > p.kilo) return null; }
+  let kilo = p.kilo; const yon = amac(p);
+  for (let h = 1; h <= 104; h++) { kilo -= ((gunlukHarcama({ ...p, kilo }, carpan) - kcal) * 7) / KG_KCAL; if ((kilo - p.hedefKilo) * yon >= 0) return h; if ((kilo - p.kilo) * yon < 0) return null; }
   return null;
 }
 
@@ -98,7 +105,7 @@ export function profilHatasi(p) {
   if (!aralik(p.boy, 130, 230)) return { alan: 'boy', mesaj: 'Boyunu santimetre olarak gir, örneğin 178.' };
   if (!aralik(p.kilo, 35, 300)) return { alan: 'kilo', mesaj: 'Kilonu 35 ile 300 arasında gir.' };
   if (!aralik(p.hedefKilo, 35, 300)) return { alan: 'hedefKilo', mesaj: 'Hedef kilonu 35 ile 300 arasında gir.' };
-  if (p.hedefKilo > p.kilo) return { alan: 'hedefKilo', mesaj: 'Hedef kilon şimdiki kilondan yüksek. Bu uygulama kilo vermek ve korumak için.' };
+  if (p.hedefKilo > p.kilo && bmi(p.hedefKilo, p.boy) > 30) return { alan: 'hedefKilo', mesaj: `Bu hedef boyuna göre yüksek. En çok ${Math.max(Math.floor(30 * (p.boy / 100) ** 2), Math.ceil(p.kilo))} kilo seç.` };
   const alt = Math.ceil(18.5 * (p.boy / 100) ** 2);
   if (p.hedefKilo < p.kilo && bmi(p.hedefKilo, p.boy) < 18.5) return { alan: 'hedefKilo', mesaj: `Bu hedef boyuna göre zayıf sayılıyor. En az ${alt} kilo seç.` };
   return null;
@@ -239,7 +246,8 @@ export function hedefOnerisi({ gunlukKcal, kilolar, profil, hedefKcal, sonAyar, 
   const { egim: gunlukDegisim, hata } = egim(tarti);
   const harcama = ort - gunlukDegisim * KG_KCAL;
   const sonKilo = kiloEgilimi(kilolar).at(-1).ortalama;
-  const acikIstenen = sonKilo > profil.hedefKilo ? (profil.hiz * KG_KCAL) / 7 : 0;
+  // Hedefe varılınca koruma: alan hedefi geçince, veren altına inince açık ya da fazla istenmez
+  const yon = amac(profil), acikIstenen = yon > 0 ? (sonKilo < profil.hedefKilo ? -(uygunHiz(profil) * KG_KCAL) / 7 : 0) : sonKilo > profil.hedefKilo ? (profil.hiz * KG_KCAL) / 7 : 0;
   const fark = harcama - acikIstenen - hedefKcal;
   const haftalikKg = gunlukDegisim * 7;
   if (Math.abs(fark) < 100) return { durum: 'uygun', haftalikKg };
@@ -359,9 +367,9 @@ const KILO_TASI = [1, 3, 5, 10, 15, 20, 30, 40, 50];
    ve son 7 günde en az iki tartım aranır. */
 export function kiloTaslari(kilolar, hedefKilo) {
   const e = kiloEgilimi(kilolar); if (!e.length) return [];
-  const bas = e[0].kg, toplam = bas - hedefKilo, son = e.at(-1), yakin = e.filter((x) => gunNo(x.gun) > gunNo(son.gun) - 7).length;
+  const bas = e[0].kg, yon = Math.sign(hedefKilo - bas), toplam = Math.abs(hedefKilo - bas), son = e.at(-1), yakin = e.filter((x) => gunNo(x.gun) > gunNo(son.gun) - 7).length;
   if (toplam < 0.5) return [];
-  const verilen = e.length >= 3 && yakin >= 2 ? bas - son.ortalama : 0;
+  const verilen = e.length >= 3 && yakin >= 2 ? (son.ortalama - bas) * yon : 0;
   return [...KILO_TASI.filter((k) => k < toplam - 0.25).map((k) => ({ id: `kg${k}`, kg: k, tamam: verilen >= k - 1e-9 })), { id: 'kghedef', kg: toplam, hedef: true, tamam: verilen >= toplam - 0.05 }];
 }
 export function yeniOduller({ seri, kilolar, hedefKilo, alinan }) {
@@ -384,7 +392,7 @@ export function yedekGecerli(y) {
   const yazi = (s, boy) => typeof s === 'string' && s.length <= boy;
   const OGUN = ['kahvalti', 'ogle', 'aksam', 'ara'];
   return Boolean(
-    nesne(y) && y.surum === 1 && nesne(y.profil) && !profilHatasi(y.profil) && Object.hasOwn(TABAN, y.profil.cinsiyet) && Object.hasOwn(HAREKET, y.profil.hareket) && [0.25, 0.5, 0.75].includes(y.profil.hiz)
+    nesne(y) && y.surum === 1 && nesne(y.profil) && !profilHatasi(y.profil) && Object.hasOwn(TABAN, y.profil.cinsiyet) && Object.hasOwn(HAREKET, y.profil.hareket) && [...HIZLAR.ver, ...HIZLAR.al].includes(y.profil.hiz)
     && yazi(y.profil.ad, 40) && (y.profil.isim == null || yazi(y.profil.isim, 40))
     && Array.isArray(y.hedefler) && y.hedefler.length && y.hedefler.every((h) => nesne(h) && gun.test(h.gun) && sayiMi(h.kcal) && sayiMi(h.su) && sayiMi(h.protein))
     && Array.isArray(y.ogunler) && y.ogunler.every((o) => nesne(o) && yazi(o.id, 60) && yazi(o.ad, 60) && gun.test(o.gun) && sayiMi(o.kcal) && sayiMi(o.zaman) && OGUN.includes(o.ogun) && [o.protein, o.karb, o.yag].every((x) => x == null || sayiMi(x)) && (o.saat == null || (typeof o.saat === 'string' && SAAT.test(o.saat))))

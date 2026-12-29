@@ -1,7 +1,7 @@
 // Ana ekran: Gym ve Food'a giriş, ikisinin bugünkü durumu, ortak yedek
 import '../ortak/cevrimdisi.js';
 import { antrenmanlariEsitle, foodBugun, gymOku, siradakiAntrenman } from '../ortak/kopru.js';
-import { yedekCoz, yedekHazirla, yedekUygula } from '../ortak/yedek.js';
+import { yedekAlindi, yedekCoz, yedekGerekli, yedekHazirla, yedekSustur, yedekUygula } from '../ortak/yedek.js';
 
 const $ = (s) => document.getElementById(s), tr = (n, k = 0) => n.toLocaleString('tr-TR', { maximumFractionDigits: k });
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
@@ -36,21 +36,24 @@ function foodCiz() {
   $('food-alt').textContent = f.kcal ? `Bugün ${tr(f.kcal)} yedin` : 'Bugün henüz öğün yok';
   $('food-olcek').replaceChildren(olcek('Protein', 'protein', f.protein, f.proteinHedef, `${tr(f.protein)}/${tr(f.proteinHedef)} g`), olcek('Su', 'su', f.su, f.suHedef, `${tr(f.su / 1000, 1)}/${tr(f.suHedef / 1000, 1)} L`));
 }
-const ciz = () => { antrenmanlariEsitle(); gymCiz(); foodCiz(); };
+function hatirlat() { const g = yedekGerekli(); $('hatirlat').hidden = g === null; if (g !== null) $('hatirlat-yazi').textContent = Number.isFinite(g) ? `${g} gündür yedek almadın` : 'Kayıtlarını yedekle'; }
+const ciz = () => { antrenmanlariEsitle(); gymCiz(); foodCiz(); hatirlat(); };
 
 /* ---------- Yedek ---------- */
 const ILK = $('yedek-yazi').textContent; let bekleyen = null;
 function adim(yazi, onay) { $('yedek-yazi').textContent = yazi; $('yedek-ilk').hidden = onay; $('yedek-onay').hidden = !onay; }
+$('hatirlat-sonra').onclick = () => { yedekSustur(); hatirlat(); };
+$('hatirlat-ac').onclick = () => $('yedek-ac').click();
 $('yedek-ac').onclick = () => { bekleyen = null; adim(ILK, false); $('yedek').showModal(); };
 $('yedek-kapat').onclick = $('onay-hayir').onclick = () => $('yedek').close();
 $('yedek-al').onclick = async () => {
   const t = new Date(), iki = (n) => String(n).padStart(2, '0'), dosya = new File([JSON.stringify(yedekHazirla())], `gym-food-yedek-${t.getFullYear()}-${iki(t.getMonth() + 1)}-${iki(t.getDate())}.json`, { type: 'application/json' });
   // Telefonda paylaşım menüsü dosyayı istenen yere koydurur, bilgisayarda indirilir
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [dosya] })) {
-    try { await navigator.share({ files: [dosya] }); adim('Yedeğin hazır.', false); return; } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [dosya] }); yedekAlindi(); hatirlat(); adim('Yedeğin hazır.', false); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   const a = document.createElement('a'), url = URL.createObjectURL(dosya); a.href = url; a.download = dosya.name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
-  adim('Yedeğin indirildi. Dosyayı sakla.', false);
+  yedekAlindi(); hatirlat(); adim('Yedeğin indirildi. Dosyayı sakla.', false);
 };
 $('yedek-yukle').onclick = () => $('yedek-dosya').click();
 $('yedek-dosya').onchange = async () => {

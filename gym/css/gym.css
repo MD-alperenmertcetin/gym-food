@@ -248,12 +248,6 @@ main {
   max-width: 560px;
   margin: 0 auto;
 }
-.day-note {
-  color: var(--text-dim);
-  font-size: 13px;
-  margin: 6px 2px 14px 2px;
-  line-height: 1.55;
-}
 .program-list-stack {
   display: flex;
   flex-direction: column;
@@ -407,58 +401,6 @@ main {
   color: #fff;
   border-color: var(--warn);
 }
-.start-workout-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin-bottom: 16px;
-  padding: 15px;
-  background: var(--accent-grad);
-  color: var(--btn-text);
-  border: none;
-  border-radius: 15px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: 19px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: 0.18s;
-  box-shadow: var(--accent-glow);
-}
-.start-workout-btn:hover {
-  filter: brightness(1.06);
-}
-.start-workout-btn:active {
-  transform: scale(0.985);
-}
-.day-section-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 19px;
-  font-weight: 800;
-  color: var(--text);
-  text-transform: uppercase;
-  margin: 6px 2px 12px 2px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  letter-spacing: 0.5px;
-}
-.block-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .4px;
-  color: var(--accent);
-  text-transform: uppercase;
-  margin: 18px 2px 8px 2px;
-  padding-bottom: 4px;
-  border-bottom: 1px dashed var(--line);
-  font-weight: 700;
-}
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -471,34 +413,6 @@ main {
 .card.superset {
   margin-bottom: 6px;
   border-left: 3px solid var(--superset-color);
-}
-.card.superset-end {
-  margin-bottom: 14px;
-}
-.ss-connector {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: -4px 0 4px 12px;
-  font-size: 11px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 700;
-  color: var(--superset-color);
-  text-transform: uppercase;
-}
-.ss-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--sky-dim);
-  color: var(--superset-color);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 6px;
-  vertical-align: middle;
-  margin-left: 6px;
 }
 .pr-badge {
   display: inline-flex;
@@ -514,12 +428,6 @@ main {
   vertical-align: middle;
   margin-left: 6px;
 }
-.row-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
 .ex-name {
   font-size: 15.5px;
   font-weight: 700;
@@ -533,15 +441,6 @@ main {
   margin-top: 7px;
   align-items: center;
   flex-wrap: wrap;
-}
-.meta-item {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
-  color: var(--text-dim);
-}
-.meta-item b {
-  color: var(--accent);
-  font-weight: 700;
 }
 .last-session-pill {
   display: inline-flex;
@@ -583,46 +482,6 @@ main {
   border-color: var(--line-strong);
   background: var(--surface-3);
 }
-.stepper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 13px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 4px;
-}
-.stepper button {
-  width: 46px;
-  height: 42px;
-  border-radius: 9px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--text);
-  font-size: 21px;
-  font-weight: 600;
-  cursor: pointer;
-  user-select: none;
-  transition: 0.15s;
-}
-.stepper button:active {
-  background: var(--accent);
-  color: var(--btn-text);
-  border-color: var(--accent);
-}
-.stepper button.minus:active {
-  background: var(--warn);
-  color: #fff;
-  border-color: var(--warn);
-}
-.weight-display {
-  flex: 1;
-  text-align: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
 .wnum-input {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 21px;
@@ -643,18 +502,6 @@ main {
 }
 .wnum-input:focus {
   border-bottom: 2px solid var(--accent);
-}
-.weight-unit {
-  font-size: 12.5px;
-  color: var(--text-dim);
-  margin-left: 3px;
-  font-weight: 600;
-}
-.sets-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
 }
 .set-btn {
   flex: 1;
@@ -897,28 +744,6 @@ main {
 .session-note-box:focus {
   border-color: var(--accent);
 }
-.timer-label-row {
-  font-size: 11px;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: .4px;
-  margin-top: 12px;
-  margin-bottom: 4px;
-  font-weight: 700;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 2px;
-}
-.timer-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 5px 8px;
-}
 .timer-display {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 19px;
@@ -953,11 +778,6 @@ main {
   border-color: transparent;
   font-weight: 700;
 }
-.timer-btn.pause {
-  background: var(--surface-3);
-  border-color: var(--line);
-  color: var(--text);
-}
 .timer-btn.reset {
   width: 38px;
   flex: none;
@@ -967,39 +787,6 @@ main {
 }
 .timer-btn.reset:hover {
   color: var(--text);
-}
-.save-btn {
-  display: block;
-  width: 100%;
-  margin-top: 14px;
-  padding: 15px;
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--accent);
-  border-radius: 14px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: 17px;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: 0.18s;
-}
-.save-btn:hover {
-  background: var(--accent-dim);
-  color: var(--accent);
-}
-.save-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.save-toast {
-  text-align: center;
-  color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 600;
-  margin-top: 8px;
-  min-height: 18px;
 }
 .hist-empty {
   text-align: center;
@@ -1011,30 +798,13 @@ main {
   border: 1px dashed var(--line-strong);
   border-radius: 16px;
 }
-.hist-card, .metric-card, .chart-card, .settings-card {
+.settings-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 16px;
   margin-bottom: 12px;
   box-shadow: var(--card-shadow);
-}
-.hist-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 9px;
-  gap: 10px;
-}
-.hist-day {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: 19px;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 .hist-del {
   border: 1px solid var(--line);
@@ -1053,153 +823,6 @@ main {
   color: #fff;
   border-color: var(--warn);
 }
-.hist-session-note {
-  margin-top: 8px;
-  padding: 8px 10px;
-  border-radius: 9px;
-  background: var(--surface-2);
-  border-left: 3px solid var(--accent);
-  font-size: 12px;
-  color: var(--text-dim);
-  font-style: italic;
-}
-.metric-pills {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-.metric-pill {
-  padding: 6px 12px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--text-dim);
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.16s;
-}
-.metric-pill.active {
-  background: var(--accent-dim);
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.kpi-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.kpi-box {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 10px 8px;
-  text-align: center;
-}
-.kpi-val {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--accent);
-}
-.kpi-lbl {
-  font-size: 11px;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  font-weight: 600;
-  margin-top: 2px;
-}
-.chart-wrap {
-  width: 100%;
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px 8px 6px 8px;
-}
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.field-lbl {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  margin-bottom: 4px;
-}
-.field-input {
-  width: 100%;
-  padding: 10px 11px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--text);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
-  outline: none;
-}
-.field-input.text-font {
-  font-family: 'Inter', sans-serif;
-}
-.field-input:focus {
-  border-color: var(--accent);
-}
-.count-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 13px 16px;
-  margin-bottom: 14px;
-  box-shadow: var(--card-shadow);
-}
-.count-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.count-stepper {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 3px;
-}
-.count-stepper button {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--text);
-  font-size: 19px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.count-stepper button:active {
-  background: var(--accent);
-  color: var(--btn-text);
-  border-color: var(--accent);
-}
-.count-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 700;
-  font-size: 15px;
-  width: 30px;
-  text-align: center;
-}
 .day-name-input {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 800;
@@ -1216,68 +839,6 @@ main {
 .day-name-input::placeholder {
   color: var(--text-dim);
   opacity: 0.6;
-}
-.day-card {
-  margin-bottom: 18px;
-}
-.day-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid var(--accent);
-  margin-bottom: 14px;
-  padding-bottom: 5px;
-}
-.added-ex-row {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 13px;
-  margin-bottom: 10px;
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  box-shadow: var(--card-shadow);
-}
-.added-ex-row.is-superset {
-  border-left: 3px solid var(--superset-color);
-}
-.added-ex-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-.added-ex-name {
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--text);
-}
-.added-ex-muscle {
-  font-size: 11px;
-  color: var(--text-dim);
-  font-family: 'IBM Plex Mono', monospace;
-  text-transform: uppercase;
-  margin-top: 3px;
-}
-.added-ex-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  padding: 8px 10px;
-  border-radius: 10px;
-}
-.muscle-sets-mini {
-  font-size: 11px;
-  color: var(--text-dim);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 600;
 }
 .mini-input {
   font-family: 'IBM Plex Mono', monospace;
@@ -1298,223 +859,6 @@ main {
 .reps-input {
   width: 62px;
 }
-.ss-toggle-btn {
-  padding: 5px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-dim);
-  font-size: 11px;
-  font-weight: 700;
-  font-family: 'IBM Plex Mono', monospace;
-  cursor: pointer;
-  transition: 0.16s;
-}
-.ss-toggle-btn.active {
-  background: var(--sky-dim);
-  color: var(--superset-color);
-  border-color: var(--superset-color);
-}
-.added-ex-actions {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-}
-.move-btn {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  color: var(--text-dim);
-  border-radius: 7px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  width: 32px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.move-btn:hover {
-  background: var(--surface-3);
-  color: var(--text);
-}
-.ex-remove {
-  width: 32px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--warn);
-  background: transparent;
-  color: var(--warn);
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.ex-remove:hover {
-  background: var(--warn);
-  color: #fff;
-}
-.add-ex-btn {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  padding: 14px;
-  background: var(--surface-2);
-  border: 1.5px dashed var(--line-strong);
-  border-radius: 14px;
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 13.5px;
-  cursor: pointer;
-  transition: 0.18s;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.add-ex-btn:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-.picker {
-  margin-top: 10px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.picker-search-wrap {
-  padding: 10px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  gap: 7px;
-}
-.picker-search {
-  flex: 1;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  outline: none;
-}
-.picker-search:focus {
-  border-color: var(--accent);
-}
-.custom-ex-toggle {
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--accent);
-  background: var(--accent-dim);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.custom-ex-form {
-  padding: 12px;
-  background: var(--bg-elev);
-  border-bottom: 1px solid var(--line);
-  display: none;
-}
-.custom-ex-form.open {
-  display: block;
-}
-.picker-group-head {
-  padding: 12px 14px;
-  font-weight: 700;
-  font-size: 13.5px;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--surface-2);
-  border-top: 1px solid var(--line);
-}
-.picker-group-head:first-of-type {
-  border-top: none;
-}
-.picker-group-count {
-  font-size: 11px;
-  color: var(--accent);
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 700;
-  background: var(--accent-dim);
-  padding: 2px 8px;
-  border-radius: 8px;
-}
-.picker-ex-list {
-  display: none;
-  max-height: 300px;
-  overflow-y: auto;
-}
-.picker-ex-list.open {
-  display: block;
-}
-.picker-ex-item {
-  padding: 11px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  border-top: 1px dashed var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  background: var(--surface);
-  gap: 8px;
-}
-.picker-ex-item:hover {
-  background: var(--surface-2);
-  color: var(--accent);
-}
-.picker-ex-reps {
-  color: var(--text-dim);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  white-space: nowrap;
-}
-.picker-ex-preview {
-  font-size: 11px;
-  color: var(--text-dim);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 4px 8px;
-  cursor: pointer;
-  background: var(--surface-2);
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-}
-.picker-ex-preview:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.picker-close {
-  display: block;
-  width: 100%;
-  text-align: center;
-  padding: 13px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text);
-  background: var(--surface-2);
-  border: none;
-  border-top: 1px solid var(--line);
-  cursor: pointer;
-  text-transform: uppercase;
-}
-.save-name-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
 .save-name-input {
   width: 100%;
   padding: 14px;
@@ -1529,12 +873,6 @@ main {
 }
 .save-name-input:focus {
   border-color: var(--accent);
-}
-.editor-btn-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
 }
 .save-name-btn {
   width: 100%;
@@ -1551,28 +889,6 @@ main {
   cursor: pointer;
   box-shadow: var(--accent-glow);
 }
-.clear-draft-btn {
-  width: 100%;
-  background: var(--surface-2);
-  color: var(--text-dim);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 12px 16px;
-  font-weight: 700;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 15.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.clear-draft-btn:hover {
-  background: var(--warn-dim);
-  color: var(--warn);
-  border-color: var(--warn);
-}
-.analysis-section {
-  margin-top: 24px;
-  margin-bottom: 20px;
-}
 .analysis-title {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 22px;
@@ -1581,166 +897,6 @@ main {
   text-transform: uppercase;
   margin-bottom: 10px;
   letter-spacing: 0.6px;
-}
-.volume-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 10px 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-dim);
-  font-family: 'IBM Plex Mono', monospace;
-}
-.legend-swatch {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  flex-shrink: 0;
-}
-.svg-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.svg-box {
-  flex: 1 1 250px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px 0 10px 0;
-  box-shadow: var(--card-shadow);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.anatomy-label-title {
-  text-align: center;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--accent);
-  margin-bottom: 10px;
-  letter-spacing: 1px;
-}
-.human-shape {
-  stroke: var(--surface);
-  stroke-width: 2.2px;
-  transition: fill 0.3s ease, opacity 0.2s ease;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  cursor: pointer;
-}
-.human-shape:hover {
-  opacity: 0.82;
-}
-.human-base {
-  fill: var(--surface-3);
-  stroke: var(--surface);
-  stroke-width: 2.2px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.svg-text-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.svg-text-body {
-  font-family: 'Inter', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.svg-line {
-  stroke-width: 1.4;
-  stroke-dasharray: 2 3;
-  stroke: var(--line-strong);
-  fill: none;
-}
-.muscle-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-.muscle-chip {
-  padding: 5px 10px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-dim);
-  font-size: 11px;
-  font-weight: 600;
-  font-family: 'IBM Plex Mono', monospace;
-  cursor: pointer;
-  transition: 0.16s;
-}
-.muscle-chip.active {
-  border-color: var(--accent);
-  color: var(--text);
-  background: var(--surface-2);
-}
-.muscle-breakdown-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 13px;
-  padding: 13px 14px;
-  display: none;
-}
-.muscle-breakdown-box.open {
-  display: block;
-}
-.mb-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-.mb-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 18px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-.mb-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  padding: 5px 0;
-  border-top: 1px dashed var(--line);
-}
-.mb-row:first-of-type {
-  border-top: none;
-}
-.mb-tag {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: var(--accent-dim);
-  color: var(--accent);
-}
-.mb-tag.sec {
-  background: var(--surface-3);
-  color: var(--text-dim);
 }
 .settings-row {
   display: flex;
@@ -1873,28 +1029,12 @@ footer {
   border-bottom: 1px solid var(--line);
   z-index: 10;
 }
-.wm-global-timer-container {
-  display: flex;
-  flex-direction: column;
-}
 .wm-global-timer {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 22px;
   font-weight: 700;
   color: var(--accent);
   line-height: 1.1;
-}
-.wm-global-label {
-  font-size: 11px;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: .4px;
-}
-.wm-top-actions {
-  display: flex;
-  gap: 8px;
-  align-items: center;
 }
 .wm-end-btn {
   background: var(--warn);
@@ -1951,29 +1091,11 @@ footer {
   opacity: 1;
   z-index: 3;
 }
-.wm-card.prev, .wm-card.next {
+.wm-card.next {
   transform: scale(0.92);
   pointer-events: none;
   opacity: 0.3;
   z-index: 1;
-}
-.wm-prev-btn {
-  width: 100%;
-  margin-bottom: 10px;
-  padding: 7px 10px;
-  background: var(--surface-3);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 11.5px;
-  cursor: pointer;
-  text-transform: uppercase;
-  display: none;
-}
-.wm-prev-btn.show {
-  display: block;
 }
 .wm-skip-btn {
   display: flex;
@@ -1998,43 +1120,7 @@ footer {
   border-top: 1px solid var(--line);
   z-index: 10;
 }
-.wm-progress-bar-bg {
-  width: 100%;
-  height: 9px;
-  background: var(--surface-2);
-  border-radius: 99px;
-  overflow: hidden;
-}
-.wm-progress-bar-fill {
-  height: 100%;
-  background: var(--accent-grad);
-  width: 0%;
-  transition: width 0.4s ease;
-}
-.wm-progress-text {
-  text-align: center;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text);
-  margin-top: 7px;
-  font-family: 'IBM Plex Mono', monospace;
-}
-.wm-mini-timer {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  color: var(--accent);
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
-  font: 700 11px 'IBM Plex Mono', monospace;
-}
-.wm-mini-timer strong {
-  flex: 1;
-  text-align: center;
-  font-size: 15px;
-}
-.wm-mini-timer button, .feature-action {
+.feature-action {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -2250,57 +1336,11 @@ to {
   font-size: 11px;
 }
 }
-#workout-mode-screen .wm-brand-group {
-  display: flex;
-  align-items: center;
-}
-#workout-mode-screen .wm-brand-mark {
-  display: grid;
-  place-items: center;
-  background: var(--accent-grad);
-  color: var(--btn-text);
-  font: 900 25px 'Barlow Condensed',sans-serif;
-  box-shadow: var(--accent-glow);
-}
-#workout-mode-screen .wm-brand-copy {
-  display: grid;
-  gap: 3px;
-}
-#workout-mode-screen .wm-brand-kicker {
-  font: 800 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-brand-kicker span {
-  color: var(--text-dim);
-}
-#workout-mode-screen .wm-brand-copy strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font: 800 21px/1 'Barlow Condensed',sans-serif;
-  letter-spacing: .35px;
-}
-#workout-mode-screen .wm-brand-copy small {
-  font-size: 11px;
-  color: var(--text-dim);
-}
-#workout-mode-screen .wm-global-label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font: 800 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-global-label i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 9px var(--accent);
-  animation: wmPulse 1.7s infinite;
-}
 #workout-mode-screen .wm-global-timer {
   margin-top: 3px;
   letter-spacing: .3px;
 }
-#workout-mode-screen .wm-wake-btn,#workout-mode-screen .wm-end-btn {
+#workout-mode-screen .wm-end-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2308,35 +1348,14 @@ to {
   font: 750 11px 'Inter',sans-serif;
   cursor: pointer;
   transition: transform .16s ease,filter .16s ease;
-}
-#workout-mode-screen .wm-end-btn {
   border: 1px solid transparent;
 }
 #workout-mode-screen .wm-end-btn b {
   font-size: 15px;
 }
-#workout-mode-screen .wm-wake-btn:hover,#workout-mode-screen .wm-end-btn:hover {
+#workout-mode-screen .wm-end-btn:hover {
   transform: translateY(-1px);
   filter: brightness(1.06);
-}
-#workout-mode-screen .wm-mini-timer {
-  align-items: center;
-  font: 750 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-mini-timer span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text);
-  font: 700 11px 'Inter',sans-serif;
-}
-#workout-mode-screen .wm-mini-timer strong {
-  flex: 1;
-  text-align: right;
-  font: 700 15px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-mini-timer button {
-  font: 700 11px 'IBM Plex Mono',monospace;
 }
 #workout-mode-screen .wm-track {
   flex-direction: column;
@@ -2353,14 +1372,6 @@ to {
 #workout-mode-screen .wm-card.active {
   z-index: 3;
 }
-#workout-mode-screen .wm-prev-btn {
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  font: 700 11px 'Inter',sans-serif;
-}
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: 40px minmax(70px,1fr) 38px 40px;
-}
 #workout-mode-screen .wm-rest-panel .timer-btn.reset {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -2376,164 +1387,6 @@ to {
   justify-content: center;
   gap: 15px;
 }
-#workout-mode-screen .wm-side-panel {
-  position: absolute;
-  top: 18px;
-  right: 20px;
-  bottom: 18px;
-  width: 276px;
-  flex-direction: column;
-  gap: 12px;
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  background: linear-gradient(145deg,rgba(255,255,255,.025),transparent 55%),var(--surface);
-  box-shadow: var(--card-shadow);
-}
-#workout-mode-screen .wm-side-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 11px;
-  border-bottom: 1px solid var(--line);
-}
-#workout-mode-screen .wm-side-heading>div {
-  display: grid;
-  gap: 4px;
-}
-#workout-mode-screen .wm-side-heading>div>span {
-  color: var(--accent);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-#workout-mode-screen .wm-side-heading strong {
-  color: var(--text);
-  font: 800 19px 'Barlow Condensed',sans-serif;
-  text-transform: uppercase;
-}
-#workout-mode-screen .wm-side-heading>b {
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-2);
-  color: var(--accent);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-queue-list {
-  display: grid;
-  gap: 6px;
-  overflow-y: auto;
-  min-height: 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--surface-3) transparent;
-}
-#workout-mode-screen .wm-queue-item {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 27px minmax(0,1fr) auto;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 8px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: var(--surface-2);
-  text-align: left;
-  cursor: pointer;
-  transition: background .16s,border-color .16s;
-}
-#workout-mode-screen .wm-queue-item.is-active {
-  border-color: color-mix(in srgb,var(--accent) 45%,var(--line));
-  background: var(--accent-soft);
-}
-#workout-mode-screen .wm-queue-item.is-complete .wm-queue-index {
-  background: var(--accent);
-  color: var(--btn-text);
-}
-#workout-mode-screen .wm-queue-index {
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--surface-3);
-  color: var(--text-dim);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-queue-copy {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-#workout-mode-screen .wm-queue-copy b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text);
-  font: 700 11px 'Inter',sans-serif;
-}
-#workout-mode-screen .wm-queue-copy small {
-  color: var(--text-dim);
-  font: 500 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-queue-state {
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .3px;
-}
-#workout-mode-screen .wm-queue-item.is-active .wm-queue-state {
-  color: var(--accent);
-}
-#workout-mode-screen .wm-queue-item.is-complete .wm-queue-state {
-  color: var(--accent);
-}
-#workout-mode-screen .wm-side-foot {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.45;
-}
-#workout-mode-screen .wm-side-foot-dot {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  margin-top: 2px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-#workout-mode-screen .wm-progress-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-#workout-mode-screen .wm-progress-bar-fill {
-  box-shadow: 0 0 12px var(--accent-dim);
-}
-#workout-mode-screen .wm-progress-text {
-  text-align: right;
-  font: 650 11px 'Inter',sans-serif;
-}
-@keyframes wmPulse {
-0%,100% {
-  opacity: 1;
-  transform: scale(1);
-}
-50% {
-  opacity: .48;
-  transform: scale(.78);
-}
-}
-#workout-mode-screen .wm-mini-timer button {
-  height: 25px;
-}
 #workout-mode-screen {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -2547,15 +1400,8 @@ to {
 #workout-mode-screen .wm-rest-panel {
   flex-direction: column;
 }
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 27px minmax(0, 1fr);
-}
 #app-screen .card:not(.wm-card) {
   padding: 14px;
-}
-#app-screen .card:not(.wm-card) .row-top {
-  gap: 9px;
-  align-items: center;
 }
 #app-screen .card:not(.wm-card) .ex-name {
   font-size: 14.5px;
@@ -2565,29 +1411,13 @@ to {
   gap: 7px 10px;
   margin-top: 5px;
 }
-#app-screen .card:not(.wm-card) .meta-item {
-  font-size: 11px;
-}
 #app-screen .card:not(.wm-card) .last-session-pill {
   margin-top: 7px;
   padding: 4px 8px;
   font-size: 11px;
 }
-#app-screen .card:not(.wm-card) .stepper {
-  margin-top: 9px;
-  padding: 4px;
-  border-radius: 11px;
-}
-#app-screen .card:not(.wm-card) .stepper button {
-  width: 40px;
-  height: 38px;
-}
 #app-screen .card:not(.wm-card) .wnum-input {
   font-size: 19px;
-}
-#app-screen .card:not(.wm-card) .sets-row {
-  gap: 7px;
-  margin-top: 8px;
 }
 #app-screen .card:not(.wm-card) .set-btn {
   min-height: 40px;
@@ -2609,28 +1439,17 @@ to {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-#workout-mode-screen .wm-mini-timer span {
-  max-width: 56%;
-  font-size: 11px;
-}
-#workout-mode-screen .wm-mini-timer button {
-  display: none;
-}
 #workout-mode-screen .wm-carousel {
   overscroll-behavior: contain;
 }
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: minmax(92px,.72fr) minmax(0,1.28fr);
 }
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: repeat(4,minmax(0,1fr));
-}
 #workout-mode-screen .wm-top,
 #workout-mode-screen .wm-progress-container {
   border-color: var(--line);
 }
 #workout-mode-screen .wm-rest-panel .timer-btn,
-#workout-mode-screen .wm-prev-btn,
 #workout-mode-screen .wm-skip-btn,
 #workout-mode-screen .feature-action,
 #workout-mode-screen .details-toggle-btn {
@@ -2650,43 +1469,11 @@ to {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-#workout-mode-screen .wm-brand-kicker span {
-  display: none;
-}
-#workout-mode-screen .wm-mini-timer {
-  position: relative;
-  z-index: 1;
-  flex: 0 0 auto;
-  min-height: 36px;
-  padding: 6px 14px;
-  gap: 8px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-dim);
-  font-size: 11px;
-}
-#workout-mode-screen .wm-mini-timer strong {
-  color: var(--accent);
-  font-size: 13px;
-}
-#workout-mode-screen .wm-mini-timer button {
-  min-width: 34px;
-  min-height: 26px;
-  padding: 3px 7px;
-  border-radius: 7px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  color: var(--text-dim);
-  font-size: 11px;
-}
 #workout-mode-screen .wm-track {
   will-change: auto;
 }
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: 112px minmax(0,1fr);
-}
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: repeat(4,minmax(0,1fr));
 }
 #workout-mode-screen .wm-rest-panel .timer-btn {
   font: 750 11px 'IBM Plex Mono',monospace;
@@ -2711,11 +1498,6 @@ to {
 #workout-mode-screen .wm-progress-container {
   margin-top: auto;
 }
-#workout-mode-screen .wm-progress-text {
-  margin-top: 4px;
-  color: var(--text-dim);
-  font-size: 11px;
-}
 @media (max-width: 420px) {
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: 98px minmax(0,1fr);
@@ -2728,23 +1510,17 @@ to {
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: 1fr;
 }
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: repeat(4,minmax(0,1fr));
-}
 }
 #app-screen .card:not(.wm-card) {
   background: linear-gradient(145deg,rgba(255,255,255,.025),transparent 55%),var(--surface);
 }
-#app-screen .card:not(.wm-card) .ex-name,
-#app-screen .card:not(.wm-card) .meta-item {
+#app-screen .card:not(.wm-card) .ex-name {
   color: var(--text);
 }
-#app-screen .card:not(.wm-card) .stepper,
 #app-screen .card:not(.wm-card) .set-details-panel {
   background: var(--surface-2);
   border-color: var(--line);
 }
-#app-screen .card:not(.wm-card) .stepper button,
 #app-screen .card:not(.wm-card) .set-btn {
   background: var(--bg-elev);
   color: var(--text);
@@ -2759,29 +1535,15 @@ to {
 #workout-mode-screen .wm-rest-panel {
   flex-direction: column;
 }
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-}
 }
 @media (max-width: 390px) {
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: 106px minmax(0,1fr);
 }
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: repeat(4,minmax(0,1fr));
-}
-}
-@media (min-width:391px) {
-#workout-mode-screen .wm-progress-text {
-  font-size: 11px;
-}
 }
 @media (min-width: 360px) and (max-width: 390px) {
 #workout-mode-screen .wm-rest-panel {
   flex-direction: column;
-}
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: repeat(2,minmax(0,1fr));
 }
 }
 :root {
@@ -2855,26 +1617,16 @@ body {
   color: #687586 !important;
   padding: 12px 16px 24px;
 }
-#app-screen .hist-card,
-#app-screen .metric-card,
-#app-screen .chart-card,
 #app-screen .settings-card,
 #app-screen .card:not(.wm-card),
-#app-screen .count-row,
-#app-screen .program-list-item,
-#app-screen .trak-v2-card,
-#app-screen .tf3-kpi {
+#app-screen .program-list-item {
   background-color: var(--surface) !important;
   color: var(--text) !important;
   border-color: var(--line) !important;
   box-shadow: var(--card-shadow);
 }
-#app-screen .hist-card,
-#app-screen .metric-card,
-#app-screen .chart-card,
 #app-screen .settings-card,
-#app-screen .card:not(.wm-card),
-#app-screen .trak-v2-card {
+#app-screen .card:not(.wm-card) {
   border-radius: 18px !important;
 }
 #app-screen .program-list-item {
@@ -2885,26 +1637,12 @@ body {
   border-color: rgba(198,244,50,.28) !important;
   background: linear-gradient(120deg,rgba(198,244,50,.055),transparent 65%),var(--surface-2) !important;
 }
-#app-screen .hist-head,
-#app-screen .day-section-title,
-#app-screen .block-label {
-  border-color: var(--line) !important;
-}
-#app-screen .day-section-title {
-  color: var(--text) !important;
-}
-#app-screen .block-label {
-  color: var(--accent) !important;
-}
 #app-screen .analysis-title,
 #app-screen .program-list-name,
-#app-screen .settings-title,
-#app-screen .tf3-chart-title,
-#app-screen .tf3-heading-row {
+#app-screen .settings-title {
   color: var(--text) !important;
 }
 #app-screen .settings-desc,
-#app-screen .day-note,
 #app-screen .trak-v2-muted {
   color: var(--text-dim) !important;
 }
@@ -2928,20 +1666,6 @@ body {
   color: var(--btn-text) !important;
   border-color: transparent !important;
 }
-#app-screen .chart-wrap,
-#app-screen .tf3-chart-frame {
-  background: var(--bg-elev) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 15px !important;
-}
-#app-screen .kpi-box {
-  background: var(--surface-2) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 13px !important;
-}
-#app-screen .kpi-val {
-  color: var(--accent) !important;
-}
 #app-screen .tf-home-shortcut-icon {
   background: var(--accent-dim) !important;
   color: var(--accent) !important;
@@ -2956,7 +1680,6 @@ body {
 #app-screen input:not([type="checkbox"]):not([type="radio"]),
 #app-screen select,
 #app-screen textarea,
-#app-screen .field-input,
 #app-screen .trak-v2-input,
 #app-screen .trak-v2-field,
 #app-screen .set-cell-input,
@@ -2978,7 +1701,6 @@ body {
   border-color: rgba(198,244,50,.62) !important;
   box-shadow: 0 0 0 3px rgba(198,244,50,.10) !important;
 }
-#app-screen .save-btn,
 #app-screen .auth-btn-primary {
   background: var(--accent-grad) !important;
   color: var(--btn-text) !important;
@@ -2990,7 +1712,6 @@ body {
 #app-screen .feature-muted,
 #app-screen .icon-elegance-btn,
 #app-screen .backup-btn,
-#app-screen .analysis-mode-btn,
 #app-screen .program-controls button,
 #app-screen .link-btn {
   background: var(--surface-2) !important;
@@ -3000,7 +1721,6 @@ body {
 }
 #app-screen .feature-action:hover,
 #app-screen .backup-btn:hover,
-#app-screen .analysis-mode-btn:hover,
 #app-screen .program-controls button:hover {
   color: var(--accent) !important;
   border-color: rgba(198,244,50,.32) !important;
@@ -3015,13 +1735,10 @@ body {
   color: var(--accent) !important;
   border-color: var(--accent) !important;
 }
-#app-screen .stepper,
-#app-screen .set-details-panel,
-#app-screen .timer-row {
+#app-screen .set-details-panel {
   background: var(--bg-elev) !important;
   border-color: var(--line) !important;
 }
-#app-screen .stepper button,
 #app-screen .timer-btn {
   background: var(--surface-2) !important;
   color: var(--text) !important;
@@ -3036,13 +1753,8 @@ body {
   color: #fbbf24 !important;
   border-color: rgba(245,158,11,.24) !important;
 }
-#app-screen .program-badge,
-#app-screen .metric-pill {
-  background: var(--surface-2) !important;
-  color: var(--text-dim) !important;
-  border-color: var(--line) !important;
-}
 #app-screen .program-badge {
+  border-color: var(--line) !important;
   color: var(--accent) !important;
   background: var(--accent-dim) !important;
 }
@@ -3078,29 +1790,8 @@ body {
   box-shadow: 0 8px 24px -22px #000;
   backdrop-filter: blur(18px);
 }
-#workout-mode-screen .wm-brand-mark {
-  border-radius: 11px !important;
-}
-#workout-mode-screen .wm-brand-kicker {
-  color: var(--accent) !important;
-}
-#workout-mode-screen .wm-brand-copy strong {
-  color: var(--text) !important;
-}
-#workout-mode-screen .wm-global-timer-container {
-  background: var(--surface) !important;
-  border: 1px solid var(--line) !important;
-}
-#workout-mode-screen .wm-global-label {
-  color: var(--text-dim) !important;
-}
 #workout-mode-screen .wm-global-timer {
   color: var(--accent) !important;
-}
-#workout-mode-screen .wm-wake-btn {
-  background: var(--surface-2) !important;
-  color: var(--text-dim) !important;
-  border: 1px solid var(--line) !important;
 }
 #workout-mode-screen .wm-end-btn {
   border-radius: 10px !important;
@@ -3118,20 +1809,8 @@ body {
   transform: none !important;
   pointer-events: auto !important;
 }
-#workout-mode-screen .wm-prev-btn {
-  width: max-content;
-  border-radius: 8px !important;
-}
-#workout-mode-screen .wm-prev-btn.show {
-  align-items: center;
-}
 #workout-mode-screen .wm-rest-panel {
   justify-content: flex-start;
-}
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  background: transparent !important;
-  border: 0 !important;
 }
 #workout-mode-screen .wm-rest-panel .timer-btn {
   background: var(--surface-3) !important;
@@ -3142,11 +1821,6 @@ body {
   background: var(--accent-grad) !important;
   color: var(--btn-text) !important;
   border: 0 !important;
-}
-#workout-mode-screen .wm-rest-panel .timer-btn.pause {
-  background: var(--surface-3) !important;
-  color: var(--accent) !important;
-  border: 1px solid rgba(198,244,50,.3) !important;
 }
 #workout-mode-screen .details-toggle-btn {
   border: 1px dashed var(--line-strong) !important;
@@ -3175,48 +1849,11 @@ body {
   backdrop-filter: blur(18px);
   box-shadow: 0 -10px 26px -24px #000;
 }
-#workout-mode-screen .wm-progress-heading {
-  margin: 0 0 5px !important;
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-progress-heading b {
-  color: var(--accent) !important;
-}
-#workout-mode-screen .wm-progress-bar-bg {
-  background: var(--surface-3) !important;
-  border-radius: 99px;
-}
-#workout-mode-screen .wm-progress-bar-fill {
-  background: var(--accent-grad) !important;
-  border-radius: 99px;
-}
 #workout-mode-screen .wm-top {
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
   height: 56px !important;
-}
-#workout-mode-screen .wm-brand-group {
-  width: auto !important;
-  max-width: 45%;
-}
-#workout-mode-screen .wm-brand-kicker {
-  display: none !important;
-}
-#workout-mode-screen .wm-brand-copy strong {
-  display: block;
-}
-#workout-mode-screen .wm-top-right {
-  width: auto !important;
-  flex-direction: row !important;
-  justify-content: flex-end !important;
-  margin-left: auto;
-}
-#workout-mode-screen .wm-top-actions {
-  flex-direction: row !important;
-}
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: repeat(4,minmax(0,1fr));
 }
 @media (prefers-reduced-motion:reduce) {
 #app-screen *, #workout-mode-screen * {
@@ -3354,8 +1991,7 @@ body {
 #app-screen .feature-muted,
 #app-screen .program-controls button,
 #app-screen .link-btn,
-#app-screen .backup-btn,
-#app-screen .analysis-mode-btn {
+#app-screen .backup-btn {
   -webkit-appearance: none !important;
   appearance: none !important;
   box-sizing: border-box !important;
@@ -3395,18 +2031,6 @@ body {
   height: 40px !important;
   min-height: 40px !important;
   flex-basis: 40px !important;
-}
-.trak-v2-card {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
-  margin-top: 9px;
-}
-.trak-v2-card-title {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--text);
 }
 .trak-v2-muted {
   color: var(--text-dim);
@@ -3518,41 +2142,6 @@ body {
 .trak-extra-card {
   margin-bottom: 0 !important;
 }
-.tf3-heading-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-.tf3-heading-row h3 {
-  margin: 2px 0 0;
-  font: 800 23px 'Barlow Condensed',sans-serif;
-  letter-spacing: .45px;
-  color: var(--text);
-}
-.tf3-kicker {
-  font: 700 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-  color: var(--accent);
-}
-.tf3-chip {
-  white-space: nowrap;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  border-radius: 99px;
-  padding: 6px 9px;
-  color: var(--text-dim);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf3-footnote {
-  font-size: 11px;
-  line-height: 1.55;
-  color: var(--text-dim);
-  margin-top: 9px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-}
 .tf3-tabs {
   display: flex;
   gap: 6px;
@@ -3562,99 +2151,6 @@ body {
 .tf3-tabs .feature-action {
   padding: 7px 11px;
   font-size: 11px;
-}
-.tf3-metric-tabs {
-  margin-top: 2px;
-}
-.tf3-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 7px;
-  margin: 11px 0;
-}
-.tf3-kpi {
-  min-width: 0;
-  padding: 10px 9px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--surface-2);
-}
-.tf3-kpi small {
-  display: block;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.3;
-  text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: .35px;
-}
-.tf3-kpi strong {
-  display: block;
-  color: var(--accent);
-  font: 700 18px 'IBM Plex Mono',monospace;
-  margin-top: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tf3-kpi span {
-  display: block;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.35;
-  margin-top: 3px;
-}
-.tf3-chart-frame {
-  border: 1px solid var(--line);
-  background: var(--bg-elev);
-  border-radius: 13px;
-  padding: 10px 7px 7px;
-  margin-top: 10px;
-}
-.tf3-chart-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 0 7px 4px;
-}
-.tf3-chart-title b {
-  font-size: 12px;
-  color: var(--text);
-}
-.tf3-chart-title span {
-  font-size: 11px;
-  color: var(--text-dim);
-}
-.tf3-svg-chart {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-.tf3-chart-legend {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-  color: var(--text-dim);
-  font-size: 11px;
-  padding: 0 0 3px;
-}
-.tf3-chart-legend span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.tf3-legend-bar {
-  width: 10px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-.tf3-legend-line {
-  width: 15px;
-  border-top: 2px solid var(--sky);
 }
 .tf3-pattern-list {
   display: grid;
@@ -3772,15 +2268,6 @@ body {
   font-size: 11px;
 }
 @media(max-width:390px) {
-.tf3-kpi-grid {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-}
-.tf3-kpi strong {
-  font-size: 16px;
-}
-.tf3-heading-row h3 {
-  font-size: 21px;
-}
 .tf3-pattern-exercise {
   align-items: flex-start;
   flex-direction: column;
@@ -3887,9 +2374,6 @@ body {
 }
 #workout-mode-screen .set-details-close {
   font-size: 11px;
-}
-html.light-theme #workout-mode-screen .wm-mini-timer {
-  background: linear-gradient(90deg,var(--accent-soft),transparent 55%),var(--surface);
 }
 html.light-theme, body.light-theme {
   color-scheme: light !important;
@@ -4050,36 +2534,6 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
 #workout-mode-screen .wm-top {
   min-width: 0;
 }
-#workout-mode-screen .wm-top-right {
-  min-width: 0;
-}
-#workout-mode-screen .wm-top-actions {
-  align-items: center;
-  flex: none;
-  min-width: 0;
-}
-#workout-mode-screen .wm-wake-btn {
-  overflow: hidden;
-  white-space: nowrap;
-  border-radius: 12px !important;
-  font-size: 16px !important;
-}
-#workout-mode-screen .wm-wake-btn .wm-wake-icon {
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  line-height: 1;
-  color: var(--accent);
-}
-#workout-mode-screen .wm-wake-label {
-  display: none !important;
-}
-#workout-mode-screen .wm-wake-btn.is-active {
-  border-color: var(--accent) !important;
-  background: var(--accent-dim) !important;
-  color: var(--accent) !important;
-  box-shadow: 0 0 0 2px var(--accent-soft);
-}
 #workout-mode-screen {
   height: 100dvh !important;
   max-height: 100dvh !important;
@@ -4090,35 +2544,6 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
   display: flex !important;
   justify-content: space-between !important;
 }
-#workout-mode-screen .wm-brand-mark {
-  font-size: 19px !important;
-}
-#workout-mode-screen .wm-brand-kicker {
-  font-size: 11px !important;
-  letter-spacing: .4px !important;
-  white-space: nowrap !important;
-}
-#workout-mode-screen .wm-brand-copy strong {
-  white-space: nowrap !important;
-}
-#workout-mode-screen .wm-top-right {
-  display: flex !important;
-  align-items: center !important;
-}
-#workout-mode-screen .wm-global-timer-container {
-  border-radius: 9px !important;
-}
-#workout-mode-screen .wm-global-label {
-  letter-spacing: .35px !important;
-}
-#workout-mode-screen .wm-top-actions {
-  display: flex !important;
-  gap: 4px !important;
-}
-#workout-mode-screen .wm-wake-btn .wm-wake-icon {
-  display: grid !important;
-  font-size: 15px !important;
-}
 #workout-mode-screen .wm-end-btn {
   letter-spacing: 0 !important;
 }
@@ -4126,18 +2551,6 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
   align-items: stretch !important;
   justify-content: stretch !important;
   overflow: hidden !important;
-}
-#workout-mode-screen .wm-prev-btn {
-  display: none !important;
-}
-#workout-mode-screen .wm-prev-btn.show {
-  display: inline-flex !important;
-  flex: 0 0 auto !important;
-  align-self: flex-start !important;
-}
-#workout-mode-screen .wm-rest-panel .timer-row {
-  flex: 0 0 auto !important;
-  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
 }
 #workout-mode-screen .details-toggle-btn {
   white-space: nowrap !important;
@@ -4180,9 +2593,6 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
 #workout-mode-screen .wm-top {
   padding-inline: 8px !important;
 }
-#workout-mode-screen .wm-brand-kicker {
-  display: none !important;
-}
 #workout-mode-screen .wm-end-btn {
   padding-inline: 6px !important;
 }
@@ -4197,9 +2607,6 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
 #workout-mode-screen .wm-card,#workout-mode-screen .wm-card.active {
   padding-block: 7px !important;
 }
-}
-html.light-theme #workout-mode-screen .wm-wake-btn.is-active {
-  background: var(--accent-dim) !important;
 }
 .set-details-close {
   display: inline-flex !important;
@@ -4327,254 +2734,27 @@ html.light-theme #workout-mode-screen .wm-wake-btn.is-active {
   background: var(--bg-grad),var(--bg);
   color: var(--text);
 }
-#workout-summary-screen .tf-summary-wrap {
-  width: min(100%,820px);
-  margin: 0 auto;
-  display: grid;
-}
-.tf-summary-hero {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  background: radial-gradient(420px circle at 100% 0%,var(--accent-dim),transparent 62%),linear-gradient(145deg,var(--surface),var(--bg-elev));
-  box-shadow: var(--card-shadow);
-}
-.tf-summary-kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf-summary-kicker i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-}
-.tf-summary-hero h1 {
-  margin: 15px 0 5px;
-  font: 800 clamp(32px,7vw,48px)/.98 'Barlow Condensed',sans-serif;
-  color: var(--text);
-  letter-spacing: .2px;
-}
-.tf-summary-hero h1 em {
-  font-style: normal;
-  color: var(--accent);
-}
-.tf-summary-subtitle {
-  color: var(--text-dim);
-  font-size: 12px;
-  line-height: 1.5;
-}
-.tf-summary-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 14px;
-}
-.tf-summary-meta span {
-  padding: 6px 9px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: var(--surface-2);
-  color: var(--text-dim);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf-summary-status {
-  margin-top: 14px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.4;
-}
-.tf-summary-status b {
-  color: var(--accent);
-}
-.tf-summary-kpis {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-}
-.tf-summary-kpi {
-  min-width: 0;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.tf-summary-kpi small {
-  display: block;
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-  line-height: 1.35;
-}
-.tf-summary-kpi strong {
-  display: block;
-  margin-top: 7px;
-  color: var(--accent);
-  font: 700 clamp(20px,5vw,28px) 'IBM Plex Mono',monospace;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tf-summary-kpi span {
-  display: block;
-  margin-top: 4px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.35;
-}
-.tf-summary-section {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.tf-summary-section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 11px;
-}
-.tf-summary-section-head h2 {
-  margin: 0;
-  color: var(--text);
-  font: 800 22px 'Barlow Condensed',sans-serif;
-}
-.tf-summary-section-head span {
-  color: var(--text-dim);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf-summary-exercise-list {
-  display: grid;
-  gap: 7px;
-}
-.tf-summary-exercise {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 11px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-2);
-}
-.tf-summary-exercise-main {
-  min-width: 0;
-  display: grid;
-  gap: 4px;
-}
-.tf-summary-exercise-main b {
-  color: var(--text);
-  font-size: 11px;
-  overflow-wrap: anywhere;
-}
-.tf-summary-exercise-main small {
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.35;
-}
-.tf-summary-exercise-volume {
-  color: var(--accent);
-  font: 700 11px 'IBM Plex Mono',monospace;
-  white-space: nowrap;
-}
-.tf-summary-pr {
-  display: inline-flex;
-  margin-left: 5px;
-  padding: 2px 5px;
-  border-radius: 5px;
-  background: var(--amber-dim);
-  color: var(--amber);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  vertical-align: middle;
-}
-.tf-summary-actions {
-  display: grid;
-  gap: 9px;
-}
-.tf-summary-return,.tf-summary-share {
+.tf-summary-return {
   padding: 11px 14px;
   border-radius: 13px;
   font: 800 11px 'Inter',sans-serif;
   cursor: pointer;
-}
-.tf-summary-return {
   border: 0;
   background: var(--accent-grad);
   color: var(--btn-text);
   box-shadow: var(--accent-glow);
 }
-.tf-summary-share {
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--text);
-}
-.tf-summary-return:hover,.tf-summary-share:hover {
+.tf-summary-return:hover {
   filter: brightness(1.07);
   transform: translateY(-1px);
 }
 #workout-summary-screen {
   padding: 12px 11px calc(18px + env(safe-area-inset-bottom));
 }
-#workout-summary-screen .tf-summary-wrap {
-  gap: 10px;
-}
-.tf-summary-hero {
-  padding: 19px 17px;
-  border-radius: 19px;
-}
-.tf-summary-kpis {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 7px;
-}
-.tf-summary-kpi {
-  padding: 11px 10px;
-  border-radius: 13px;
-}
-.tf-summary-kpi strong {
-  font-size: 22px;
-}
-.tf-summary-section {
-  padding: 12px;
-  border-radius: 14px;
-}
-.tf-summary-actions {
-  grid-template-columns: 1fr;
-}
-.tf-summary-return,.tf-summary-share {
+.tf-summary-return {
   min-height: 46px;
 }
 @media(prefers-reduced-motion:no-preference) {
-.tf-summary-hero,.tf-summary-kpi,.tf-summary-section {
-  animation: tfSummaryRise .42s cubic-bezier(.2,.8,.2,1) both;
-}
-.tf-summary-kpi:nth-child(2) {
-  animation-delay: .04s;
-}
-.tf-summary-kpi:nth-child(3) {
-  animation-delay: .08s;
-}
-.tf-summary-kpi:nth-child(4) {
-  animation-delay: .12s;
-}
-.tf-summary-kpi:nth-child(5) {
-  animation-delay: .16s;
-}
-.tf-summary-kpi:nth-child(6) {
-  animation-delay: .2s;
-}
-@keyframes tfSummaryRise {
-from {
-  opacity: 0;
-  transform: translateY(9px);
-}
-to {
-  opacity: 1;
-  transform: translateY(0);
-}
-}
 }
 html.light-theme #workout-summary-screen {
   background: var(--bg);
@@ -4595,51 +2775,8 @@ html.light-theme #workout-summary-screen {
   padding: 6px 10px !important;
   gap: 7px !important;
 }
-#workout-mode-screen .wm-brand-group {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  gap: 7px !important;
-}
-#workout-mode-screen .wm-brand-mark {
-  width: 34px !important;
-  height: 34px !important;
-  flex: 0 0 34px !important;
-}
-#workout-mode-screen .wm-brand-copy {
-  min-width: 0 !important;
-}
-#workout-mode-screen .wm-brand-copy strong {
-  max-width: 30vw !important;
-  font-size: 16px !important;
-}
-#workout-mode-screen .wm-brand-copy small {
-  display: none !important;
-}
-#workout-mode-screen .wm-top-right {
-  flex: 0 0 auto !important;
-  gap: 5px !important;
-}
-#workout-mode-screen .wm-global-timer-container {
-  min-width: 66px !important;
-  padding: 4px 6px !important;
-}
-#workout-mode-screen .wm-global-label {
-  font-size: 11px !important;
-  white-space: nowrap !important;
-}
 #workout-mode-screen .wm-global-timer {
   font-size: 15px !important;
-}
-#workout-mode-screen .wm-wake-btn {
-  width: 34px !important;
-  min-width: 34px !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  flex: 0 0 34px !important;
-  padding: 0 !important;
-}
-#workout-mode-screen .wm-wake-btn span {
-  display: none !important;
 }
 #workout-mode-screen .wm-end-btn {
   min-height: 36px !important;
@@ -4649,9 +2786,6 @@ html.light-theme #workout-summary-screen {
   white-space: nowrap !important;
 }
 #workout-mode-screen .wm-end-btn b {
-  display: none !important;
-}
-#workout-mode-screen .wm-mini-timer {
   display: none !important;
 }
 #workout-mode-screen .wm-carousel {
@@ -4701,15 +2835,8 @@ html.light-theme #workout-summary-screen {
   overflow: visible !important;
   border-radius: 16px !important;
 }
-#workout-mode-screen .wm-card.prev,
-  #workout-mode-screen .wm-card.next {
+#workout-mode-screen .wm-card.next {
   display: none !important;
-}
-#workout-mode-screen .wm-prev-btn {
-  margin: 0 0 1px !important;
-  padding: 5px 8px !important;
-  min-height: 28px !important;
-  font-size: 11px !important;
 }
 #workout-mode-screen .wm-rest-panel {
   display: grid !important;
@@ -4719,17 +2846,6 @@ html.light-theme #workout-summary-screen {
   gap: 5px 9px !important;
   min-height: 0 !important;
   padding: 9px 11px !important;
-}
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-column: 2 !important;
-  grid-row: 2 !important;
-  display: grid !important;
-  grid-template-columns: 34px minmax(48px, 1fr) 30px 34px !important;
-  gap: 4px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
 }
 #workout-mode-screen .wm-rest-panel .timer-btn {
   min-width: 0 !important;
@@ -4771,30 +2887,10 @@ html.light-theme #workout-summary-screen {
   min-height: 42px !important;
   padding: 6px 12px 8px !important;
 }
-#workout-mode-screen .wm-progress-heading {
-  margin-bottom: 4px !important;
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-progress-heading b {
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-progress-bar-bg {
-  height: 5px !important;
-}
-#workout-mode-screen .wm-progress-text {
-  display: none !important;
-}
-#workout-mode-screen .wm-side-panel {
-  display: none !important;
-}
 @media (max-width: 380px) {
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: minmax(78px,.68fr) minmax(0,1.32fr) !important;
   gap: 5px 6px !important;
-}
-#workout-mode-screen .wm-rest-panel .timer-row {
-  grid-template-columns: 30px minmax(42px,1fr) 27px 30px !important;
-  gap: 3px !important;
 }
 #workout-mode-screen .wm-rest-panel .timer-btn {
   height: 32px !important;
@@ -4820,38 +2916,6 @@ html.light-theme #workout-summary-screen {
 }
 #workout-mode-screen .wm-skip-btn {
   min-height: 42px !important;
-}
-}
-@keyframes trakWMV102Forward {
-from {
-  opacity: .18;
-  transform: translate3d(0, 22px, 0) scale(.992);
-}
-to {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-}
-@keyframes trakWMV102Backward {
-from {
-  opacity: .18;
-  transform: translate3d(0, -22px, 0) scale(.992);
-}
-to {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-}
-#workout-mode-screen .wm-card.wm-enter-forward {
-  animation: trakWMV102Forward .28s cubic-bezier(.2,.75,.25,1) both !important;
-}
-#workout-mode-screen .wm-card.wm-enter-backward {
-  animation: trakWMV102Backward .28s cubic-bezier(.2,.75,.25,1) both !important;
-}
-@media (prefers-reduced-motion: reduce) {
-#workout-mode-screen .wm-card.wm-enter-forward,
-  #workout-mode-screen .wm-card.wm-enter-backward {
-  animation: none !important;
 }
 }
 #workout-mode-screen .wm-track {
@@ -4896,17 +2960,7 @@ to {
   isolation: isolate !important;
   overflow: hidden !important;
 }
-#workout-mode-screen .wm-card.wm-slide-ghost {
-  display: flex !important;
-  box-sizing: border-box !important;
-  flex-direction: column !important;
-  pointer-events: none !important;
-}
 #workout-mode-screen .wm-card.active {
-  will-change: transform;
-  backface-visibility: hidden;
-}
-#workout-mode-screen .wm-card.wm-slide-ghost {
   will-change: transform;
   backface-visibility: hidden;
 }

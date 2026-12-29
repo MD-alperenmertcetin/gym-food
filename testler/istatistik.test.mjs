@@ -28,3 +28,19 @@ test('önbellek geçmiş değişince yenilenir, haftalık seri boş haftada kopa
   assert.equal(I.getExerciseHistoryStats('A').series.length, 3); assert.equal(I.getDashboardStats().streakWeeks, 2);
   kur([]); assert.equal(I.getExerciseHistoryStats('A').series.length, 0);
 });
+test('ilk kurulumun takvimi sıradaki antrenman gününden başlar', async () => {
+  const { takvimKur } = await import('../gym/js/kurulum.js'), p = { id: 'p', days: ['a', 'b', 'c'].map(id => ({ id })) };
+  assert.deepEqual(takvimKur(p, 1).map(x => [x.weekday, x.dayId]), [[2, 'a'], [4, 'b'], [0, 'c']]);
+  assert.deepEqual(takvimKur(p, 6).map(x => x.weekday), [0, 2, 4]);
+});
+test('model ve kas listesi aynı seti gösterir', async () => {
+  const { kasSetleri } = await import('../gym/js/kasmodeli.js'), l = [{ name: 'Lat Pulldown', setDetails: [{ w: 50, r: 10, type: 'N' }, { w: 50, r: 10, type: 'N' }] }];
+  kur([seans(1, l)]); assert.deepEqual(kasSetleri(l, I.calismaSeti), I.aggregateMuscleVolume(7).sets);
+});
+test('otomatik program her seçimde dolu, tekrarsız ve aletine uygun', async () => {
+  const { buildAdaptiveProgram } = await import('../gym/js/programaraclari.js');
+  for (const equipment of ['gym', 'dumbbell', 'bodyweight']) for (const days of [2, 3, 4, 5, 6]) for (const goal of ['hypertrophy', 'strength', 'general']) {
+    const p = buildAdaptiveProgram({ name: 'x', days, goal, equipment, focus: '' }); assert.equal(p.days.length, days);
+    for (const g of p.days) { const ad = g.exercises.map(e => e.name); assert.ok(ad.length >= 3, `${equipment} ${days} ${g.name}: ${ad}`); assert.equal(new Set(ad).size, ad.length); if (equipment !== 'gym') assert.ok(!ad.some(a => /barbell bench|machine|cable|weighted/i.test(a)), String(ad)); }
+  }
+});

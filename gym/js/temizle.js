@@ -68,6 +68,7 @@ export function temizDurum(d) {
     ...esle(Object.fromEntries(Object.entries(d).filter(([k, v]) => !k.startsWith('__') && typeof v === 'number')), (v) => sayi(v, 0, 100)),
     __meta_settings: nesne(d.__meta_settings) ? { ...(['tatli', 'sert', 'yok'].includes(d.__meta_settings.karakter) ? { karakter: d.__meta_settings.karakter } : {}), autoTimer: d.__meta_settings.autoTimer !== false, soundEnabled: d.__meta_settings.soundEnabled !== false, vibrateEnabled: d.__meta_settings.vibrateEnabled !== false, accentTheme: ['volt', 'ember', 'glacier'].includes(d.__meta_settings.accentTheme) ? d.__meta_settings.accentTheme : 'volt' } : undefined,
     __meta_set_logs: esle(d.__meta_set_logs, (l) => (Array.isArray(l) ? l.filter(nesne).slice(0, 60).map((x) => ({ ...temizSet(x), done: Boolean(x.done) })) : undefined)),
+    __meta_steps: esle(d.__meta_steps, (n) => ([0.5, 1, 2.5, 5].includes(n) ? n : undefined)),
     __meta_ex_notes: esle(d.__meta_ex_notes, (n) => yazi(n, 500)),
     __meta_movement_overrides: esle(d.__meta_movement_overrides, (n) => yazi(n, 20)),
     __meta_coach_preferences: nesne(d.__meta_coach_preferences) ? { goal: yazi(d.__meta_coach_preferences.goal, 20), equipment: yazi(d.__meta_coach_preferences.equipment, 20), trainingDays: sayi(d.__meta_coach_preferences.trainingDays, 1, 7, 4) } : undefined,

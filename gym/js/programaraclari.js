@@ -1,4 +1,4 @@
-// Adaptif program, hareket kütüphanesi, program sürümleri
+// Otomatik program, hareket rehberi, program sürümleri
 import { kaydet, kaydetSonra } from './depo.js';
 import { S, oturum } from './durum.js';
 import { renderView } from './gezinti.js';
@@ -167,38 +167,41 @@ export function renderExerciseLibrary(container) {
   container.appendChild(card);
 }
 
+// Otomatik programın seçtiği hareketler, tercih sırasıyla. Aynı kas haftada yeniden gelince sıradaki kullanılır.
+const TERCIH = {
+  gym: {
+    gogus: ['Barbell Bench Press', 'Incline Dumbbell Press', 'Machine Chest Press', 'Cable Crossover (Mid)'], sirt: ['Lat Pulldown (Wide Grip)', 'Seated Cable Row (Close Grip)', 'Barbell Row (Overhand)', 'Lat Pulldown (Neutral Grip)', 'One-Arm Dumbbell Row'],
+    omuz: ['Dumbbell Shoulder Press', 'Lateral Raise (Dumbbell)', 'Face Pull (Cable)', 'Machine Shoulder Press'], biceps: ['Dumbbell Curl (Alternating)', 'Hammer Curl (Dumbbell)', 'Cable Curl (Straight Bar)'], triceps: ['Triceps Pushdown (Rope)', 'Overhead Triceps Extension (Cable Rope)', 'Skull Crusher (EZ Bar)'],
+    quad: ['Back Squat (High Bar)', 'Leg Press', 'Leg Extension'], hamstring: ['Romanian Deadlift (Barbell)', 'Seated Leg Curl', 'Lying Leg Curl'], kalca: ['Hip Thrust (Barbell)', 'Cable Kickback (Glute)'], baldir: ['Standing Calf Raise (Machine)', 'Seated Calf Raise (Machine)'], karin: ['Cable Crunch', 'Hanging Knee Raise', 'Reverse Crunch']
+  },
+  dumbbell: {
+    gogus: ['Dumbbell Bench Press', 'Incline Dumbbell Press', 'Push-up'], sirt: ['One-Arm Dumbbell Row', 'Chest-Supported Dumbbell Row', 'Dumbbell Pullover (Lat Focus)'], omuz: ['Dumbbell Shoulder Press', 'Lateral Raise (Dumbbell)', 'Rear Delt Fly (Dumbbell)'],
+    biceps: ['Dumbbell Curl (Alternating)', 'Hammer Curl (Dumbbell)'], triceps: ['Overhead Triceps Extension (Dumbbell)', 'Triceps Kickback (Dumbbell)'], quad: ['Goblet Squat', 'Reverse Lunge', 'Bulgarian Split Squat'], hamstring: ['Romanian Deadlift (Dumbbell)', 'Single-Leg RDL'],
+    kalca: ['Glute Bridge', 'Single-Leg Hip Thrust'], baldir: ['Standing Calf Raise (Dumbbell)', 'Single-Leg Calf Raise'], karin: ['Reverse Crunch', 'Bicycle Crunch', 'Dead Bug']
+  },
+  bodyweight: {
+    gogus: ['Push-up', 'Deficit Push-up'], sirt: ['Inverted Row (Bodyweight)', 'Pull-up', 'Chin-up'], omuz: ['Pike Push-up'], biceps: [], triceps: ['Diamond Push-up', 'Bench Dips'], quad: ['Reverse Lunge', 'Bulgarian Split Squat', 'Step-up'], hamstring: ['Single-Leg RDL'],
+    kalca: ['Glute Bridge', 'Single-Leg Hip Thrust'], baldir: ['Single-Leg Calf Raise'], karin: ['Reverse Crunch', 'Bicycle Crunch', 'Dead Bug']
+  }
+};
 function candidatesForMuscle(muscleKey, equipment) {
-  const pool = (EXERCISE_DB[muscleKey] || []).slice();
-  if (equipment === 'gym') return pool;
-  if (equipment === 'dumbbell') return pool.filter(ex => /dumbbell|bodyweight|push-up|lunge|glute bridge|pike|plank|pull-up|chin-up|step-up|dead bug|reverse crunch/i.test(ex.name));
-  return pool.filter(ex => /bodyweight|push-up|pull-up|chin-up|pike|plank|lunge|glute bridge|frog pump|clamshell|dead bug|reverse crunch|sit-up|bicycle crunch|single-leg calf raise|inverted row/i.test(ex.name));
+  const pool = EXERCISE_DB[muscleKey] || [], secili = TERCIH[equipment]?.[muscleKey];
+  return secili ? secili.map(ad => pool.find(h => h.name === ad)).filter(Boolean) : equipment === 'gym' ? pool.slice() : pool.filter(ex => /dumbbell|plate|towel/i.test(ex.name) && equipment === 'dumbbell');
 }
 
 function splitForDays(days) {
-  if (days <= 3) return Array.from({length:days}, (_,i) => ({name:`Full Body ${String.fromCharCode(65+i)}`, muscles: i === 0 ? ['gogus','sirt','quad','kalca','karin'] : i === 1 ? ['omuz','sirt','hamstring','gogus','baldir'] : ['gogus','sirt','quad','hamstring','karin']}));
-  if (days === 4) return [
-    {name:'Upper A',muscles:['gogus','sirt','omuz','biceps','triceps']},
-    {name:'Lower A',muscles:['quad','hamstring','kalca','baldir','karin']},
-    {name:'Upper B',muscles:['sirt','gogus','omuz','biceps','triceps']},
-    {name:'Lower B',muscles:['hamstring','kalca','quad','baldir','karin']}
-  ];
-  if (days === 5) return [
-    {name:'Push',muscles:['gogus','omuz','triceps']},
-    {name:'Pull',muscles:['sirt','biceps','onkol']},
-    {name:'Legs A',muscles:['quad','hamstring','kalca','baldir','karin']},
-    {name:'Upper',muscles:['gogus','sirt','omuz','biceps']},
-    {name:'Legs B',muscles:['hamstring','kalca','quad','baldir','karin']}
-  ];
-  return [
-    {name:'Push A',muscles:['gogus','omuz','triceps']},{name:'Pull A',muscles:['sirt','biceps','onkol']},{name:'Legs A',muscles:['quad','hamstring','kalca','baldir','karin']},
-    {name:'Push B',muscles:['gogus','omuz','triceps']},{name:'Pull B',muscles:['sirt','biceps','onkol']},{name:'Legs B',muscles:['hamstring','kalca','quad','baldir','karin']}
-  ];
+  const g = (name, liste) => ({ name, muscles: liste.split(' ') });
+  if (days <= 3) return [g('Tüm Vücut A', 'quad gogus sirt hamstring omuz karin'), g('Tüm Vücut B', 'quad sirt gogus hamstring omuz triceps'), g('Tüm Vücut C', 'kalca gogus sirt quad biceps karin')].slice(0, days);
+  if (days === 4) return [g('Üst A', 'gogus sirt omuz sirt biceps triceps'), g('Alt A', 'quad hamstring quad baldir karin'), g('Üst B', 'sirt gogus omuz gogus biceps triceps'), g('Alt B', 'kalca quad hamstring baldir karin')];
+  const itis = 'gogus omuz gogus omuz triceps triceps', cekis = 'sirt sirt omuz sirt biceps biceps', bacak = 'quad hamstring quad baldir karin';
+  if (days === 5) return [g('Push', itis), g('Pull', cekis), g('Legs', bacak), g('Üst', 'gogus sirt omuz sirt biceps triceps'), g('Alt', 'kalca quad hamstring baldir karin')];
+  return [g('Push A', itis), g('Pull A', cekis), g('Legs A', bacak), g('Push B', itis), g('Pull B', cekis), g('Legs B', 'kalca quad hamstring baldir karin')];
 }
 
-function buildAdaptiveProgram({name, days, goal, equipment, focus}) {
+export function buildAdaptiveProgram({name, days, goal, equipment, focus}) {
   const split = splitForDays(days);
   const usedByMuscle = {};
-  const program = { id: cpUid(), name, createdAt: new Date().toISOString(), generator: 'Trak Adaptive Builder', days: [] };
+  const program = { id: cpUid(), name, createdAt: new Date().toISOString(), days: [] };
   split.forEach(day => {
     const exercises = [];
     const keys = day.muscles.slice();
@@ -210,6 +213,7 @@ function buildAdaptiveProgram({name, days, goal, equipment, focus}) {
       const candidateIndex = usedByMuscle[muscleKey] % pool.length;
       const ex = pool[candidateIndex];
       usedByMuscle[muscleKey]++;
+      if (exercises.some(e => e.name === ex.name)) return;
       const compound = ex.type === 'compound';
       const sets = goal === 'strength' && compound ? 4 : (goal === 'general' ? 2 : 3);
       const reps = goal === 'strength' ? (compound ? '4-6' : '8-10') : goal === 'general' ? '10-15' : (compound ? '6-12' : '10-15');
@@ -231,48 +235,8 @@ function buildAdaptiveProgram({name, days, goal, equipment, focus}) {
         }
       }
     }
-    program.days.push({id:cpUid(),name:day.name,title:day.name,shortLabel:day.name,note:'Trak Adaptive Builder tarafından oluşturulan başlangıç taslağı.',exercises});
+    program.days.push({id:cpUid(),name:day.name,title:day.name,shortLabel:day.name,exercises});
   });
   return program;
 }
 
-export function renderAdaptiveBuilder(container) {
-  const card = document.createElement('section');
-  card.className = 'feature-card trak-extra-card';
-  card.id = 'trak-adaptive-builder';
-  card.innerHTML = `
-    <h3>Adaptif program oluşturucu</h3>
-    <div class="trak-v2-muted">Hedef, antrenman günü ve ekipmana göre düzenlenebilir bir başlangıç programı üretir. Bu bir taslaktır; hacim ve egzersiz seçimini kişisel kapasiteye göre kontrol et.</div>
-    <div class="trak-v2-form-grid">
-      <label class="trak-v2-field">Program adı<input class="trak-v2-input" id="tf-ad-name" value="Yeni Adaptif Program" maxlength="55"></label>
-      <label class="trak-v2-field">Haftalık gün<select class="trak-v2-input" id="tf-ad-days">${[2,3,4,5,6].map(n=>`<option value="${n}" ${n===4?'selected':''}>${n} gün</option>`).join('')}</select></label>
-      <label class="trak-v2-field">Hedef<select class="trak-v2-input" id="tf-ad-goal"><option value="hypertrophy">Kas gelişimi</option><option value="strength">Güç</option><option value="general">Genel kondisyon</option></select></label>
-      <label class="trak-v2-field">Ekipman<select class="trak-v2-input" id="tf-ad-equipment"><option value="gym">Tam donanımlı salon</option><option value="dumbbell">Dambıl / ev</option><option value="bodyweight">Vücut ağırlığı</option></select></label>
-      <label class="trak-v2-field" style="grid-column:1/-1">Öncelikli kas grubu<select class="trak-v2-input" id="tf-ad-focus"><option value="">Dengeli dağılım</option>${Object.entries(MUSCLE_LABELS || {}).map(([k,v])=>`<option value="${escapeHtml(k)}">${escapeHtml(v)}</option>`).join('')}</select></label>
-    </div>
-    <div class="trak-v2-actions"><button class="feature-action" id="tf-ad-generate">Program taslağı oluştur ve listeme ekle</button></div>
-    <div class="trak-v2-muted" id="tf-ad-preview" style="margin-top:8px">Program oluşturulduğunda gün ve egzersiz sayısı burada gösterilir.</div>
-  `;
-  card.querySelector('#tf-ad-generate').onclick = async () => {
-    const name = card.querySelector('#tf-ad-name').value.trim() || 'Adaptif Program';
-    const program = buildAdaptiveProgram({
-      name,
-      days: Number(card.querySelector('#tf-ad-days').value),
-      goal: card.querySelector('#tf-ad-goal').value,
-      equipment: card.querySelector('#tf-ad-equipment').value,
-      focus: card.querySelector('#tf-ad-focus').value
-    });
-    if (!program.days.some(day => day.exercises.length)) return showAppToast('Bu ekipman seçimiyle program üretilemedi.');
-        S.veri.saved_programs.push(program);
-    {
-      const result = await kaydet();
-      if (result && result.ok === false && !result.offline) return showAppToast('Program yerel önbelleğe alındı ancak buluta kaydedilemedi.');
-    }
-    card.querySelector('#tf-ad-preview').textContent = `${program.name}: ${program.days.length} gün, ${program.days.reduce((sum,d)=>sum+d.exercises.length,0)} hareket. Program listene eklendi.`;
-    showAppToast('Adaptif program oluşturuldu. Egzersizleri ve setleri kontrol et.');
-    S.currentDay = 1;
-    S.selectedProgramId = program.id;
-    renderView();
-  };
-  container.appendChild(card);
-}

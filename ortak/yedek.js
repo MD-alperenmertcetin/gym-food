@@ -31,3 +31,16 @@ export function yedekUygula({ gymVar, veri, gecmis, food }) {
   }
   antrenmanlariEsitle();
 }
+
+/* Ayda bir hatırlatma. Kayıtlar yalnız telefonda durduğu için en az iki haftalık kayıt birikince başlar;
+   "sonra" denirse bir hafta susar. Son yedekten bu yana geçen günü, hiç alınmadıysa Infinity, gerek yoksa null verir. */
+const YEDEK = 'gym-food-yedek-gunu', SUS = 'gym-food-yedek-sus', GUN = 864e5;
+const oku = (k) => Number(localStorage.getItem(k)) || 0, koy = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* yer yoksa hatırlatma kaybolur, kayıtlar durur */ } };
+export const yedekAlindi = (an = Date.now()) => koy(YEDEK, an);
+export const yedekSustur = (an = Date.now()) => koy(SUS, an + 7 * GUN);
+export function yedekGerekli(an = Date.now()) {
+  if (oku(SUS) > an) return null;
+  const { gecmis } = gymOku(), f = foodOku(), ilk = Math.min(...gecmis.map((r) => new Date(r.created_at).getTime()), ...(f?.ogunler || []).map((o) => new Date(`${o.gun}T12:00`).getTime())), son = oku(YEDEK);
+  if (!Number.isFinite(ilk) || an - ilk < 14 * GUN) return null;
+  return son ? (an - son > 30 * GUN ? Math.floor((an - son) / GUN) : null) : Infinity;
+}

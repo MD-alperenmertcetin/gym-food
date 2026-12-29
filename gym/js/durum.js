@@ -8,12 +8,11 @@ export const S = {
   // Gezinti: 0 ana, 1 listeler, 2 gelişim, 3 oluştur, 4 paylaşım, 5 ölçümler, 6 ayarlar
   currentDay: 0, currentSubDay: 0, selectedProgramId: null, pageIntervals: [],
   historySubTab: 'rekor',
-  selectedBodyMetricKey: 'weight', selectedMuscleBreakdown: null, selectedAnalysisMode: 'volume',
-  builderSearchQuery: '', builderShowCustomForm: false, builderOpenPicker: {},
+  selectedBodyMetricKey: 'weight',
 
   // Odaklı antrenman
   wmActiveIndex: 0, wmState: [], wmGlobalTimerInterval: null, wmGlobalStartTime: 0,
-  wmCurrentDayObj: null, wmSessionNote: '', wakeLockSentinel: null
+  wmCurrentDayObj: null, wmSessionNote: ''
 };
 // Ayarlar, set kayıtları, ölçümler, takvim gibi küçük verilerin durduğu yer
 export const oturum = () => S.veri.session_state;

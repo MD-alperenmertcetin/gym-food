@@ -1,58 +1,33 @@
-// Çizgi grafik
+// Çizgi ve sütun grafik. Dokununca ya da parmağı kaydırınca seçilen noktanın değeri üstte yazar.
 import { escapeHtml } from './ortak.js';
 
-// Interactive SVG Line Chart Builder
-export function buildLineChartSVG(points, colorVar = 'var(--accent)') {
-  if (!points || points.length === 0) return '';
-  const W = 320, H = 180, padL = 38, padR = 16, padT = 16, padB = 28; // telefon genişliği
-  const vals = points.map(p => p.val);
-  let minV = Math.min(...vals);
-  let maxV = Math.max(...vals);
-  if (minV === maxV) { minV = Math.max(0, minV - 5); maxV = maxV + 5; }
-  const range = maxV - minV || 1;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
+const yaz = (n) => (Math.round(n * 10) / 10).toLocaleString('tr-TR');
+const W = 320;
+function cerceve(sinif, svg, noktalar, sec, birim) {
+  const d = document.createElement('div'), ust = document.createElement('p'), cizim = document.createElement('div');
+  d.className = `grafik ${sinif}`; ust.className = 'grafik-deger'; ust.setAttribute('aria-live', 'polite'); cizim.innerHTML = svg; d.append(ust, cizim);
+  const goster = (i) => {
+    const p = noktalar[i]; if (!p) return;
+    ust.innerHTML = `<b>${yaz(p.val)}</b> ${escapeHtml(birim)} <span>${escapeHtml(p.uzun || p.label)}</span>`;
+    d.querySelectorAll('[data-i]').forEach(e => e.classList.toggle('secili', Number(e.dataset.i) === i));
+  };
+  const bul = (e) => { const k = cizim.getBoundingClientRect(); goster(sec((e.clientX - k.left) / k.width * W)); };
+  cizim.addEventListener('pointerdown', bul); cizim.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || e.buttons) bul(e); });
+  goster(noktalar.length - 1); return d;
+}
+const eksen = (y, metin, x2 = W - 8) => `<line class="izgara" x1="36" x2="${x2}" y1="${y}" y2="${y}"/><text x="30" y="${y + 4}" text-anchor="end">${metin}</text>`;
+const etiketler = (l, xler, H) => { const adim = Math.max(1, Math.ceil(l.length / 4)); return l.map((p, i) => (l.length - 1 - i) % adim ? '' : `<text x="${xler[i]}" y="${H - 6}" text-anchor="middle">${escapeHtml(p.label)}</text>`).join(''); };
 
-  const coords = points.map((p, i) => {
-    const x = points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW;
-    const y = padT + (1 - (p.val - minV) / range) * plotH;
-    return { x, y, ...p };
-  });
-
-  const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
-  const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
-
-  const gridLines = [0, 0.5, 1].map(ratio => {
-    const y = padT + ratio * plotH;
-    const val = maxV - ratio * range;
-    return `
-      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 3"/>
-      <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-dim)" font-family="IBM Plex Mono" font-size="11">${(Math.round(val * 10) / 10).toLocaleString('tr-TR')}</text>
-    `;
-  }).join('');
-
-  const xStep = Math.max(1, Math.ceil(coords.length / 4));
-  const xLabels = coords.filter((_, i) => coords.length < 5 || i % xStep === 0).map(c =>
-    `<text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--text-dim)" font-family="IBM Plex Mono" font-size="11">${escapeHtml(c.label)}</text>`
-  ).join('');
-
-  const dots = coords.map((c, idx) =>
-    `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="var(--surface)" stroke="${colorVar}" stroke-width="2.2" data-idx="${idx}" style="cursor:pointer;"/>`
-  ).join('');
-
-  return `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block; overflow:visible;">
-      <defs>
-        <linearGradient id="chartFillGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${colorVar}" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="${colorVar}" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      ${gridLines}
-      ${coords.length > 1 ? `<path d="${areaPath}" fill="url(#chartFillGrad)"/>` : ''}
-      ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${colorVar}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
-      ${dots}
-      ${xLabels}
-    </svg>
-  `;
+// noktalar: [{ label, uzun, val }]. En yüksek değer dolu nokta olarak işaretlenir.
+export function cizgiGrafik(noktalar, birim = 'kg') {
+  const H = 170, ust = 14, alt = 26, v = noktalar.map(p => p.val), enCok = Math.max(...v), pay = Math.max((enCok - Math.min(...v)) * .12, enCok * .02, 1), a = Math.max(0, Math.min(...v) - pay), u = enCok + pay;
+  const x = noktalar.map((_, i) => noktalar.length === 1 ? 170 : +(48 + i * (252 / (noktalar.length - 1))).toFixed(1)), y = v.map(n => +(ust + (1 - (n - a) / (u - a)) * (H - ust - alt)).toFixed(1)), yol = x.map((n, i) => `${i ? 'L' : 'M'}${n} ${y[i]}`).join(' '), tepe = v.lastIndexOf(enCok), taban = H - alt;
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${noktalar.length} seans, ilk ${yaz(v[0])}, son ${yaz(v.at(-1))} ${escapeHtml(birim)}">${[u, (u + a) / 2, a].map((n, i) => eksen(ust + i * (taban - ust) / 2, yaz(Math.round(n)))).join('')}${noktalar.length > 1 ? `<path class="alan" d="${yol} L${x.at(-1)} ${taban} L${x[0]} ${taban}Z"/><path class="cizgi" d="${yol}"/>` : ''}${x.map((n, i) => `<circle data-i="${i}" class="${i === tepe ? 'tepe' : ''}" cx="${n}" cy="${y[i]}" r="4.5"/>`).join('')}${etiketler(noktalar, x, H)}</svg>`;
+  return cerceve('cizgili', svg, noktalar, (px) => x.reduce((en, n, i) => Math.abs(n - px) < Math.abs(x[en] - px) ? i : en, 0), birim);
+}
+// hedef verilirse o yükseklikte bir çizgi çizilir ve hedefe ulaşan sütunlar tam renk olur
+export function sutunGrafik(noktalar, birim, { hedef = 0, H = 150 } = {}) {
+  const ust = 12, taban = H - 24, u = Math.max(1, hedef * 1.15, ...noktalar.map(p => p.val)) * 1.05, aralik = (W - 44) / noktalar.length, en = Math.min(24, aralik - 3), x = noktalar.map((_, i) => +(40 + aralik * i + aralik / 2).toFixed(1)), yer = (n) => +(taban - n / u * (taban - ust)).toFixed(1);
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${noktalar.length} dönem, son değer ${yaz(noktalar.at(-1).val)} ${escapeHtml(birim)}">${eksen(taban, '0')}${hedef ? '' : eksen(yer(u / 1.05), yaz(u / 1.05))}${noktalar.map((p, i) => { const h = Math.max(p.val ? 3 : 0, taban - yer(p.val)), r = Math.min(4, h, en / 2), s = x[i] - en / 2; return `<path data-i="${i}" class="sutun${!hedef || p.val >= hedef ? ' tam' : ''}" d="M${s} ${taban}V${taban - h + r}q0 ${-r} ${r} ${-r}h${en - 2 * r}q${r} 0 ${r} ${r}V${taban}Z"/>`; }).join('')}${hedef ? `<line class="hedef" x1="36" x2="${W - 8}" y1="${yer(hedef)}" y2="${yer(hedef)}"/><text x="30" y="${yer(hedef) + 4}" text-anchor="end">${hedef}</text>` : ''}${etiketler(noktalar, x, H)}</svg>`;
+  return cerceve('sutunlu', svg, noktalar, (px) => Math.min(noktalar.length - 1, Math.max(0, Math.floor((px - 40) / aralik))), birim);
 }

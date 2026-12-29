@@ -56,6 +56,7 @@ export function seansKaydet(entry) {
   if (sonuc.ok) antrenmanlariEsitle();
   return sonuc;
 }
+export const seansGuncelle = (id, workout_data) => gecmisYaz(S.gecmis.map(r => (r.id === id ? { ...r, workout_data } : r)));
 export function seansSil(id) {
   const sonuc = gecmisYaz(S.gecmis.filter(r => r.id !== id));
   if (sonuc.ok) antrenmaniSil(id);

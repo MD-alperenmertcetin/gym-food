@@ -31,8 +31,6 @@ function applyAccent(accent) {
   document.body.setAttribute('data-accent', valid);
 }
 
-const GUNES = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>';
-const AY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"></path></svg>';
 function syncMobileThemeBar(isLight) {
   const bgHex = isLight ? '#f2f4f7' : '#090a0d';
   document.documentElement.classList.toggle('light-theme', isLight);
@@ -45,11 +43,6 @@ function syncMobileThemeBar(isLight) {
   if (metaScheme) metaScheme.setAttribute('content', isLight ? 'light' : 'dark');
   const metaApple = document.getElementById('meta-apple-status');
   if (metaApple) metaApple.setAttribute('content', isLight ? 'default' : 'black-translucent');
-  const dugme = document.getElementById('theme-toggle-btn');
-  dugme.innerHTML = isLight ? AY : GUNES;
-  dugme.title = isLight ? 'Koyu temaya geç' : 'Açık temaya geç';
-  dugme.setAttribute('aria-label', dugme.title);
-  dugme.setAttribute('aria-pressed', String(isLight));
   const anahtar = document.getElementById('st-light');
   if (anahtar) anahtar.checked = isLight;
 }
@@ -63,12 +56,17 @@ export function toggleTheme() {
   const isLight = !document.body.classList.contains('light-theme');
   syncMobileThemeBar(isLight);
   safeSetStorage('local', 'trakTheme', isLight ? 'light' : 'dark');
-  showAppToast(isLight ? 'Açık tema aktif (Alabaster)' : 'Koyu tema aktif (Carbon)');
+  showAppToast(isLight ? 'Açık tema' : 'Koyu tema');
 }
 
 // --- SES & TİTREŞİM BİLDİRİMİ (WEB AUDIO API) ---
 let audioCtx = null;
 
+/* iPhone, ekrana dokunmadan başlatılan sesi çalmaz. Bu yüzden ses, antrenmandaki dokunuşlarda hazırlanır, mola bitince yalnız çalınır. */
+export function sesHazirla() {
+  if (!getAppSettings().soundEnabled) return;
+  try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; audioCtx ||= new A(); if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {}); } catch { /* ses yoksa sessiz devam */ }
+}
 export function playTimerBeep() {
   const s = getAppSettings();
   if (s.vibrateEnabled && navigator.vibrate) {
@@ -87,7 +85,7 @@ export function playTimerBeep() {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now + i * 0.16);
       gain.gain.setValueAtTime(0.001, now + i * 0.16);
-      gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.16 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.5, now + i * 0.16 + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.13);
       osc.connect(gain);
       gain.connect(audioCtx.destination);

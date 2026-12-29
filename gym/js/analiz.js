@@ -2,7 +2,7 @@
 import { kaydetSonra } from './depo.js';
 import { oturum } from './durum.js';
 import { kasBilgisi } from './hareketler.js';
-import { GUN_MS, calismaSeti, exList, gecmisListesi, rowMetrics, sayiYaz } from './istatistik.js';
+import { GUN_MS, calismaSeti, exList, gecmisListesi, sayiYaz } from './istatistik.js';
 import { escapeHtml, getLocalDateKey, normalizeExerciseName, showAppToast } from './ortak.js';
 
 const AILELER = [
@@ -21,34 +21,11 @@ const AILELER = [
 
 const PATTERN_BY_KEY = Object.fromEntries(AILELER.map(p => [p.key, p]));
 
-let activityPeriod = '6m';
-
-let activityMetric = 'sessions';
-
 let movementPeriod = 30;
 
 function dateOf(row) {
   const d = new Date(row?.created_at || row?.date || 0);
   return Number.isFinite(d.getTime()) ? d : null;
-}
-
-function rowsBetween(start, end) {
-  return gecmisListesi().map(row => ({ row, date: dateOf(row) })).filter(x => x.date && x.date.getTime() >= start && x.date.getTime() < end);
-}
-
-function sumMetrics(items) {
-  return items.reduce((a, x) => {
-    const m = rowMetrics(x.row || x);
-    a.sessions += m.sessions; a.sets += m.sets; a.volume += m.volume;
-    a.days.add(getLocalDateKey(x.date || dateOf(x.row || x)));
-    return a;
-  }, { sessions: 0, sets: 0, volume: 0, days: new Set() });
-}
-
-function pctChange(now, before) {
-  if (!before) return now > 0 ? 'Yeni kayıt' : 'Karşılaştırma yok';
-  const diff = (now - before) / before * 100;
-  return `${diff > 0 ? '+' : ''}${Math.round(diff)}% önceki döneme göre`;
 }
 
 function movementOverrides() {
@@ -76,121 +53,6 @@ function classifyMovement(ex) {
   if (key === 'hamstring' || key === 'kalca') return { key: 'hip', source: 'muscle-fallback', confidence: 'Kas grubu tahmini' };
   if (['omuz','biceps','triceps','onkol','baldir'].includes(key)) return { key: 'accessory', source: 'muscle-fallback', confidence: 'Kas grubu tahmini' };
   return { key: 'review', source: 'unmatched', confidence: 'Elle kontrol önerilir' };
-}
-
-function periodConfig(period) {
-  const today = new Date(); today.setHours(0,0,0,0);
-  let start, days;
-  if (period === '1y') {
-    // Twelve calendar months, rather than 13 partial monthly buckets.
-    start = new Date(today.getFullYear(), today.getMonth() - 11, 1);
-    days = Math.floor((today.getTime() - start.getTime()) / GUN_MS) + 1;
-  } else {
-    days = period === '1m' ? 30 : 183;
-    start = new Date(today); start.setDate(start.getDate() - days + 1);
-  }
-  const bucketMode = period === '1m' ? 'day' : period === '6m' ? 'week' : 'month';
-  return { today, start, days, bucketMode };
-}
-
-function makeBuckets(period) {
-  const cfg = periodConfig(period);
-  const buckets = [];
-  if (cfg.bucketMode === 'day') {
-    for (let i=0; i<30; i++) {
-      const d = new Date(cfg.start); d.setDate(d.getDate()+i);
-      buckets.push({ key: getLocalDateKey(d), start: d, label: `${d.getDate()}`, longLabel: d.toLocaleDateString('tr-TR',{day:'2-digit',month:'long',year:'numeric'}), sessions:0, sets:0, volume:0 });
-    }
-  } else if (cfg.bucketMode === 'week') {
-    const d = new Date(cfg.start);
-    d.setDate(d.getDate() - ((d.getDay()+6)%7));
-    while (d <= cfg.today) {
-      const end = new Date(d); end.setDate(end.getDate()+6);
-      buckets.push({ key: getLocalDateKey(d), start: new Date(d), label: d.toLocaleDateString('tr-TR',{day:'2-digit',month:'short'}), longLabel: `${d.toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})} – ${end.toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})}`, sessions:0, sets:0, volume:0 });
-      d.setDate(d.getDate()+7);
-    }
-  } else {
-    const d = new Date(cfg.start.getFullYear(), cfg.start.getMonth(), 1);
-    while (d <= cfg.today) {
-      buckets.push({ key: `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`, start: new Date(d), label: d.toLocaleDateString('tr-TR',{month:'short'}), longLabel: d.toLocaleDateString('tr-TR',{month:'long',year:'numeric'}), sessions:0, sets:0, volume:0 });
-      d.setMonth(d.getMonth()+1);
-    }
-  }
-  const index = new Map(buckets.map((b,i)=>[b.key,i]));
-  const endExclusive = new Date(cfg.today); endExclusive.setDate(endExclusive.getDate()+1);
-  rowsBetween(cfg.start.getTime(), endExclusive.getTime()).forEach(item => {
-    let key;
-    if (cfg.bucketMode === 'day') key = getLocalDateKey(item.date);
-    else if (cfg.bucketMode === 'week') {
-      const monday = new Date(item.date); monday.setHours(0,0,0,0); monday.setDate(monday.getDate()-((monday.getDay()+6)%7)); key = getLocalDateKey(monday);
-    } else key = `${item.date.getFullYear()}-${String(item.date.getMonth()+1).padStart(2,'0')}`;
-    const i = index.get(key); if (i === undefined) return;
-    const m = rowMetrics(item.row); buckets[i].sessions += m.sessions; buckets[i].sets += m.sets; buckets[i].volume += m.volume;
-  });
-  const current = sumMetrics(rowsBetween(cfg.start.getTime(), endExclusive.getTime()));
-  const previous = sumMetrics(rowsBetween(cfg.start.getTime()-cfg.days*GUN_MS, cfg.start.getTime()));
-  return { buckets, current, previous, cfg };
-}
-
-function metricValue(bucket, metric) { return metric === 'sets' ? bucket.sets : metric === 'volume' ? bucket.volume : bucket.sessions; }
-
-function chartNumber(value, metric) {
-  if (metric === 'volume') return value >= 1000 ? `${sayiYaz(value/1000,1)}k` : sayiYaz(value);
-  return sayiYaz(value);
-}
-
-function buildActivitySVG(buckets, metric) {
-  const W=330, H=210, L=30, R=6, T=12, B=28, PW=W-L-R, PH=H-T-B;
-  const values = buckets.map(b=>metricValue(b,metric));
-  const max = Math.max(1, ...values);
-  const cap = max * 1.12;
-  const n = Math.max(1,buckets.length);
-  const slot = PW/n;
-  const bw = Math.min(20, Math.max(4, slot*0.66));
-  const grid = [0,0.25,0.5,0.75,1].map(f=>{
-    const y=T+PH*(1-f), val=cap*f;
-    return `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${L-7}" y="${y+3}" text-anchor="end" fill="var(--text-dim)" font-size="11">${escapeHtml(chartNumber(val,metric))}</text>`;
-  }).join('');
-  const bars = buckets.map((b,i)=>{
-    const val=values[i], h=val/cap*PH, x=L+i*slot+(slot-bw)/2, y=T+PH-h;
-    const title=`${b.longLabel}: ${chartNumber(val,metric)} ${metric==='sessions'?'seans':metric==='sets'?'çalışma seti':'kg tonaj'}`;
-    return `<g><title>${escapeHtml(title)}</title><rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${bw.toFixed(2)}" height="${Math.max(0,h).toFixed(2)}" rx="${Math.min(5,bw/3)}" fill="url(#tf3ActivityGradient)" opacity="${val?0.96:0.2}"/></g>`;
-  }).join('');
-  const smoothWindow = metric === 'volume' ? 3 : metric === 'sets' ? 3 : 2;
-  const avgVals = values.map((_,i)=>{
-    const from=Math.max(0,i-smoothWindow+1), list=values.slice(from,i+1);
-    return list.reduce((a,b)=>a+b,0)/list.length;
-  });
-  const points=avgVals.map((v,i)=>`${(L+i*slot+slot/2).toFixed(2)},${(T+PH-(v/cap*PH)).toFixed(2)}`);
-  const trend=points.length>1?`<polyline points="${points.join(' ')}" fill="none" stroke="var(--sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`:'';
-  // En çok beş etiket sığar; aylık görünümde ay adının ilk harfleri yeter
-  const labelEvery = Math.ceil(buckets.length/(buckets.length>12 ? 5 : 6));
-  const labels = buckets.map((b,i)=>{
-    if (i%labelEvery!==0 || L+i*slot+slot/2>W-20) return '';
-    return `<text x="${(L+i*slot+slot/2).toFixed(2)}" y="${H-9}" text-anchor="middle" fill="var(--text-dim)" font-size="11">${escapeHtml(b.label)}</text>`;
-  }).join('');
-  return `<svg class="tf3-svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Antrenman aktivitesi grafiği"><defs><linearGradient id="tf3ActivityGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0.22"/></linearGradient></defs>${grid}${bars}${trend}${labels}</svg>`;
-}
-
-export function renderActivityPanel(panel) {
-  const data=makeBuckets(activityPeriod);
-  const current=data.current, previous=data.previous;
-  const value=activityMetric==='sessions'?current.sessions:activityMetric==='sets'?current.sets:current.volume;
-  const unit=activityMetric==='sessions'?'seans':activityMetric==='sets'?'çalışma seti':'kg';
-  const best=data.buckets.reduce((a,b)=>metricValue(a,activityMetric)>=metricValue(b,activityMetric)?a:b,data.buckets[0]||{sessions:0,sets:0,volume:0,label:'—'});
-  const labels={ '1m':'1 ay','6m':'6 ay','1y':'1 yıl' };
-  const metricTitle={sessions:'Antrenman seansı',sets:'Tamamlanan çalışma seti',volume:'Toplam tonaj'}[activityMetric];
-  const comparison=activityMetric==='sessions'?pctChange(current.sessions,previous.sessions):activityMetric==='sets'?pctChange(current.sets,previous.sets):pctChange(current.volume,previous.volume);
-  panel.innerHTML=`
-    <div class="tf3-heading-row"><div><div class="tf3-kicker">ANTRENMAN GEÇMİŞİ</div><h3>Antrenman aktivitesi</h3></div><span class="tf3-chip">${labels[activityPeriod]}</span></div>
-    <div class="tf3-tabs" role="group" aria-label="Aktivite zaman aralığı">${[['1m','1 Ay'],['6m','6 Ay'],['1y','1 Yıl']].map(([k,l])=>`<button class="feature-action ${activityPeriod===k?'active':''}" data-tf3-period="${k}">${l}</button>`).join('')}</div>
-    <div class="tf3-tabs tf3-metric-tabs" role="group" aria-label="Grafik metriği">${[['sessions','Seans'],['sets','Çalışma seti'],['volume','Tonaj']].map(([k,l])=>`<button class="feature-action ${activityMetric===k?'active':''}" data-tf3-metric="${k}">${l}</button>`).join('')}</div>
-    <div class="tf3-kpi-grid"><div class="tf3-kpi"><small>${metricTitle}</small><strong>${sayiYaz(value,activityMetric==='volume'?0:0)}</strong><span>${unit} · ${comparison}</span></div><div class="tf3-kpi"><small>Antrenman günü</small><strong>${current.days.size}</strong><span>${labels[activityPeriod]} içinde aktif gün</span></div><div class="tf3-kpi"><small>Çalışma seti</small><strong>${sayiYaz(current.sets)}</strong><span>tamamlanmış set kaydı</span></div><div class="tf3-kpi"><small>Tonaj</small><strong>${sayiYaz(current.volume/1000,1)} t</strong><span>kayıtlı / hesaplanmış yük</span></div></div>
-    <div class="tf3-chart-frame"><div class="tf3-chart-title"><b>${metricTitle}</b><span>${activityPeriod==='1m'?'Günlük':activityPeriod==='6m'?'Haftalık':'Aylık'} dağılım</span></div>${buildActivitySVG(data.buckets,activityMetric)}<div class="tf3-chart-legend"><span><i class="tf3-legend-bar"></i> Dönem toplamı</span><span><i class="tf3-legend-line"></i> Kısa hareketli ortalama</span></div></div>
-    <div class="tf3-footnote">En yoğun ${activityPeriod==='1m'?'gün':activityPeriod==='6m'?'hafta':'ay'}: <b>${escapeHtml(best?.longLabel||'—')}</b> · ${sayiYaz(metricValue(best||{},activityMetric))} ${unit}. Karşılaştırma, önceki aynı uzunluktaki dönemle yapılır. Tonaj; set ayrıntısı yoksa kayıtlı egzersiz ağırlığı ve ortalama tekrar üzerinden yaklaşık hesaplanabilir.</div>
-  `;
-  panel.querySelectorAll('[data-tf3-period]').forEach(btn=>btn.onclick=()=>{activityPeriod=btn.dataset.tf3Period;renderActivityPanel(panel);});
-  panel.querySelectorAll('[data-tf3-metric]').forEach(btn=>btn.onclick=()=>{activityMetric=btn.dataset.tf3Metric;renderActivityPanel(panel);});
 }
 
 function collectMovement(days) {

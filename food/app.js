@@ -279,7 +279,7 @@ function odulKontrol(gecikme) {
     pozKapat(); cal('odul'); titret([40, 70, 40, 70, 90]);
     if (o) { kutla($('#kutla-d'), { gorsel: kopekBasi({ ...d.taki, [o.yer]: id }), baslik: `${o.ad} kazandın!`, metin: o.tur === 'seri' ? `${o.esik} gün üst üste yazdın.` : o.esik === 1 ? 'Kalorini ilk kez tam tutturdun.' : `${o.esik} tam güne ulaştın.`, dugme: 'Tak', ikinci: 'Sonra', tamam: (tak) => { if (tak) { d.taki = { ...d.taki, [o.yer]: id }; yaz(); } devam(); } }); return; }
     const e = H.kiloEgilimi(d.kilo), t = H.kiloTaslari(d.kilo, d.profil.hedefKilo).find((x) => x.id === id);
-    kutla($('#kutla-d'), { gorsel: resim('k-madalya', 'kutla-poz'), baslik: t.hedef ? 'Hedef kilondasın!' : `${t.kg} kilo gitti!`, metin: `${tr(e[0].kg, 1)} kilodan 7 günlük ortalaman ${tr(e.at(-1).ortalama, 1)} kiloya indi.`, dugme: 'Harika', tamam: devam });
+    kutla($('#kutla-d'), { gorsel: resim('k-madalya', 'kutla-poz'), baslik: t.hedef ? 'Hedef kilondasın!' : `${t.kg} kilo ${d.profil.hedefKilo > e[0].kg ? 'aldın' : 'gitti'}!`, metin: `${tr(e[0].kg, 1)} kilodan 7 günlük ortalaman ${tr(e.at(-1).ortalama, 1)} kiloya ${d.profil.hedefKilo > e[0].kg ? 'çıktı' : 'indi'}.`, dugme: 'Harika', tamam: devam });
   }, gecikme);
 }
 
@@ -445,7 +445,7 @@ function kiloCiz() {
     const kaydet = () => { d.kilo[bg] = Math.round(k * 10) / 10; if (yaz()) { kiloCiz(); bildir(`${tr(k, 1)} kilo kaydedildi`); odulKontrol(900); } };
     if (son && Math.abs(k - son) > 5) onayla('Bu sayı doğru mu?', `Son tartımın ${tr(son, 1)} kiloydu, şimdi ${tr(k, 1)} yazdın.`, 'Doğru').then((o) => o && kaydet()); else kaydet();
   } }, el('label', {}, 'Bugünkü kilon', giris), el('button', { class: 'ana' }, 'Kaydet'), hata);
-  const o = e.at(-1)?.ortalama, fark = e.length ? o - e[0].kg : 0, kalan = e.length ? o - p.hedefKilo : 0;
+  const o = e.at(-1)?.ortalama, fark = e.length ? o - e[0].kg : 0, kalan = e.length ? (H.amac(p) > 0 ? p.hedefKilo - o : o - p.hedefKilo) : 0;
   const parca = [el('h1', {}, 'Kilo'),
     el('div', { class: 'kutu kilo-ust' }, el('div', {}, e.length ? [el('p', { class: 'buyuk' }, tr(o, 1), el('small', {}, ' kg')), el('p', {}, 'Son 7 günün ortalaması'),
       el('p', { style: 'margin-top:8px;font-weight:700' }, kalan > 0.05 ? `Hedefine ${tr(kalan, 1)} kg var` : 'Hedef kilondasın!')] : el('p', {}, 'İlk tartımını yaz, gidişini buradan izle.')), resim('k-tarti')),
@@ -473,9 +473,9 @@ function ayarKutusu() {
 
 /* ---------- Kurulum ve ayarlar ---------- */
 function kurulumCiz(tek) {
-  // Hedef, güncel kiloyla hesaplanır. Hedef kilonun altına inildiyse diğer sorular takılmasın.
+  // Hedef, güncel kiloyla hesaplanır. Hedef kilo geçildiyse amaç kendiliğinden ters dönmesin.
   let son = d.profil && Object.keys(d.kilo).length ? Math.round(H.kiloEgilimi(d.kilo).at(-1).ortalama * 10) / 10 : null;
-  if (son && tek !== 'hedefKilo') son = Math.max(son, d.profil.hedefKilo);
+  if (son && tek !== 'hedefKilo') son = H.amac(d.profil) > 0 ? Math.min(son, d.profil.hedefKilo) : Math.max(son, d.profil.hedefKilo);
   kurulumAc($('#g-kurulum'), { profil: d.profil, simdiki: d.hedefler.at(-1), sonKilo: son, tek, vazgec: d.profil ? () => git('ayar') : null, bitti: (y, hedef) => {
     const ilk = !d.profil; d.profil = y; if (hedef) hedefKoy(hedef);
     if (ilk) d.kilo[H.gunAnahtari()] = y.kilo;
@@ -502,7 +502,7 @@ function ayarCiz() {
     el('details', { class: 'kutu kaynak' }, el('summary', {}, 'Bu sayılar nereden geliyor?'),
       el('p', {}, 'Kalori: Mifflin-St Jeor denklemi ve hareket düzeyin. Hareketsiz gün için Avrupa Gıda Güvenliği Otoritesi (EFSA), diğerleri için ABD Ulusal Akademileri değerleri.'),
       el('p', {}, 'Su: kilo başına 30 ml içecek. EFSA ve ABD Ulusal Akademileri sınırlarının içinde tutulur. Çay, kahve ve ayran da sayılır, yemekteki su sayılmaz.'),
-      el('p', {}, 'Protein: kilo başına 1,4–1,6 gram, Uluslararası Spor Beslenmesi Derneği aralığı. Yağ kalorinin yaklaşık yüzde 30\'u, kalanı karbonhidrat.'),
+      el('p', {}, 'Protein: kilo başına 1,4–1,6 gram, Uluslararası Spor Beslenmesi Derneği aralığı. Kilo alırken hep 1,6 gram. Yağ kalorinin yaklaşık yüzde 30\'u, kalanı karbonhidrat.'),
       el('p', {}, 'Egzersiz: 2024 Fiziksel Aktivite Kataloğu. Haftalık 150 dakika Dünya Sağlık Örgütü önerisi.'),
       el('p', {}, 'Oruç: önerim şu an kaç saat aç kaldığına göre bir basamak üstü. Yemek penceresi 8 saatin altına inenlerde kalp riskiyle ilişki bulunduğu için 16 saatin üstünü önermiyorum.'),
       el('p', {}, 'Hepsi ortalama değerdir. Kişiye göre en doğru sayıyı iki haftalık kilo gidişin verir.')),

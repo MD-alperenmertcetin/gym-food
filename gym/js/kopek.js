@@ -88,10 +88,10 @@ function molaSozu(k, ex) {
 }
 
 /* Setten önceki öneri. sinyal: antrenman.js'teki ilerleme sinyali. [söz, poz, uygulanacak ağırlık] ya da null */
-function oneriSozu(k, { sinyal, son, enIyi, agirlik }) {
-  const s = SOZ[k], artis = son ? getSuggestedLoadIncrement(son) : 0;
+function oneriSozu(k, { sinyal, son, enIyi, agirlik, adim }) {
+  const s = SOZ[k], artis = son ? getSuggestedLoadIncrement(son, adim) : 0;
   if (!son) return [s.ilkKez, 'selam'];
-  if (yorgunMu()) { const hafif = Math.round(son * .9 * 2) / 2; return agirlik <= hafif ? [s.uygulandi, 'pazi'] : [s.hafifGun, 'dinlen', hafif]; }
+  if (yorgunMu()) { const hafif = Math.round(son * .9 / adim) * adim; return agirlik <= hafif ? [s.uygulandi, 'pazi'] : [s.hafifGun, 'dinlen', hafif]; }
   if (asiriArtis(agirlik, son)) return [s.cokFazla(tr(agirlik - son)), 'isaret'];
   if (enIyi > 0 && agirlik > enIyi && sinyal.kind !== 'increase') return [s.rekorAgirlik, 'pazi'];
   if (sinyal.kind === 'increase') return agirlik > son ? [s.uygulandi, 'pazi'] : [s.artir(tr(artis)), 'isaret', son + artis];
@@ -168,6 +168,15 @@ export function gelisimKopegi(yorumlar) {
   if (kalan.length) { const l = document.createElement('ul'); l.className = 'yorumlar'; l.append(...kalan.map((y) => { const s = document.createElement('li'); s.textContent = soz(y); return s; })); d.append(l); }
   return d;
 }
+// Rekor kırılan set bitince ekranı kaplayan kısa kutlama. Dokununca ya da kendiliğinden kapanır.
+export function rekorAni(ad, kg, fark) {
+  document.querySelector('.rekor-ani')?.remove();
+  const k = secili(), d = document.createElement('div'), y = document.createElement('div'); d.className = 'rekor-ani'; d.setAttribute('role', 'status');
+  for (let i = 0; i < 28; i++) { const p = document.createElement('i'); p.style.cssText = `left:${(i * 37) % 100}%;animation-delay:${(i % 7) * 70}ms;--x:${((i * 53) % 120) - 60}px;--d:${(i * 97) % 720}deg`; p.className = `r${i % 3}`; d.append(p); }
+  if (k) d.append(kopek(k, 'kupa')); y.className = 'yazi'; y.innerHTML = '<strong>REKOR!</strong><b></b><span></span>'; y.querySelector('b').textContent = `${ad} ${kg} kg`; y.querySelector('span').textContent = `Eskisinden ${fark} kg fazla`; d.append(y);
+  document.body.append(d); const kapat = () => d.remove(); d.onclick = kapat; setTimeout(kapat, 3200);
+}
+export const kopekResmi = (poz) => { const k = secili(), tema = getAppSettings().accentTheme; return k ? [`gorsel/${DOSYA[k]}-${poz}.webp`, ...(['ember', 'glacier'].includes(tema) ? [`gorsel/${DOSYA[k]}-${poz}-${tema}.webp`] : [])] : []; };
 export const molaSus = (kap) => { clearTimeout(kap.zaman); kap.hidden = true; };
 export function ozetKopegi(entry, rekor) {
   const k = secili(); if (!k) return null;

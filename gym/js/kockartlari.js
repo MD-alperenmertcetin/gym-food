@@ -2,21 +2,9 @@
 import { kaydet, kaydetSonra } from './depo.js';
 import { S, oturum } from './durum.js';
 import { renderView } from './gezinti.js';
-import { MUSCLE_LABELS } from './hareket-verisi.js';
-import { getExerciseInfo } from './hareketler.js';
 import { escapeHtml, showAppToast } from './ortak.js';
 
 const WEEKDAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
-
-function plannedSetCount(exercise) {
-  const raw = exercise?.sr || exercise?.sets || 3;
-  const match = String(raw).match(/^\s*(\d+)/);
-  return Math.max(1, Number.parseInt(match?.[1] || raw, 10) || 3);
-}
-
-function muscleLabel(key) {
-  return (MUSCLE_LABELS[key]) || key || 'Bilinmeyen';
-}
 
 function getSchedule() {
   const state = oturum();
@@ -61,57 +49,6 @@ export function renderScheduleCard(container) {
     list.appendChild(row);
   });
   if (!programs.length) list.insertAdjacentHTML('beforeend', '<div class="trak-v2-muted" style="margin-top:8px">Önce Antrenman Listelerim bölümünden bir program kaydet.</div>');
-  container.appendChild(card);
-}
-
-function programMuscleBreakdown(program) {
-  const totals = {};
-  (program?.days || []).forEach(day => (day.exercises || []).forEach(ex => {
-    const sets = Number(ex.sets) || plannedSetCount(ex);
-    const info = getExerciseInfo(ex.name);
-    const primary = ex.muscleKey || info.muscleKey;
-    if (primary) totals[primary] = (totals[primary] || 0) + sets;
-    (ex.secondaryMuscles || info.secondaryMuscles || []).forEach(m => { totals[m] = (totals[m] || 0) + sets * 0.5; });
-  }));
-  return totals;
-}
-
-export function renderProgramCompareCard(container) {
-  const programs = S.veri.saved_programs;
-  const card = document.createElement('section');
-  card.className = 'feature-card';
-  card.innerHTML = `<h3>Program karşılaştırma</h3><div class="feature-muted">Programların planlanan kas grubu set katkılarını karşılaştır. Bu, gerçek antrenman hacmi değil, program taslağındaki planlanan hacimdir.</div>`;
-  if (programs.length < 2) {
-    card.insertAdjacentHTML('beforeend', '<div class="trak-v2-muted" style="margin-top:10px">Karşılaştırma için en az iki kayıtlı program gerekli.</div>');
-    container.appendChild(card);
-    return;
-  }
-  const selects = document.createElement('div');
-  selects.className = 'trak-v2-form-grid';
-  selects.innerHTML = `<label class="trak-v2-field">Program A<select class="trak-v2-input" id="trak-v2-program-a"></select></label><label class="trak-v2-field">Program B<select class="trak-v2-input" id="trak-v2-program-b"></select></label>`;
-  card.appendChild(selects);
-  [selects.querySelector('#trak-v2-program-a'), selects.querySelector('#trak-v2-program-b')].forEach((select, idx) => {
-    select.innerHTML = programs.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
-    select.value = programs[Math.min(idx, programs.length - 1)].id;
-  });
-  const result = document.createElement('div');
-  result.className = 'trak-v2-card';
-  card.appendChild(result);
-  const update = () => {
-    const a = programs.find(p => String(p.id) === selects.querySelector('#trak-v2-program-a').value) || programs[0];
-    const b = programs.find(p => String(p.id) === selects.querySelector('#trak-v2-program-b').value) || programs[1];
-    const av = programMuscleBreakdown(a);
-    const bv = programMuscleBreakdown(b);
-    const keys = [...new Set([...Object.keys(av), ...Object.keys(bv)])];
-    result.innerHTML = `<div class="trak-v2-card-title">${escapeHtml(a.name)} ↔︎ ${escapeHtml(b.name)}</div>` + keys.map(key => {
-      const x = Math.round((av[key] || 0) * 10) / 10;
-      const y = Math.round((bv[key] || 0) * 10) / 10;
-      return `<div style="display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:11px"><span>${escapeHtml(muscleLabel(key))}</span><b style="text-align:right;color:var(--accent)">${x}</b><b style="text-align:right;color:var(--sky)">${y}</b></div>`;
-    }).join('');
-    result.insertAdjacentHTML('beforeend', '<div class="trak-v2-muted" style="margin-top:7px">Sütunlar sırasıyla A ve B programlarının haftalık plan set katkısını gösterir. Yardımcı kaslar 0,5 katsayısıyla sayılır.</div>');
-  };
-  selects.querySelectorAll('select').forEach(select => select.onchange = update);
-  update();
   container.appendChild(card);
 }
 

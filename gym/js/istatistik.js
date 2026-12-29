@@ -1,7 +1,7 @@
 // Geçmişten hesaplanan her şey. Aynı hesap başka dosyada tekrar yazılmaz.
 import { kaydetSonra } from './depo.js';
 import { S, oturum } from './durum.js';
-import { getExerciseInfo } from './hareketler.js';
+import { kasBilgisi } from './hareketler.js';
 import { getLocalDateKey, normalizeExerciseName } from './ortak.js';
 import { siradakiAntrenman } from '../../ortak/kopru.js';
 
@@ -135,11 +135,11 @@ export function aggregateMuscleVolume(days = 7) {
   const sets = {}, gunler = {}, taninmayan = new Set();
   const ekle = (kas, n, gun) => { sets[kas] = (sets[kas] || 0) + n; (gunler[kas] ||= new Set()).add(gun); };
   recentRows(days).forEach(({ row, date }) => exList(row).forEach(ex => {
-    const n = calismaSeti(ex), bilgi = getExerciseInfo(ex.name), gun = getLocalDateKey(date);
+    const n = calismaSeti(ex), bilgi = kasBilgisi(ex), gun = getLocalDateKey(date);
     if (!n) return;
     if (!bilgi.muscleKey) { taninmayan.add(ex.name); return; }
     ekle(bilgi.muscleKey, n, gun);
-    bilgi.secondaryMuscles.forEach(kas => ekle(kas, n * 0.5, gun));
+    bilgi.secondary.forEach(kas => ekle(kas, n * 0.5, gun));
   }));
   return { sets, frequency: Object.fromEntries(Object.entries(gunler).map(([k, v]) => [k, v.size])), days, taninmayan: [...taninmayan] };
 }
