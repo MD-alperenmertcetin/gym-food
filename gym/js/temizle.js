@@ -71,7 +71,7 @@ export function temizDurum(d) {
     __meta_steps: esle(d.__meta_steps, (n) => ([0.5, 1, 2.5, 5].includes(n) ? n : undefined)),
     __meta_ex_notes: esle(d.__meta_ex_notes, (n) => yazi(n, 500)),
     __meta_movement_overrides: esle(d.__meta_movement_overrides, (n) => yazi(n, 20)),
-    __meta_coach_preferences: nesne(d.__meta_coach_preferences) ? { goal: yazi(d.__meta_coach_preferences.goal, 20), equipment: yazi(d.__meta_coach_preferences.equipment, 20), trainingDays: sayi(d.__meta_coach_preferences.trainingDays, 1, 7, 4) } : undefined,
+    __meta_coach_preferences: nesne(d.__meta_coach_preferences) ? { goal: yazi(d.__meta_coach_preferences.goal, 20), equipment: yazi(d.__meta_coach_preferences.equipment, 20), level: yazi(d.__meta_coach_preferences.level, 10), trainingDays: sayi(d.__meta_coach_preferences.trainingDays, 1, 7, 4) } : undefined,
     __meta_readiness: esle(d.__meta_readiness, (r) => (nesne(r) && GUN.test(r.date) ? { date: r.date, sleepHours: sayi(r.sleepHours, 0, 24), fatigue: sayi(r.fatigue, 1, 5, 3), soreness: sayi(r.soreness, 1, 5, 3), motivation: sayi(r.motivation, 1, 5, 3) } : undefined)),
     __meta_weekly_schedule: dizi(d.__meta_weekly_schedule, (x) => ({ weekday: sayi(x.weekday, 0, 6), programId: yazi(x.programId, 60), dayId: yazi(x.dayId, 60) })),
     __meta_body_metrics: dizi(d.__meta_body_metrics, temizOlcum), __meta_custom_exercises: dizi(d.__meta_custom_exercises, temizHareket),

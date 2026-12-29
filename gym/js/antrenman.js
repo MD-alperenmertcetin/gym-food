@@ -35,9 +35,10 @@ export function calcExTime(setsInput, restInput) {
 export function calcDayTime(dayObj) {
   let total = parseFloat(dayObj?.cardio?.minutes) || 0;
   if (dayObj && dayObj.exercises) {
-    dayObj.exercises.forEach(ex => { total += calcExTime(ex.sets || ex.sr, ex.rest); });
+    // Süper sette ilk hareketten sonra mola yok; her harekete geçiş ve hazırlık için bir buçuk dakika
+    dayObj.exercises.forEach((ex, i) => { total += (ex.superset && dayObj.exercises[i + 1] ? parseSetsTotal(ex.sets || ex.sr) * 40 / 60 : calcExTime(ex.sets || ex.sr, ex.rest)) + 1.5; });
   }
-  return total;
+  return Math.round(total);
 }
 
 function getExKey(dayId, idx, ex) {

@@ -57,7 +57,7 @@ export function renderSettingsSection() {
   kopekKarti.appendChild(kopekSecici(renderSettingsSection));
   const hedef = getCoachPreferences(), hedefKarti = document.createElement('div'), sec = (ad, alan, l) => `<label>${ad}<select data-alan="${alan}">${l.map(([v, m]) => `<option value="${v}" ${String(v) === String(hedef[alan]) ? 'selected' : ''}>${m}</option>`).join('')}</select></label>`;
   hedefKarti.className = 'settings-card hedefler';
-  hedefKarti.innerHTML = `<div class="analysis-title" style="font-size:19px; margin-bottom:10px;">Hedefin</div>${sec('Haftada', 'trainingDays', [1, 2, 3, 4, 5, 6, 7].map(n => [n, `${n} gün`]))}${sec('Amaç', 'goal', [['hypertrophy', 'Kas geliştirmek'], ['strength', 'Güçlenmek'], ['general', 'Formda kalmak']])}${sec('Ekipman', 'equipment', [['gym', 'Salon'], ['dumbbell', 'Dambıl, ev'], ['bodyweight', 'Vücut ağırlığı']])}`;
+  hedefKarti.innerHTML = `<div class="analysis-title" style="font-size:19px; margin-bottom:10px;">Hedefin</div>${sec('Haftada', 'trainingDays', [1, 2, 3, 4, 5, 6, 7].map(n => [n, `${n} gün`]))}${sec('Deneyim', 'level', [['yeni', 'Yeni başladım'], ['orta', '6 aydan uzun'], ['ileri', '2 yıldan uzun']])}${sec('Amaç', 'goal', [['hypertrophy', 'Kas geliştirmek'], ['strength', 'Güçlenmek'], ['general', 'Formda kalmak']])}${sec('Ekipman', 'equipment', [['gym', 'Salon'], ['dumbbell', 'Dambıl, ev'], ['bodyweight', 'Vücut ağırlığı']])}`;
   hedefKarti.onchange = (e) => { const { alan } = e.target.dataset; saveCoachPreferences({ [alan]: alan === 'trainingDays' ? Number(e.target.value) : e.target.value }); showAppToast('Hedefin kaydedildi.'); };
   main.append(kopekKarti, hedefKarti, themeCard);
 

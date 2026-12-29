@@ -150,6 +150,7 @@ export function getCoachPreferences() {
   return {
     goal: ['hypertrophy', 'strength', 'general'].includes(stored.goal) ? stored.goal : 'hypertrophy',
     equipment: ['gym', 'dumbbell', 'bodyweight'].includes(stored.equipment) ? stored.equipment : 'gym',
+    level: ['yeni', 'orta', 'ileri'].includes(stored.level) ? stored.level : 'yeni',
     trainingDays: Math.min(7, Math.max(1, parseInt(stored.trainingDays, 10) || 4))
   };
 }

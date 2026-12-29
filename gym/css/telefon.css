@@ -251,6 +251,16 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 .satir :is(th, td):first-child { text-align: left; }
 .satir tr.en td { font-weight: 700; color: var(--accent); }
 
+/* Programın dayanağı */
+.dayanak { margin-top: 14px; }
+.dayanak-ozet { margin: 2px 0 14px; font-size: 15px; line-height: 1.5; }
+.dayanak .kas-karti { margin: 0; padding: 0; background: none; }
+.kaynaklar h3 { margin: 20px 0 6px; font: 700 17px 'Inter', sans-serif; text-transform: none; color: var(--text); }
+.kaynaklar ul { margin: 0; padding: 0; list-style: none; }
+.kaynaklar li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.kaynaklar a { display: inline-block; padding: 4px 0; color: var(--accent); font-weight: 600; white-space: nowrap; }
+.kaynaklar p { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-dim); }
+
 /* Program günü ve ilk kurulum */
 .gun-karti { margin-top: 12px; gap: 0; }
 .gun-karti .kas-modeli.kucuk { max-width: none; width: 168px; }

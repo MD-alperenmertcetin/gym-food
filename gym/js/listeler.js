@@ -2,6 +2,7 @@
 import { calcDayTime, getExNote, getWeight, parseRestSeconds, parseSetsTotal } from './antrenman.js';
 import { kaydet } from './depo.js';
 import { S } from './durum.js';
+import { dayanakBolumu } from './dayanak.js';
 import { getExerciseHistoryStats } from './istatistik.js';
 import { kasAdlari, kasModeli, kasSetleri, oranla } from './kasmodeli.js';
 import { openWorkoutMode } from './odak.js';
@@ -21,7 +22,7 @@ const duzenle = (p) => (S.veri.custom_program?.editing_id === p.id && taslakDolu
 // Listenin altı: yeni program, paylaşım, haftalık takvim ve nadir araçlar
 function programAltligi(main) {
   const d = document.createElement('div'), arac = document.createElement('details'), taslak = S.veri.custom_program;
-  d.className = 'program-isler'; d.innerHTML = `${taslakDolu() ? `<button type="button" class="genis" data-is2="taslak">Yarım kalan: ${escapeHtml(taslak.name?.trim() || 'yeni program')}</button>` : ''}<button type="button" data-is2="sor">Üç soruda kur</button><button type="button" data-is2="kendim">Kendim kurayım</button><button type="button" class="genis" data-is2="paylas">Paylaş ya da arkadaşından al</button>`;
+  d.className = 'program-isler'; d.innerHTML = `${taslakDolu() ? `<button type="button" class="genis" data-is2="taslak">Yarım kalan: ${escapeHtml(taslak.name?.trim() || 'yeni program')}</button>` : ''}<button type="button" data-is2="sor">Dört soruda kur</button><button type="button" data-is2="kendim">Kendim kurayım</button><button type="button" class="genis" data-is2="paylas">Paylaş ya da arkadaşından al</button>`;
   d.onclick = (e) => ({ taslak: () => sayfayaGit(3), kendim: () => taslakla(() => taslagiAc()), paylas: () => sayfayaGit(4), sor: () => { const { govde, kapat } = pencereAc('Yeni program', 'kurulum-pencere'), ciz = (p) => { if (p) { kapat(); openSpecificProgram(p.id); } else govde.replaceChildren(kurulumKarti(ciz, true)); }; ciz(); } })[e.target.closest('[data-is2]')?.dataset.is2]?.();
   main.append(d); if (getProgramList().length) renderScheduleCard(main);
   arac.className = 'acilir'; arac.innerHTML = '<summary>Araçlar</summary><div></div>';
@@ -47,8 +48,8 @@ export function renderWorkoutListsSection() {
     emptyDiv.className = 'hist-empty';
     emptyDiv.innerHTML = `
       <div style="font-family:'Barlow Condensed'; font-size:22px; font-weight:800; color:var(--text); margin-bottom:8px; text-transform:uppercase;">Henüz Programınız Yok</div>
-      <div style="margin-bottom:16px;">Üç soruya cevap ver, program ve takvimin hazır olsun.</div>
-      <button class="auth-btn-primary" style="max-width:240px; margin:0 auto;">Üç soruda kur</button>
+      <div style="margin-bottom:16px;">Dört soruya cevap ver, program ve takvimin hazır olsun.</div>
+      <button class="auth-btn-primary" style="max-width:240px; margin:0 auto;">Dört soruda kur</button>
     `;
     emptyDiv.querySelector('button').onclick = () => sayfayaGit(0);
     main.appendChild(emptyDiv);
@@ -142,6 +143,7 @@ function renderProgramView(program) {
   });
   main.appendChild(stContainer);
   if (program.days[S.currentSubDay]) gunEkrani(program.days[S.currentSubDay], main);
+  main.append(dayanakBolumu(program));
 }
 
 // Günün planı: yalnız bakmak için. Setler antrenman ekranında işaretlenir.

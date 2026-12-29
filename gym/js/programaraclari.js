@@ -1,8 +1,8 @@
-// Otomatik program, hareket rehberi, program sürümleri
+// Hareket rehberi ve program sürümleri
 import { kaydet, kaydetSonra } from './depo.js';
 import { S, oturum } from './durum.js';
 import { renderView } from './gezinti.js';
-import { EXERCISE_DB, MUSCLE_LABELS } from './hareket-verisi.js';
+import { MUSCLE_LABELS } from './hareket-verisi.js';
 import { getMergedExerciseDB } from './hareketler.js';
 import { cpUid, escapeHtml, openImageModal, showAppToast, showConfirmModal } from './ortak.js';
 
@@ -166,77 +166,3 @@ export function renderExerciseLibrary(container) {
   render();
   container.appendChild(card);
 }
-
-// Otomatik programın seçtiği hareketler, tercih sırasıyla. Aynı kas haftada yeniden gelince sıradaki kullanılır.
-const TERCIH = {
-  gym: {
-    gogus: ['Barbell Bench Press', 'Incline Dumbbell Press', 'Machine Chest Press', 'Cable Crossover (Mid)'], sirt: ['Lat Pulldown (Wide Grip)', 'Seated Cable Row (Close Grip)', 'Barbell Row (Overhand)', 'Lat Pulldown (Neutral Grip)', 'One-Arm Dumbbell Row'],
-    omuz: ['Dumbbell Shoulder Press', 'Lateral Raise (Dumbbell)', 'Face Pull (Cable)', 'Machine Shoulder Press'], biceps: ['Dumbbell Curl (Alternating)', 'Hammer Curl (Dumbbell)', 'Cable Curl (Straight Bar)'], triceps: ['Triceps Pushdown (Rope)', 'Overhead Triceps Extension (Cable Rope)', 'Skull Crusher (EZ Bar)'],
-    quad: ['Back Squat (High Bar)', 'Leg Press', 'Leg Extension'], hamstring: ['Romanian Deadlift (Barbell)', 'Seated Leg Curl', 'Lying Leg Curl'], kalca: ['Hip Thrust (Barbell)', 'Cable Kickback (Glute)'], baldir: ['Standing Calf Raise (Machine)', 'Seated Calf Raise (Machine)'], karin: ['Cable Crunch', 'Hanging Knee Raise', 'Reverse Crunch']
-  },
-  dumbbell: {
-    gogus: ['Dumbbell Bench Press', 'Incline Dumbbell Press', 'Push-up'], sirt: ['One-Arm Dumbbell Row', 'Chest-Supported Dumbbell Row', 'Dumbbell Pullover (Lat Focus)'], omuz: ['Dumbbell Shoulder Press', 'Lateral Raise (Dumbbell)', 'Rear Delt Fly (Dumbbell)'],
-    biceps: ['Dumbbell Curl (Alternating)', 'Hammer Curl (Dumbbell)'], triceps: ['Overhead Triceps Extension (Dumbbell)', 'Triceps Kickback (Dumbbell)'], quad: ['Goblet Squat', 'Reverse Lunge', 'Bulgarian Split Squat'], hamstring: ['Romanian Deadlift (Dumbbell)', 'Single-Leg RDL'],
-    kalca: ['Glute Bridge', 'Single-Leg Hip Thrust'], baldir: ['Standing Calf Raise (Dumbbell)', 'Single-Leg Calf Raise'], karin: ['Reverse Crunch', 'Bicycle Crunch', 'Dead Bug']
-  },
-  bodyweight: {
-    gogus: ['Push-up', 'Deficit Push-up'], sirt: ['Inverted Row (Bodyweight)', 'Pull-up', 'Chin-up'], omuz: ['Pike Push-up'], biceps: [], triceps: ['Diamond Push-up', 'Bench Dips'], quad: ['Reverse Lunge', 'Bulgarian Split Squat', 'Step-up'], hamstring: ['Single-Leg RDL'],
-    kalca: ['Glute Bridge', 'Single-Leg Hip Thrust'], baldir: ['Single-Leg Calf Raise'], karin: ['Reverse Crunch', 'Bicycle Crunch', 'Dead Bug']
-  }
-};
-function candidatesForMuscle(muscleKey, equipment) {
-  const pool = EXERCISE_DB[muscleKey] || [], secili = TERCIH[equipment]?.[muscleKey];
-  return secili ? secili.map(ad => pool.find(h => h.name === ad)).filter(Boolean) : equipment === 'gym' ? pool.slice() : pool.filter(ex => /dumbbell|plate|towel/i.test(ex.name) && equipment === 'dumbbell');
-}
-
-function splitForDays(days) {
-  const g = (name, liste) => ({ name, muscles: liste.split(' ') });
-  if (days <= 3) return [g('Tüm Vücut A', 'quad gogus sirt hamstring omuz karin'), g('Tüm Vücut B', 'quad sirt gogus hamstring omuz triceps'), g('Tüm Vücut C', 'kalca gogus sirt quad biceps karin')].slice(0, days);
-  if (days === 4) return [g('Üst A', 'gogus sirt omuz sirt biceps triceps'), g('Alt A', 'quad hamstring quad baldir karin'), g('Üst B', 'sirt gogus omuz gogus biceps triceps'), g('Alt B', 'kalca quad hamstring baldir karin')];
-  const itis = 'gogus omuz gogus omuz triceps triceps', cekis = 'sirt sirt omuz sirt biceps biceps', bacak = 'quad hamstring quad baldir karin';
-  if (days === 5) return [g('Push', itis), g('Pull', cekis), g('Legs', bacak), g('Üst', 'gogus sirt omuz sirt biceps triceps'), g('Alt', 'kalca quad hamstring baldir karin')];
-  return [g('Push A', itis), g('Pull A', cekis), g('Legs A', bacak), g('Push B', itis), g('Pull B', cekis), g('Legs B', 'kalca quad hamstring baldir karin')];
-}
-
-export function buildAdaptiveProgram({name, days, goal, equipment, focus}) {
-  const split = splitForDays(days);
-  const usedByMuscle = {};
-  const program = { id: cpUid(), name, createdAt: new Date().toISOString(), days: [] };
-  split.forEach(day => {
-    const exercises = [];
-    const keys = day.muscles.slice();
-    if (focus && !keys.includes(focus)) keys.splice(Math.min(1, keys.length), 0, focus);
-    keys.forEach(muscleKey => {
-      const pool = candidatesForMuscle(muscleKey, equipment);
-      if (!pool.length) return;
-      usedByMuscle[muscleKey] ||= 0;
-      const candidateIndex = usedByMuscle[muscleKey] % pool.length;
-      const ex = pool[candidateIndex];
-      usedByMuscle[muscleKey]++;
-      if (exercises.some(e => e.name === ex.name)) return;
-      const compound = ex.type === 'compound';
-      const sets = goal === 'strength' && compound ? 4 : (goal === 'general' ? 2 : 3);
-      const reps = goal === 'strength' ? (compound ? '4-6' : '8-10') : goal === 'general' ? '10-15' : (compound ? '6-12' : '10-15');
-      const rest = goal === 'strength' && compound ? '180 sn' : compound ? '120 sn' : '75 sn';
-      exercises.push({
-        id: cpUid(), name: ex.name, muscleKey, sets, reps,
-        sr: `${sets}x${reps}`, rest, start: 0, superset: false,
-        secondaryMuscles: ex.secondaryMuscles || []
-      });
-    });
-    // Avoid a very short session when an equipment filter has removed several choices.
-    if (exercises.length < 3) {
-      for (const key of ['karin','baldir','kalca','omuz']) {
-        if (exercises.length >= 4) break;
-        if (keys.includes(key)) continue;
-        const alt = candidatesForMuscle(key, equipment)[0];
-        if (alt && !exercises.some(item => item.name === alt.name)) {
-          exercises.push({ id:cpUid(), name:alt.name, muscleKey:key, sets:2, reps:'10-15', sr:'2x10-15', rest:'60 sn', start:0, superset:false, secondaryMuscles:alt.secondaryMuscles||[] });
-        }
-      }
-    }
-    program.days.push({id:cpUid(),name:day.name,title:day.name,shortLabel:day.name,exercises});
-  });
-  return program;
-}
-
