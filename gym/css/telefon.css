@@ -40,10 +40,14 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 
 /* Set satırı: sil, sıra, tip, kg, tekrar, RPE, RIR, tamam. Hepsi 320 piksele kadar sığar */
 :is(#main, #workout-mode-screen) .set-details-panel { overflow-x: hidden !important; }
-:is(#main, #workout-mode-screen) :is(.set-detail-head, .set-detail-row) { display: grid !important; width: 100% !important; min-width: 0 !important; grid-template-columns: 30px 14px 34px minmax(0, 1.25fr) minmax(0, 1fr) 44px 46px !important; gap: 4px !important; align-items: center !important; }
+:is(#main, #workout-mode-screen) :is(.set-detail-head, .set-detail-row) { display: grid !important; width: 100% !important; min-width: 0 !important; grid-template-columns: 30px 54px minmax(0, 1.25fr) minmax(0, 1fr) 44px 46px !important; gap: 4px !important; align-items: center !important; }
 :is(#main, #workout-mode-screen) .set-detail-head span { font-size: 11px !important; letter-spacing: 0 !important; text-align: center !important; text-transform: none !important; overflow: visible !important; }
 :is(#main, #workout-mode-screen) .set-detail-row > * { width: 100% !important; min-width: 0 !important; height: 44px !important; margin: 0 !important; padding: 0 !important; text-align: center !important; }
-:is(#main, #workout-mode-screen) .set-detail-row .set-num-lbl { display: grid !important; place-items: center !important; font-size: 13px !important; }
+:is(#main, #workout-mode-screen) .set-detail-row .set-type-btn { font: 700 12px/1.25 'Inter', sans-serif !important; }
+:is(#main, #workout-mode-screen) .set-type-btn small { display: block; font-size: 11px; font-weight: 500; opacity: .75; }
+#yarim-surdur { flex: 1; }
+#yarim-bitir, #yarim-bitir[hidden] + div > #yarim-surdur { background: var(--accent-grad) !important; color: var(--btn-text) !important; border: 0 !important; }
+.brand-mark svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 :is(#main, #workout-mode-screen) .set-detail-row .set-cell-input { font-family: 'Inter', sans-serif !important; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
 :is(#main, #workout-mode-screen) .set-detail-row .set-cell-input::-webkit-inner-spin-button { display: none; }
 :is(#main, #workout-mode-screen) .set-detail-row .set-check-btn { font-size: 18px !important; }

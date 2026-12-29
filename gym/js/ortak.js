@@ -1,4 +1,5 @@
 // Her ekranın kullandığı küçük yardımcılar
+import { gunZamani } from '../../ortak/kopru.js';
 import { S } from './durum.js';
 
 // XSS Güvenlik Yardımcısı
@@ -40,7 +41,7 @@ export function fmtTime(s) {
 
 export function cpUid() { return 'id' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36); }
 
-export function getLocalDateKey(date = new Date()) {
+export function getLocalDateKey(date = gunZamani()) {
   const d = new Date(date);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }

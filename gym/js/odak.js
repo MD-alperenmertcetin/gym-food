@@ -12,6 +12,7 @@ import { getExerciseHistoryStats } from './istatistik.js';
 import { kasModeli } from './kasmodeli.js';
 import { molaKopegi, molaSus, oneriKopegi, rekorAni, zorlukSorusu } from './kopek.js';
 import { clearPageIntervals, cpUid, escapeHtml, fmtTime, openImageModal, showAppToast, showConfirmModal } from './ortak.js';
+import { gunZamani } from '../../ortak/kopru.js';
 import { showWorkoutCompletionSummary } from './ozet.js';
 import { pencereAc, pencereKapat } from './pencere.js';
 import { bagSinifi, bolgeliMi, bolgeyeGore, siralanabilir, tasi, tutamac } from './sirala.js';
@@ -38,27 +39,51 @@ function durumKur(ex, idx) {
 }
 export function openWorkoutMode(dayObj) {
   clearPageIntervals(); sesHazirla();
-  S.wmCurrentDayObj = dayObj; S.wmActiveIndex = 0; S.wmSessionNote = ''; S.wmGlobalStartTime = Date.now();
+  S.wmCurrentDayObj = dayObj; S.wmActiveIndex = 0; S.wmSessionNote = ''; S.wmGlobalStartTime = S.wmSon = Date.now();
   S.wmState = dayObj.exercises.map(durumKur);
   ekraniAc(); sakla();
 }
 export function resumeActiveWorkout() {
   $('recovery-modal').classList.remove('active'); sesHazirla();
   const y = yarimSeansOku(); if (!y) { renderView(); return; }
+  yarimiKur(y); ekraniAc();
+}
+function yarimiKur(y) {
   S.wmCurrentDayObj = y.dayObj; S.wmActiveIndex = Math.min(y.activeIndex || 0, y.state.length - 1); S.wmGlobalStartTime = y.startTime || Date.now(); S.wmSessionNote = y.sessionNote || '';
   S.wmState = y.state.map(ex => ({ ...ex, timerRunning: false, timeLeft: ex.restSeconds }));
-  ekraniAc();
+  S.wmSon = sonAn(y);
+}
+/* Antrenmanın gerçek süresi. Son işlemden sonra bir saatten çok ara verildiyse ara sayılmaz:
+   bitirilirse son işlemde bitmiş olur, sürdürülürse başlangıç ara kadar ileri alınır. */
+const ARA = 36e5, YARIM_SOR = 3 * 36e5;
+const bitisAni = () => (Date.now() - S.wmSon > ARA ? S.wmSon : Date.now()), gecenSn = () => Math.floor((bitisAni() - S.wmGlobalStartTime) / 1000);
+const bitenSet = (l) => l.reduce((n, x) => n + (x.setsDone || 0), 0);
+const sonAn = (y) => y.son || Math.min(Date.now(), (y.startTime || Date.now()) + bitenSet(y.state) * 132e3); // eski kayıtta son an yok: set başına 2,2 dakika
+export function yarimSor() {
+  const y = yarimSeansOku(); if (!y) return;
+  const son = sonAn(y), set = bitenSet(y.state), uzun = Date.now() - son > YARIM_SOR, gun = Math.round((gunZamani().setHours(0, 0, 0, 0) - gunZamani(son).setHours(0, 0, 0, 0)) / 864e5), ad = y.dayObj.name || y.dayObj.title || 'Antrenman';
+  const zaman = gun <= 0 ? 'Bugün' : gun === 1 ? 'Dün' : `${gunZamani(son).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })} günü`;
+  $('yarim-yazi').textContent = `${zaman} başladığın ${ad} yarım kaldı${set ? `, ${set} set yapmıştın` : ''}. ${uzun && set ? 'O günkü hâliyle kaydedeyim mi?' : 'Kaldığın yerden sürdürelim mi?'}`;
+  $('yarim-bitir').hidden = !(uzun && set); $('recovery-modal').classList.add('active');
+}
+export function yarimBitir() {
+  $('recovery-modal').classList.remove('active');
+  const y = yarimSeansOku(); if (!y) { renderView(); return; }
+  yarimiKur(y); bitir(S.wmSessionNote);
 }
 function ekraniAc() {
-  const gun = S.wmCurrentDayObj, saat = $('wm-global-timer'), yaz = () => { saat.textContent = fmtTime(Math.floor((Date.now() - S.wmGlobalStartTime) / 1000)); };
+  const gun = S.wmCurrentDayObj, saat = $('wm-global-timer'), yaz = () => { saat.textContent = fmtTime(gecenSn()); };
   $('wm-session-title').textContent = gun.name || gun.title || gun.shortLabel || 'Antrenman';
   $('app-screen').style.display = 'none'; $('workout-mode-screen').style.display = 'flex';
   clearInterval(S.wmGlobalTimerInterval); S.wmGlobalTimerInterval = setInterval(yaz, 1000); yaz();
   molaBorcu = null; kartlariKur(); ekraniAcikTut();
   history.pushState(history.state, ''); // geri tuşu antrenmandan çıkarmadan önce sorsun
 }
-function sakla() {
-  if (antrenmanAcik()) yarimSeansYaz({ dayObj: S.wmCurrentDayObj, activeIndex: S.wmActiveIndex, state: S.wmState, startTime: S.wmGlobalStartTime, sessionNote: S.wmSessionNote });
+// islem: kişi bir şey yaptı. Molanın kendiliğinden bitmesi işlem sayılmaz.
+function sakla(islem = true) {
+  if (!antrenmanAcik()) return;
+  if (islem) { const an = Date.now(); if (an - S.wmSon > ARA) S.wmGlobalStartTime += an - S.wmSon; S.wmSon = an; }
+  yarimSeansYaz({ dayObj: S.wmCurrentDayObj, activeIndex: S.wmActiveIndex, state: S.wmState, startTime: S.wmGlobalStartTime, son: S.wmSon, sessionNote: S.wmSessionNote });
 }
 function setleriTemizle(gunId, state) {
   state.forEach(ex => {
@@ -141,7 +166,7 @@ function kartKur(ex, i) {
 
   const sinyal = getExerciseCoachingSignal({ sr: ex.sr, reps: ex.defaultReps }, hist);
   function tazele(detayDa = true) {
-    const s = setler(), sira = s.find(x => !x.done), isinma = s.filter(x => x.type === 'W').length, no = sira ? s.indexOf(sira) - isinma : 0, r = tekrarOku(), eski = gecen[Math.max(0, no)] || gecen.at(-1), hap = q('.last-session-pill');
+    const s = setler(), sira = s.find(x => !x.done), no = sira ? calisma(s.slice(0, s.indexOf(sira))).length : 0, r = tekrarOku(), eski = gecen[Math.max(0, no)] || gecen.at(-1), hap = q('.last-session-pill');
     ex.setsTotal = s.length; ex.setsDone = s.filter(x => x.done).length;
     kg.value = ex.weight; tekrar.value = r;
     q('.dots').replaceChildren(...s.slice(0, 12).map(x => { const n = document.createElement('span'); n.className = `set-dot${x.done ? ' filled' : ''}${x.type === 'W' ? ' isinma' : ''}`; if (x.done) n.textContent = `${tr(Number(x.w) || 0)}×${x.r}`; return n; }));
@@ -167,7 +192,7 @@ function kartKur(ex, i) {
         durdur(); ex.timerRunning = false; ex.timeLeft = ex.restSeconds; playTimerBeep();
         // Köpek söylüyorsa aynı haberi bildirimle üstüne yazma; kart ekranda değilse bildirim gerekir
         if (!molaKopegi(kopekKutu, ex, 'bas') || !card.classList.contains('active')) showAppToast(`Mola bitti: ${ex.name}`); else kopekKutu.scrollIntoView({ block: 'nearest' });
-        sakla();
+        sakla(false);
       }
       molaYaz();
     }, 250);
@@ -303,14 +328,14 @@ export function confirmFinishWorkoutMode() {
 }
 function bitir(not = '') {
   const gun = S.wmCurrentDayObj, exercises = S.wmState.map(s => summarizeExerciseForHistory(s.name, getSetLogs(gun.id, s.originalIdx, s, s.setsTotal, s.weight, s.defaultReps), s.weight, s.setsTotal, getExNote(gun.id, s.originalIdx, s))).filter(s => s.sets > 0);
-  const entry = exercises.length ? {
-    dayLabel: gun.name || gun.title || gun.shortLabel || 'Antrenman', dateStr: new Date().toLocaleDateString('tr-TR'), exercises, duration: fmtTime(Math.floor((Date.now() - S.wmGlobalStartTime) / 1000)),
+  const an = bitisAni(), entry = exercises.length ? {
+    dayLabel: gun.name || gun.title || gun.shortLabel || 'Antrenman', dateStr: gunZamani(an).toLocaleDateString('tr-TR'), exercises, duration: fmtTime(gecenSn()),
     totalVolume: Math.round(exercises.reduce((n, e) => n + (e.volume || 0), 0)), cardio: gun.cardio || null, note: not || ''
   } : null;
-  if (entry && !seansKaydet(entry).ok) { S.wmSessionNote = not; return; } // kaydedilemezse ekran açık kalır, setler silinmez
+  if (entry && !seansKaydet(entry, an).ok) { S.wmSessionNote = not; return; } // kaydedilemezse ekran açık kalır, setler silinmez
   clearInterval(S.wmGlobalTimerInterval); S.wmGlobalTimerInterval = null; kartlar.forEach(k => k.durdur()); kartlar = []; $('wm-track').replaceChildren();
   setleriTemizle(gun.id, S.wmState); yarimSeansSil(); kaydet();
   $('workout-mode-screen').style.display = 'none'; ekraniBirak();
-  if (entry) { showWorkoutCompletionSummary(entry, exercises.filter(e => e.isPR).length); return; }
+  if (entry) { showWorkoutCompletionSummary(entry, exercises.filter(e => e.isPR).length, an); return; }
   $('app-screen').style.display = 'block'; showAppToast('Set yapılmadığı için antrenman kaydedilmedi.'); renderView();
 }

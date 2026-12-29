@@ -16,6 +16,6 @@ export function exportHistoryCSV() {
     });
   });
   const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-  downloadBlob('\uFEFF' + csv, `trak-fitness-gecmis-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+  downloadBlob('\uFEFF' + csv, `gym-gecmis-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
   showAppToast('CSV dosyası indirildi ✓');
 }

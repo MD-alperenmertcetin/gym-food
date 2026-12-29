@@ -117,6 +117,7 @@ export function sayi(metin) {
   let s = String(metin ?? '').trim().replace(/[\s\u00a0]/g, '');
   if (!s) return NaN;
   if (/^\d{1,3}([.,]\d{3})+$/.test(s)) s = s.replace(/[.,]/g, '');
+  else if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); // 1.234,50
   else s = s.replace(',', '.');
   return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
 }
@@ -124,8 +125,9 @@ export function sayi(metin) {
 export const GEMINI_SORUSU = `Fotoğraftaki öğünün kalorisini tahmin et.
 Her yiyeceği tahmini gramıyla ayrı ayrı yaz. Pişirme yağını ve sosu da hesaba kat.
 Porsiyondan ya da içindekilerden emin değilsen tahmin etmeden önce bana sor.
+Sipariş ekranı ya da fiş gönderdiysem ödediğim toplam tutarı da oku.
 Cevabının en sonuna yalnız şu biçimde tek satır ekle, sayıları aralık olarak verme:
-KAYIT: öğünün kısa adı | toplam kalori kcal | protein g | karbonhidrat g | yağ g`;
+KAYIT: öğünün kısa adı | toplam kalori kcal | protein g | karbonhidrat g | yağ g | tutar TL (bilmiyorsan 0)`;
 
 const S = '(\\d{1,3}(?:[.,]\\d{3})+|\\d+(?:[.,]\\d+)?)';
 const ARALIK = `${S}(?:\\s*(?:-|–|—|ila|ile)\\s*${S})?`;
@@ -145,10 +147,10 @@ export function cevabiOku(metin) {
     // Etiketi varsa etikete, yoksa sıraya göre: kalori, protein, karbonhidrat, yağ
     p.slice(1).forEach((x, i) => {
       const m = x.match(new RegExp(ARALIK)); if (!m) return;
-      const ad = /protein/iu.test(x) ? 'protein' : /karb/iu.test(x) ? 'karb' : /ya[ğg]/iu.test(x) ? 'yag' : new RegExp(KCAL, 'iu').test(x) ? 'kcal' : ['kcal', 'protein', 'karb', 'yag'][i];
+      const ad = /₺|\bTL\b|lira|tutar/iu.test(x) ? 'tutar' : /protein/iu.test(x) ? 'protein' : /karb/iu.test(x) ? 'karb' : /ya[ğg]/iu.test(x) ? 'yag' : new RegExp(KCAL, 'iu').test(x) ? 'kcal' : ['kcal', 'protein', 'karb', 'yag', 'tutar'][i];
       if (ad && !(ad in bulunan)) bulunan[ad] = { n: deger(m[1], m[2]), aralik: Boolean(m[2]) };
     });
-    if (bulunan.kcal) return { ad: p[0].slice(0, 60), kcal: bulunan.kcal.n, protein: bulunan.protein?.n ?? null, karb: bulunan.karb?.n ?? null, yag: bulunan.yag?.n ?? null, kesin: !bulunan.kcal.aralik };
+    if (bulunan.kcal) return { ad: p[0].slice(0, 60), kcal: bulunan.kcal.n, protein: bulunan.protein?.n ?? null, karb: bulunan.karb?.n ?? null, yag: bulunan.yag?.n ?? null, ...(bulunan.tutar?.n > 0 ? { tutar: bulunan.tutar.n } : {}), kesin: !bulunan.kcal.aralik };
   }
   const satirlar = t.split(/\r?\n/);
   const re = new RegExp(`${ARALIK}\\s*${KCAL}`, 'giu');
@@ -385,6 +387,45 @@ export function haftaOzeti({ bas, bugun, gunler, hedef, kilolar, kurtarilan = []
   return { bas, bit, gunler: l, sayilan: n, ort, hedefOrt, karar, tamSay: l.filter((x) => x.tam).length, asan: b.filter((x) => x.kcal / x.hedef > TAM_UST && !x.tam).length, enIyi, kilo: son && once ? { once: once.ortalama, son: son.ortalama } : null };
 }
 
+/* ---------- Makro takibi ----------
+   hedef(gun): { kcal, protein, karb, yag }. Ortalamaya bitmiş ve yazılmış günler girer. Kalorinin beşte birinden fazlası
+   gramı yazılmamış öğünlerden geliyorsa o gün de girmez; yoksa ortalama olduğundan düşük çıkar. */
+const MAKROLAR = ['protein', 'karb', 'yag'];
+export function makroGunleri({ ogunler, hedef, bugun, bas, bit }) {
+  const g = {}; for (const o of ogunler) if (o.gun >= bas && o.gun <= bit) (g[o.gun] ??= []).push(o);
+  return Object.keys(g).sort().map((gun) => {
+    const l = g[gun], h = hedef(gun), t = (a) => l.reduce((n, o) => n + (o[a] || 0), 0), yok = l.filter((o) => MAKROLAR.some((a) => o[a] == null)), kcal = t('kcal');
+    return { gun, kcal, protein: t('protein'), karb: t('karb'), yag: t('yag'), hedef: h, eksik: yok.length, sayilir: gun < bugun && gunDurumu(l, h.kcal).yazildi && yok.reduce((n, o) => n + o.kcal, 0) <= kcal * 0.2 };
+  });
+}
+export function makroOrt(gunler) {
+  const l = gunler.filter((g) => g.sayilir), n = l.length, ort = (f) => (n ? l.reduce((t, g) => t + f(g), 0) / n : 0);
+  return { n, eksik: gunler.reduce((t, g) => t + (g.sayilir ? 0 : g.eksik), 0), ...Object.fromEntries(MAKROLAR.map((a) => [a, ort((g) => g[a])])), hedef: Object.fromEntries(MAKROLAR.map((a) => [a, Math.round(ort((g) => g.hedef[a]))])) };
+}
+// Aynı addaki öğün bir kez görünür
+export function enCokMakro(ogunler, a, adet = 5) {
+  const m = new Map(); for (const o of ogunler) { const k = o.ad.toLocaleLowerCase('tr'); if (o[a] > 0 && !(m.get(k)?.[a] >= o[a])) m.set(k, o); }
+  return [...m.values()].sort((x, y) => y[a] - x[a]).slice(0, adet);
+}
+
+/* ---------- Sipariş ve dışarıda yemek ---------- tutar: kişinin ödediği, tam lira. yer yoksa eski kayıttır, bilinmiyor. */
+export const YER = { ev: 'Evde', siparis: 'Sipariş', disarida: 'Dışarıda' };
+const disari = (o) => o.yer === 'siparis' || o.yer === 'disarida';
+export function harcamaOzeti(ogunler, bas, bit) {
+  const liste = ogunler.filter((o) => disari(o) && o.gun >= bas && o.gun <= bit).sort((a, b) => (a.gun === b.gun ? b.zaman - a.zaman : a.gun < b.gun ? 1 : -1)), t = liste.filter((o) => o.tutar > 0), toplam = t.reduce((n, o) => n + o.tutar, 0);
+  return { liste, adet: liste.length, toplam, eksik: liste.length - t.length, ort: t.length ? toplam / t.length : 0 };
+}
+export function enCokHarcanan(liste, adet = 5) {
+  const m = new Map(); for (const o of liste) if (o.tutar > 0) { const k = o.ad.toLocaleLowerCase('tr'), e = m.get(k) ?? { ad: o.ad, n: 0, toplam: 0 }; e.n += 1; e.toplam += o.tutar; m.set(k, e); }
+  return [...m.values()].sort((a, b) => b.toplam - a.toplam).slice(0, adet);
+}
+// Sipariş verilen günlerle evde yenen günlerin ortalama kalorisi; iki tarafta da en az 3 tam yazılmış gün yoksa null
+export function yerKalorisi(ogunler, bas, bit, bugun) {
+  const g = {}; for (const o of ogunler) if (o.gun >= bas && o.gun <= bit && o.gun < bugun) (g[o.gun] ??= []).push(o);
+  const l = Object.values(g).filter((x) => x.every((o) => o.yer) && gunDurumu(x, Infinity).say >= 2), ort = (x) => onluk(x.reduce((n, y) => n + y.reduce((t, o) => t + o.kcal, 0), 0) / x.length), dis = l.filter((x) => x.some(disari)), ev = l.filter((x) => !x.some(disari));
+  return dis.length >= 3 && ev.length >= 3 ? { dis: ort(dis), ev: ort(ev), disGun: dis.length, evGun: ev.length } : null;
+}
+
 export function yedekGecerli(y) {
   const nesne = (x) => x && typeof x === 'object' && !Array.isArray(x);
   const gun = /^\d{4}-\d{2}-\d{2}$/;
@@ -395,7 +436,9 @@ export function yedekGecerli(y) {
     nesne(y) && y.surum === 1 && nesne(y.profil) && !profilHatasi(y.profil) && Object.hasOwn(TABAN, y.profil.cinsiyet) && Object.hasOwn(HAREKET, y.profil.hareket) && [...HIZLAR.ver, ...HIZLAR.al].includes(y.profil.hiz)
     && yazi(y.profil.ad, 40) && (y.profil.isim == null || yazi(y.profil.isim, 40))
     && Array.isArray(y.hedefler) && y.hedefler.length && y.hedefler.every((h) => nesne(h) && gun.test(h.gun) && sayiMi(h.kcal) && sayiMi(h.su) && sayiMi(h.protein))
-    && Array.isArray(y.ogunler) && y.ogunler.every((o) => nesne(o) && yazi(o.id, 60) && yazi(o.ad, 60) && gun.test(o.gun) && sayiMi(o.kcal) && sayiMi(o.zaman) && OGUN.includes(o.ogun) && [o.protein, o.karb, o.yag].every((x) => x == null || sayiMi(x)) && (o.saat == null || (typeof o.saat === 'string' && SAAT.test(o.saat))))
+    && Array.isArray(y.ogunler) && y.ogunler.every((o) => nesne(o) && yazi(o.id, 60) && yazi(o.ad, 60) && gun.test(o.gun) && sayiMi(o.kcal) && sayiMi(o.zaman) && OGUN.includes(o.ogun) && [o.protein, o.karb, o.yag].every((x) => x == null || sayiMi(x)) && (o.saat == null || (typeof o.saat === 'string' && SAAT.test(o.saat)))
+      && (o.yer == null || Object.hasOwn(YER, o.yer)) && (o.tutar == null || sayiMi(o.tutar)) && (o.porsiyon == null || (sayiMi(o.porsiyon) && o.porsiyon > 0)))
+    && (y.favori === undefined || (Array.isArray(y.favori) && y.favori.every((x) => yazi(x, 60)))) && (y.siparisSiniri == null || sayiMi(y.siparisSiniri))
     && (y.plan == null || (nesne(y.plan) && [0, ...ORUC_SAATLERI].includes(y.plan.oruc) && typeof y.plan.bas === 'string' && SAAT.test(y.plan.bas) && [2, 3, 4, 5].includes(y.plan.ogun) && typeof y.plan.kuruldu === 'string' && gun.test(y.plan.kuruldu)))
     && (y.egzersiz === undefined || (Array.isArray(y.egzersiz) && y.egzersiz.every((e) => nesne(e) && yazi(e.id, 60) && gun.test(e.gun) && sayiMi(e.zaman) && typeof e.tur === 'string' && Object.hasOwn(EGZERSIZ, e.tur) && sayiMi(e.dk) && e.dk <= 1440 && sayiMi(e.kcal))))
     && (y.ayar === undefined || (nesne(y.ayar) && Object.values(y.ayar).every((x) => typeof x === 'boolean')))

@@ -4,6 +4,7 @@ import { oturum } from './durum.js';
 import { kasBilgisi } from './hareketler.js';
 import { GUN_MS, calismaSeti, exList, gecmisListesi, sayiYaz } from './istatistik.js';
 import { escapeHtml, getLocalDateKey, normalizeExerciseName, showAppToast } from './ortak.js';
+import { gunZamani } from '../../ortak/kopru.js';
 
 const AILELER = [
   { key: 'knee', label: 'Diz baskın / squat', desc: 'Squat, lunge, split squat, step-up ve diz ekstansiyonu ağırlıklı hareketler.', re: /squat|leg press|hack press|lunge|split squat|bulgarian|step.?up|sissy|leg extension|wall sit|pistol squat|pendulum squat|belt squat|v.?squat/i },
@@ -61,7 +62,7 @@ function collectMovement(days) {
   let totalSets=0;
   gecmisListesi().forEach(row=>{
     const date=dateOf(row); if(!date || date.getTime()<cutoff) return;
-    const day=getLocalDateKey(date);
+    const day=getLocalDateKey(gunZamani(date));
     exList(row).forEach(ex=>{
       const sets=calismaSeti(ex); if(!sets) return;
       const result=classifyMovement(ex), group=groups[result.key]||groups.review;

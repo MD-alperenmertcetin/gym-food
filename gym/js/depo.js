@@ -51,8 +51,8 @@ function gecmisYaz(yeni) {
   S.gecmis = yeni; S.surum++;
   return { ok: true };
 }
-export function seansKaydet(entry) {
-  const sonuc = gecmisYaz([{ id: cpUid(), created_at: new Date().toISOString(), workout_data: entry }, ...S.gecmis]);
+export function seansKaydet(entry, an = Date.now()) {
+  const sonuc = gecmisYaz([{ id: cpUid(), created_at: new Date(an).toISOString(), workout_data: entry }, ...S.gecmis].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)));
   if (sonuc.ok) antrenmanlariEsitle();
   return sonuc;
 }

@@ -74,12 +74,12 @@ function iyiGun(x) {
   const f = Math.round((x.kcal - x.hedef) / 10) * 10, ad = tarih(x.gun, { weekday: 'long' });
   return `${ad}, ${f ? `${tr(Math.abs(f))} kalori ${f > 0 ? 'fazla' : 'eksik'}` : 'tam hedefte'}`;
 }
-export function haftaKutusu({ ozet: o, bugun, kaydir, kayma, ad }) {
+export function haftaKutusu({ ozet: o, bugun, kaydir, kayma, ad, makro }) {
   const satir = (a, b) => el('div', { class: 'ayar-satir' }, el('span', {}, a), el('b', {}, b)), h = o.hedefOrt, k = o.kilo && o.kilo.son - o.kilo.once;
   return el('div', { class: 'kutu' }, el('div', { class: 'donem', style: 'margin-top:-8px' }, el('button', { type: 'button', class: 'yuvarlak', 'aria-label': 'Önceki hafta', onclick: () => kaydir(-1) }, '‹'), el('b', {}, ad), el('button', { type: 'button', class: 'yuvarlak', 'aria-label': 'Sonraki hafta', disabled: kayma >= 0, onclick: () => kaydir(1) }, '›')),
     el('p', { class: 'karar' }, KARAR[o.karar](o)), haftaGrafigi({ ozet: o, bugun }),
     el('div', { class: 'anahtar' }, el('span', {}, el('i', { class: 'i-bandi' }), `Hedef aralığı ${tr(Math.round((h * H.TAM_ALT) / 10) * 10)}–${tr(Math.round((h * H.TAM_UST) / 10) * 10)}`), el('span', {}, resim('i-altin'), 'Tam gün')),
-    el('div', { class: 'ozet-satirlar' }, satir('Ortalama kalori', o.sayilan ? tr(Math.round(o.ort)) : '–'), satir('Tam gün', `${o.tamSay} / 7`), satir('En iyi gün', o.enIyi ? iyiGun(o.enIyi) : '–'),
+    el('div', { class: 'ozet-satirlar' }, satir('Ortalama kalori', o.sayilan ? tr(Math.round(o.ort)) : '–'), ...[['protein', 'Ortalama protein'], ['karb', 'Ortalama karbonhidrat'], ['yag', 'Ortalama yağ']].map(([k, m]) => satir(m, makro.n ? `${tr(Math.round(makro[k]))} / ${tr(makro.hedef[k])} g` : '–')), satir('Tam gün', `${o.tamSay} / 7`), satir('En iyi gün', o.enIyi ? iyiGun(o.enIyi) : '–'),
       satir('Kilo gidişi', o.kilo ? (Math.abs(k) < 0.05 ? 'Aynı kaldı' : `${tr(Math.abs(k), 1)} kg ${k < 0 ? 'azaldı' : 'arttı'}`) : 'İki hafta tartılınca görünür')));
 }
 

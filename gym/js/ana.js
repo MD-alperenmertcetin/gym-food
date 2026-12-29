@@ -9,6 +9,7 @@ import { kurulumKarti } from './kurulum.js';
 import { openWorkoutMode } from './odak.js';
 import { getProgramList } from './olusturucu.js';
 import { escapeHtml, getLocalDateKey } from './ortak.js';
+import { gunZamani } from '../../ortak/kopru.js';
 
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
 const gunAdi = (d, i) => d.name || d.title || d.shortLabel || `Gün ${i + 1}`;
@@ -28,15 +29,15 @@ function onerilenGun(gunler) {
   return gunler[0] || null;
 }
 function neZaman(tarih) {
-  const gun = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(tarih).setHours(0, 0, 0, 0)) / 86400000);
-  return gun <= 0 ? 'bugün' : gun === 1 ? 'dün' : gun < 7 ? `${gun} gün önce` : tarih.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+  const gun = Math.round((gunZamani().setHours(0, 0, 0, 0) - gunZamani(tarih).setHours(0, 0, 0, 0)) / 86400000);
+  return gun <= 0 ? 'bugün' : gun === 1 ? 'dün' : gun < 7 ? `${gun} gün önce` : gunZamani(tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
 }
 
 function antrenmanKarti(gunler) {
   const g = gunler.find(x => x.anahtar === secilen) || onerilenGun(gunler), kart = document.createElement('section'), plan = getScheduledWorkout();
   kart.className = 'bugun-kart';
   if (!g) return kurulumKarti(() => renderHomeMenu());
-  const yapildi = S.gecmis[0] && getLocalDateKey(S.gecmis[0].created_at) === getLocalDateKey(), planli = plan?.offset === 0 && plan.day.id === g.day.id, l = g.day.exercises;
+  const yapildi = S.gecmis[0] && getLocalDateKey(gunZamani(S.gecmis[0].created_at)) === getLocalDateKey(), planli = plan?.offset === 0 && plan.day.id === g.day.id, l = g.day.exercises;
   kart.innerHTML = `
     <small>${planli ? 'Bugünün planı' : yapildi ? 'Bir sonraki' : 'Sıradaki'} · ${escapeHtml(g.program.name)}</small>
     <h2>${escapeHtml(g.ad)}</h2>

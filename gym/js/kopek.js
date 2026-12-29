@@ -6,6 +6,7 @@ import { kaydetSonra } from './depo.js';
 import { S, oturum } from './durum.js';
 import { GUN_MS, getCoachPreferences, getExerciseHistoryStats, getScheduledWorkout, haftaBasi } from './istatistik.js';
 import { fmt, getLocalDateKey } from './ortak.js';
+import { gunZamani } from '../../ortak/kopru.js';
 
 const tr = (n) => String(fmt(Math.round(n * 10) / 10)).replace('.', ',');
 export const KARAKTERLER = {
@@ -68,11 +69,11 @@ function rekoraYakin(day) {
 }
 // [söz, poz]
 export function anaSoz(k, onerilen) {
-  const s = SOZ[k], son = S.gecmis[0] && new Date(S.gecmis[0].created_at), bugun = getLocalDateKey();
+  const s = SOZ[k], son = S.gecmis[0] && gunZamani(S.gecmis[0].created_at), bugun = getLocalDateKey();
   if (son && getLocalDateKey(son) === bugun) return [s.bitti, 'dinlen'];
   if (yorgunMu()) return [s.yorgun, 'dinlen'];
   if (!son) return [s.ilk, 'selam'];
-  const gunler = new Set(S.gecmis.filter((r) => new Date(r.created_at) >= haftaBasi()).map((r) => getLocalDateKey(r.created_at))).size;
+  const gunler = new Set(S.gecmis.filter((r) => gunZamani(r.created_at) >= haftaBasi()).map((r) => getLocalDateKey(gunZamani(r.created_at)))).size;
   if (gunler >= getCoachPreferences().trainingDays) return [s.hedef(gunler), 'kupa'];
   if (Date.now() - son.getTime() > 6 * GUN_MS) return [s.donus, 'selam'];
   const sira = getScheduledWorkout(), yakin = sira?.offset === 0 && rekoraYakin(sira.day);

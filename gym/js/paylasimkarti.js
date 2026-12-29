@@ -2,6 +2,7 @@
 import { calismaSeti } from './istatistik.js';
 import { kasAdlari, kasSetleri, kasSvg, oranla } from './kasmodeli.js';
 import { kopekResmi } from './kopek.js';
+import { gunZamani } from '../../ortak/kopru.js';
 
 const W = 1080, H = 1350;
 const yukle = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
@@ -9,12 +10,12 @@ async function svgResmi(svg) { const u = URL.createObjectURL(new Blob([svg], { t
 function sigdir(c, metin, x, y, en, boy, yazi) { // sığmayan yazı küçülür
   let b = boy; do { c.font = yazi(b); b -= 2; } while (c.measureText(metin).width > en && b > 18); c.fillText(metin, x, y);
 }
-export async function paylasimKarti(entry, sayilar, rekorlar) {
+export async function paylasimKarti(entry, sayilar, rekorlar, an) {
   const renk = (ad) => getComputedStyle(document.body).getPropertyValue(ad).trim(), vurgu = renk('--accent'), k = document.createElement('canvas'), c = k.getContext('2d'); k.width = W; k.height = H; if (!c) return null;
   const DAR = (b) => `800 ${b}px "Barlow Condensed", sans-serif`, YAZI = (b, k2 = 600) => `${k2} ${b}px Inter, sans-serif`; await Promise.all([DAR(100), YAZI(30)].map(f => document.fonts.load(f, 'Ağırlık İŞ').catch(() => {})));
   // Kart her zaman koyu; açık temada da aynı görünür
   c.fillStyle = '#0b0d12'; c.fillRect(0, 0, W, H); const g = c.createRadialGradient(W * .3, 620, 40, W * .3, 620, 760); g.addColorStop(0, `${vurgu}2e`); g.addColorStop(1, `${vurgu}00`); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.fillStyle = '#9aa4b5'; c.font = YAZI(32); c.fillText(new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }), 70, 104);
+  c.fillStyle = '#9aa4b5'; c.font = YAZI(32); c.fillText(gunZamani(an).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }), 70, 104);
   c.fillStyle = '#f3f5f8'; sigdir(c, (entry.dayLabel || 'Antrenman').toLocaleUpperCase('tr'), 66, 236, W - 136, 150, DAR);
   const kas = kasSetleri(entry.exercises, calismaSeti), [on, arka] = await Promise.all(kasSvg(oranla(kas), { vurgu, govde: '#222834', bos: '#333b4a', cizgi: '#0b0d12' }).map(svgResmi)), [kopek, atlet] = await Promise.all(kopekResmi(rekorlar.length ? 'kupa' : 'pazi').map(yukle));
   const boy = 600, en = boy * 176 / 392, ara = kopek ? 10 : 90, sol = kopek ? 60 : (W - 2 * en - ara) / 2; if (on) c.drawImage(on, sol, 300, en, boy); if (arka) c.drawImage(arka, sol + en + ara, 300, en, boy);

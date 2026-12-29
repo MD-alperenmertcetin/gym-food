@@ -6,7 +6,7 @@ import { escapeHtml, fmt, showConfirmModal } from './ortak.js';
 
 const SET_TYPES = ['N', 'W', 'D', 'F'];
 
-const SET_TYPE_TITLES = { N: 'Normal Set', W: 'Isınma Seti', D: 'Drop Set', F: 'Tükeniş (Failure)' };
+const SET_TYPE_TITLES = { N: 'Normal', W: 'Isınma', D: 'Drop', F: 'Tükeniş' };
 
 // --- YARDIMCI HESAPLAMALAR ---
 export function parseSetsTotal(sr) {
@@ -203,7 +203,7 @@ export function buildSetDetailsPanel(panel, ex, dayId, idx, setsTotal, defaultWe
         <button type="button" class="set-details-close" aria-label="Set düzenleme panelini kapat">✕ Kapat</button>
       </div>
       <div class="set-detail-head">
-        <span></span><span>#</span><span>Tip</span><span>Kg</span><span>Tekrar</span><span>Kalan</span><span>Oldu</span>
+        <span></span><span>Set</span><span>Kg</span><span>Tekrar</span><span>Kalan</span><span>Oldu</span>
       </div>
       <div class="sd-rows"></div>
       <div class="set-details-actions">
@@ -219,8 +219,7 @@ export function buildSetDetailsPanel(panel, ex, dayId, idx, setsTotal, defaultWe
       row.className = 'set-detail-row';
       row.innerHTML = `
         <button class="set-delete-btn" type="button" aria-label="${si + 1}. seti sil" title="${si + 1}. seti sil" ${logs.length <= 1 ? 'disabled' : ''}>×</button>
-        <span class="set-num-lbl">${si + 1}</span>
-        <button class="set-type-btn type-${s.type || 'N'}" title="${SET_TYPE_TITLES[s.type || 'N']}">${s.type || 'N'}</button>
+        <button type="button" class="set-type-btn type-${s.type || 'N'}" aria-label="${si + 1}. set: ${SET_TYPE_TITLES[s.type || 'N']}. Türünü değiştir"><small>${si + 1}. set</small>${SET_TYPE_TITLES[s.type || 'N']}</button>
         <input type="number" inputmode="decimal" step="0.5" min="0" class="set-cell-input sd-w" value="${fmt(parseFloat(s.w) || 0)}" />
         <input type="number" inputmode="numeric" min="0" class="set-cell-input sd-r" value="${s.r || 0}" />
         <input type="number" inputmode="decimal" min="0" max="10" step="0.5" class="set-cell-input sd-rir" placeholder="-" value="${s.rir ?? ''}" />

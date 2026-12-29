@@ -32,10 +32,10 @@ main{display:flex;flex-direction:column;min-height:100dvh}
 .hafta i.dolu{background:#C6F432}
 .hafta i.bugun:not(.dolu){box-shadow:inset 0 0 0 2px #C6F432}
 .olcekler{position:relative;z-index:1;display:grid;gap:10px;margin-top:auto;width:38%;max-width:220px;font-size:.9375rem}
-.olcekler span{display:grid;gap:4px}
+.olcekler span{display:grid;gap:4px;white-space:nowrap}
 .olcekler i{height:9px;border-radius:9px;background:rgb(59 33 48/.16);overflow:hidden}
 .olcekler svg{display:block;width:100%;height:100%}
-.olcekler .protein{fill:#E94B35}.olcekler .su{fill:#2A86DB}
+.olcekler .protein{fill:#E94B35}.olcekler .karb{fill:#A8590A}.olcekler .yag{fill:#3C7F2A}.olcekler .su{fill:#2A86DB}
 
 .kose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#1B1F29;color:#F3F5F8;display:grid;place-items:center;cursor:pointer}
 .kose svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -64,3 +64,4 @@ dialog p{margin:8px 0 18px}
 }
 @media(max-height:680px) and (max-width:759px){.yari{min-height:300px}.gym .ad{font-size:4.5rem}.food .ad{font-size:4rem}.durum{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.resim{transition:none}}
+@media(max-width:359px){.olcekler{font-size:.8125rem;gap:7px}}

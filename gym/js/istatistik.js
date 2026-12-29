@@ -3,7 +3,7 @@ import { kaydetSonra } from './depo.js';
 import { S, oturum } from './durum.js';
 import { kasBilgisi } from './hareketler.js';
 import { getLocalDateKey, normalizeExerciseName } from './ortak.js';
-import { siradakiAntrenman } from '../../ortak/kopru.js';
+import { gunZamani, siradakiAntrenman } from '../../ortak/kopru.js';
 
 export const GUN_MS = 86400000;
 export const sayiYaz = (n, digits = 0) => Number(n || 0).toLocaleString('tr-TR', { maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -70,7 +70,7 @@ function seansNoktasi(row, ex) {
     volume = w * sets * repsAvg;
     est1RM = parseFloat(ex.est1RM) || calcEstimated1RM(w, repsAvg);
   }
-  const date = new Date(row.created_at);
+  const date = gunZamani(row.created_at);
   return {
     date, dateLabel: date.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }),
     weight, est1RM: Math.round(est1RM * 10) / 10, ham1RM: est1RM, volume: Math.round(volume), hamHacim: volume, sets, repsAvg, note: ex.note || '',
@@ -107,7 +107,7 @@ export function getExerciseHistoryStats(exName) { return hareketGecmisi().get(no
 export function getAllPRMap() { return [...hareketGecmisi().values()].filter(k => k.bestWeight > 0).sort((a, b) => b.best1RM - a.best1RM || b.last.date - a.last.date); }
 
 /* ---------- Haftalar ---------- */
-export function haftaBasi(date = new Date()) {
+export function haftaBasi(date = gunZamani()) {
   const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   return d;
@@ -116,7 +116,7 @@ export function getDashboardStats() {
   const startOfWeek = haftaBasi(), weekDaysActive = Array(7).fill(false), haftalar = new Set();
   let weekWorkouts = 0, totalTonnage = 0;
   S.gecmis.forEach(row => {
-    const d = new Date(row.created_at);
+    const d = gunZamani(row.created_at);
     if (d >= startOfWeek) { weekWorkouts++; weekDaysActive[(d.getDay() + 6) % 7] = true; }
     haftalar.add(getLocalDateKey(haftaBasi(d)));
     totalTonnage += rowMetrics(row).volume;
@@ -126,7 +126,7 @@ export function getDashboardStats() {
   const cursor = new Date(startOfWeek);
   if (!haftalar.has(getLocalDateKey(cursor))) cursor.setDate(cursor.getDate() - 7);
   while (haftalar.has(getLocalDateKey(cursor))) { streakWeeks++; cursor.setDate(cursor.getDate() - 7); }
-  return { weekWorkouts, weekDaysActive, todayIdx: (new Date().getDay() + 6) % 7, streakWeeks, totalWorkouts: S.gecmis.length, totalTonnage: Math.round(totalTonnage) };
+  return { weekWorkouts, weekDaysActive, todayIdx: (gunZamani().getDay() + 6) % 7, streakWeeks, totalWorkouts: S.gecmis.length, totalTonnage: Math.round(totalTonnage) };
 }
 
 /* Kas başına set: ana kas 1, veritabanındaki yardımcı kas 0,5 sayılır.
@@ -135,7 +135,7 @@ export function aggregateMuscleVolume(days = 7) {
   const sets = {}, gunler = {}, taninmayan = new Set();
   const ekle = (kas, n, gun) => { sets[kas] = (sets[kas] || 0) + n; (gunler[kas] ||= new Set()).add(gun); };
   recentRows(days).forEach(({ row, date }) => exList(row).forEach(ex => {
-    const n = calismaSeti(ex), bilgi = kasBilgisi(ex), gun = getLocalDateKey(date);
+    const n = calismaSeti(ex), bilgi = kasBilgisi(ex), gun = getLocalDateKey(gunZamani(date));
     if (!n) return;
     if (!bilgi.muscleKey) { taninmayan.add(ex.name); return; }
     ekle(bilgi.muscleKey, n, gun);

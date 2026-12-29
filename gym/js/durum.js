@@ -11,7 +11,7 @@ export const S = {
   selectedBodyMetricKey: 'weight',
 
   // Odaklı antrenman
-  wmActiveIndex: 0, wmState: [], wmGlobalTimerInterval: null, wmGlobalStartTime: 0,
+  wmActiveIndex: 0, wmState: [], wmGlobalTimerInterval: null, wmGlobalStartTime: 0, wmSon: 0,
   wmCurrentDayObj: null, wmSessionNote: ''
 };
 // Ayarlar, set kayıtları, ölçümler, takvim gibi küçük verilerin durduğu yer

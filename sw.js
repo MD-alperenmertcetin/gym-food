@@ -1,7 +1,7 @@
 /* Bu dosyayı elle değiştirme: araclar/surum.mjs üretir, kaynağı araclar/sw-kaynak.js.
    Dosyalar önce telefondaki kopyadan açılır, salonda çekmeyen internet uygulamayı bekletmez.
    Yeni sürüm arkada iner ve bir sonraki sayfa geçişinde devreye girer. */
-const DEPO = 'gym-food-8e66ee2a93';
+const DEPO = 'gym-food-75ee388463';
 const DOSYALAR = [
  "./",
  "food/",
@@ -10,6 +10,7 @@ const DOSYALAR = [
  "ana/ana.js",
  "food/app.js",
  "food/arac.js",
+ "food/besin.js",
  "food/dolap.js",
  "food/egzersiz.js",
  "food/gorsel/bitkin-arka.webp",

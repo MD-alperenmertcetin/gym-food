@@ -1,6 +1,6 @@
 // Ana ekran: Gym ve Food'a giriş, ikisinin bugünkü durumu, ortak yedek
 import '../ortak/cevrimdisi.js';
-import { antrenmanlariEsitle, foodBugun, gymOku, siradakiAntrenman } from '../ortak/kopru.js';
+import { antrenmanlariEsitle, foodBugun, gunZamani, gymOku, siradakiAntrenman } from '../ortak/kopru.js';
 import { yedekAlindi, yedekCoz, yedekGerekli, yedekHazirla, yedekSustur, yedekUygula } from '../ortak/yedek.js';
 
 const $ = (s) => document.getElementById(s), tr = (n, k = 0) => n.toLocaleString('tr-TR', { maximumFractionDigits: k });
@@ -8,9 +8,9 @@ const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
 const gunMetni = (t) => t.toDateString();
 
 function gymCiz() {
-  const { veri, gecmis } = gymOku(), simdi = new Date(), sira = siradakiAntrenman(veri), bugunku = gecmis.find((s) => gunMetni(new Date(s.created_at)) === gunMetni(simdi));
+  const { veri, gecmis } = gymOku(), simdi = gunZamani(), sira = siradakiAntrenman(veri), bugunku = gecmis.find((s) => gunMetni(gunZamani(s.created_at)) === gunMetni(simdi));
   const pazartesi = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() - ((simdi.getDay() + 6) % 7)), dolu = Array(7).fill(false);
-  gecmis.forEach((s) => { const t = new Date(s.created_at); if (t >= pazartesi) dolu[(t.getDay() + 6) % 7] = true; });
+  gecmis.forEach((s) => { const t = gunZamani(s.created_at); if (t >= pazartesi) dolu[(t.getDay() + 6) % 7] = true; });
   const adet = dolu.filter(Boolean).length, gunAdi = (n) => (n === 1 ? 'Yarın' : `${n} gün sonra`);
   const [baslik, alt] = bugunku ? ['Bugünkü antrenman tamam', bugunku.workout_data.dayLabel]
     : sira?.offset === 0 ? [`Bugün ${sira.day.name}`, `${sira.day.exercises?.length || 0} hareket`]
@@ -34,7 +34,7 @@ function foodCiz() {
   const kalan = f.hedef - f.kcal;
   $('food-baslik').textContent = kalan >= 0 ? `${tr(kalan)} kalori kaldı` : `${tr(-kalan)} kalori fazla`;
   $('food-alt').textContent = f.kcal ? `Bugün ${tr(f.kcal)} yedin` : 'Bugün henüz öğün yok';
-  $('food-olcek').replaceChildren(olcek('Protein', 'protein', f.protein, f.proteinHedef, `${tr(f.protein)}/${tr(f.proteinHedef)} g`), olcek('Su', 'su', f.su, f.suHedef, `${tr(f.su / 1000, 1)}/${tr(f.suHedef / 1000, 1)} L`));
+  $('food-olcek').replaceChildren(olcek('Protein', 'protein', f.protein, f.proteinHedef, `${tr(f.protein)}/${tr(f.proteinHedef)} g`), olcek('Karb.', 'karb', f.karb, f.karbHedef, `${tr(f.karb)}/${tr(f.karbHedef)} g`), olcek('Yağ', 'yag', f.yag, f.yagHedef, `${tr(f.yag)}/${tr(f.yagHedef)} g`), olcek('Su', 'su', f.su, f.suHedef, `${tr(f.su / 1000, 1)}/${tr(f.suHedef / 1000, 1)} L`));
 }
 function hatirlat() { const g = yedekGerekli(); $('hatirlat').hidden = g === null; if (g !== null) $('hatirlat-yazi').textContent = Number.isFinite(g) ? `${g} gündür yedek almadın` : 'Kayıtlarını yedekle'; }
 const ciz = () => { antrenmanlariEsitle(); gymCiz(); foodCiz(); hatirlat(); };

@@ -25,8 +25,8 @@
   <header>
     <div class="header-top">
       <div class="brand-row" data-is="ana" title="Bugün">
-        <div class="brand-mark">T</div>
-        <h1>TRAK <span>FITNESS</span></h1>
+        <div class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500v5M6.500 6.500v11M17.500 6.500v11M21 9.500v5M6.500 12h11"/></svg></div>
+        <h1>GYM</h1>
       </div>
       <div class="header-actions">
         <button class="icon-elegance-btn icon-only" data-is="ayarlar" title="Ayarlar" aria-label="Ayarlar">
@@ -72,10 +72,11 @@
 <div id="recovery-modal" class="ex-modal">
   <div class="ex-modal-content" style="height:auto; max-width:350px; text-align:center; padding:24px;">
     <h3 style="margin:0 0 10px 0; color:var(--accent); font-family:'Barlow Condensed'; font-size:24px; text-transform:uppercase;">Yarım Kalan Antrenman</h3>
-    <p style="font-size:13.5px; color:var(--text-dim); margin-bottom:20px; line-height:1.5;">Bitirmediğin bir antrenman var. Kaldığın yerden devam edelim mi?</p>
+    <p style="font-size:13.5px; color:var(--text-dim); margin-bottom:20px; line-height:1.5;" id="yarim-yazi"></p>
+    <button class="ex-modal-btn" id="yarim-bitir" style="width:100%; margin-bottom:10px;" data-is="yarim-bitir" hidden>O günkü hâliyle kaydet</button>
     <div style="display:flex; gap:10px;">
       <button class="ex-modal-btn" style="flex:1;" data-is="yarim-sil">Sil</button>
-      <button class="ex-modal-btn" style="flex:1; background:var(--accent-grad); color:var(--btn-text); border:none;" data-is="yarim-surdur">Devam Et</button>
+      <button class="ex-modal-btn" id="yarim-surdur" data-is="yarim-surdur">Devam Et</button>
     </div>
   </div>
 </div>

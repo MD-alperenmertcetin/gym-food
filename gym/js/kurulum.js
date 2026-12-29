@@ -3,6 +3,7 @@ import { kaydet } from './depo.js';
 import { S, oturum } from './durum.js';
 import { getCoachPreferences, saveCoachPreferences } from './istatistik.js';
 import { showAppToast, showConfirmModal } from './ortak.js';
+import { gunZamani } from '../../ortak/kopru.js';
 import { programKur } from './programkur.js';
 
 const SORULAR = [
@@ -15,7 +16,7 @@ const GUNLER = { 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5], 6
 let adim = 0, cevap = {};
 
 // Programın ilk günü, sıradaki antrenman gününe denk gelir (0 pazartesi)
-export function takvimKur(program, bugun = (new Date().getDay() + 6) % 7) {
+export function takvimKur(program, bugun = (gunZamani().getDay() + 6) % 7) {
   const g = GUNLER[program.days.length], bas = Math.max(0, g.findIndex(x => x >= bugun));
   return program.days.map((d, i) => ({ weekday: g[(bas + i) % g.length], programId: program.id, dayId: d.id }));
 }

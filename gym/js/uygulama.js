@@ -1,8 +1,8 @@
 // Gym bölümünün girişi
 import { applySavedTheme, sesHazirla, toggleTheme } from './ayar.js';
-import { importBackupJSON, yarimSeansOku, yukle } from './depo.js';
+import { importBackupJSON, yukle } from './depo.js';
 import { antrenmanAcik, goHomeMenu, openSettingsMenu, renderView, sayfayaGit, sonYereDon } from './gezinti.js';
-import { akisiAc, alignWMTrack, confirmFinishWorkoutMode, discardActiveWorkout, resumeActiveWorkout } from './odak.js';
+import { akisiAc, alignWMTrack, confirmFinishWorkoutMode, discardActiveWorkout, resumeActiveWorkout, yarimBitir, yarimSor } from './odak.js';
 import { closeConfirmModal, closeImageModal, onayla, openExternalImg, showAppToast, showConfirmModal } from './ortak.js';
 import { gelenProgram } from './paylas.js';
 import '../../ortak/cevrimdisi.js';
@@ -10,7 +10,7 @@ import { FOOD, GYM_GECMIS, GYM_VERI, antrenmanlariEsitle } from '../../ortak/kop
 
 const ISLER = {
   ana: goHomeMenu, ayarlar: openSettingsMenu, tema: toggleTheme, akis: akisiAc, bitir: confirmFinishWorkoutMode,
-  'gorsel-kapat': closeImageModal, 'gorsel-ac': openExternalImg, 'yarim-sil': discardActiveWorkout, 'yarim-surdur': resumeActiveWorkout, vazgec: closeConfirmModal
+  'gorsel-kapat': closeImageModal, 'gorsel-ac': openExternalImg, 'yarim-sil': discardActiveWorkout, 'yarim-bitir': yarimBitir, 'yarim-surdur': resumeActiveWorkout, vazgec: closeConfirmModal
 };
 document.addEventListener('click', (e) => { const el = e.target.closest('[data-is]'); if (el) ISLER[el.dataset.is]?.(); });
 document.getElementById('workout-mode-screen').addEventListener('pointerup', sesHazirla);
@@ -46,6 +46,5 @@ applySavedTheme();
 antrenmanlariEsitle();
 sonYereDon();
 renderView();
-if (yarimSeansOku()) document.getElementById('recovery-modal').classList.add('active');
+yarimSor();
 gelenProgram();
-navigator.storage?.persist?.().catch(() => {});

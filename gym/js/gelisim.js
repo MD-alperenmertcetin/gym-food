@@ -10,6 +10,7 @@ import { kasAdlari, kasListesi, kasModeli, kasSetleri, katkiListesi, katkilar, o
 import { gelisimKopegi } from './kopek.js';
 import { seansDuzelt } from './seansduzelt.js';
 import { escapeHtml, getLocalDateKey, showConfirmModal } from './ortak.js';
+import { gunZamani } from '../../ortak/kopru.js';
 
 const tr = (n) => (Math.round(n * 10) / 10).toLocaleString('tr-TR'), BOLUM = { rekor: 'Rekorlar', kas: 'Kaslar', gecmis: 'Geçmiş' };
 let hepsi = false, seansSayisi = 20;
@@ -27,9 +28,9 @@ function yorumlar() {
   if (iyi) l.push(['ilerleme', iyi.ad, tr(iyi.kg)]);
   const set = (a, b) => S.gecmis.reduce((n, r) => { const g = (simdi - new Date(r.created_at)) / GUN_MS; return g >= a && g < b ? n + rowMetrics(r).sets : n; }, 0), bu = set(0, 7), once = set(7, 14);
   if (once >= 8 && bu >= once * 1.4) l.push(['cokArtti', once, bu]);
-  const gun = new Set(recentRows(14).map(x => getLocalDateKey(x.date))).size, { sets: kas, taninmayan } = aggregateMuscleVolume(14), eksik = taninmayan.length ? null : ['sirt', 'gogus', 'quad', 'hamstring', 'omuz', 'kalca', 'karin'].find(k => !kas[k]);
+  const gun = new Set(recentRows(14).map(x => getLocalDateKey(gunZamani(x.date)))).size, { sets: kas, taninmayan } = aggregateMuscleVolume(14), eksik = taninmayan.length ? null : ['sirt', 'gogus', 'quad', 'hamstring', 'omuz', 'kalca', 'karin'].find(k => !kas[k]);
   if (gun >= 3 && eksik) l.push(['eksikKas', MUSCLE_LABELS[eksik]]);
-  const ort = new Set(recentRows(28).map(x => getLocalDateKey(x.date))).size / 4, hedef = getCoachPreferences().trainingDays;
+  const ort = new Set(recentRows(28).map(x => getLocalDateKey(gunZamani(x.date)))).size / 4, hedef = getCoachPreferences().trainingDays;
   if (ort < hedef - 1.25) l.push(['seyrek', tr(ort), hedef]);
   if (kotu) l.push(['dusus', kotu.ad]);
   return l.length ? l : [['iyi']];
@@ -73,7 +74,7 @@ const yediGunler = (n) => Array.from({ length: n }, (_, i) => { const son = Date
 function kaslar() {
   const kart = oge('section', undefined, 'kas-karti'), govde = oge('div'), harekat = (gun) => recentRows(gun).flatMap(({ row }) => exList(row));
   const son = {}; recentRows(60).forEach(({ row, date }) => Object.keys(kasSetleri(exList(row), calismaSeti)).forEach(k => { son[k] = Math.max(son[k] || 0, date.getTime()); }));
-  const gunOnce = (k) => son[k] ? Math.round((new Date().setHours(0, 0, 0, 0) - new Date(son[k]).setHours(0, 0, 0, 0)) / GUN_MS) : null;
+  const gunOnce = (k) => son[k] ? Math.round((gunZamani().setHours(0, 0, 0, 0) - gunZamani(son[k]).setHours(0, 0, 0, 0)) / GUN_MS) : null;
   function ciz(mod) {
     const dinlen = mod === 'dinlen', gun = mod === '30' ? 30 : 7, { sets, taninmayan } = aggregateMuscleVolume(gun), t = {}, detay = oge('div', undefined, 'kas-detay');
     Object.keys(MUSCLE_LABELS).forEach(k => { const g = gunOnce(k); t[k] = dinlen ? (g === null ? 0 : Math.max(0, 3 - g)) : (sets[k] || 0) * 7 / gun; });
@@ -95,8 +96,8 @@ function kaslar() {
 function aktivite() { // son 12 hafta ya da ay
   const kart = oge('section', undefined, 'kas-karti'), cizim = oge('div'), OLCU = { seans: 'antrenman', set: 'set', ton: 'ton' }; let olcu = 'seans', aylik = false;
   const ciz = () => {
-    const l = aylik ? Array.from({ length: 12 }, (_, i) => { const b = new Date(); b.setHours(0, 0, 0, 0); b.setDate(1); b.setMonth(b.getMonth() - 11 + i); const s = new Date(b); s.setMonth(s.getMonth() + 1); return { bas: b.getTime(), son: s.getTime(), label: b.toLocaleDateString('tr-TR', { month: 'short' }), uzun: b.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }) }; }) : haftalar(12);
-    cizim.replaceChildren(sutunGrafik(l.map(h => ({ ...h, val: S.gecmis.reduce((n, r) => { const t = new Date(r.created_at).getTime(); if (t < h.bas || t >= h.son) return n; const m = rowMetrics(r); return n + (olcu === 'seans' ? 1 : olcu === 'set' ? m.sets : m.volume / 1000); }, 0) })), OLCU[olcu]));
+    const l = aylik ? Array.from({ length: 12 }, (_, i) => { const b = gunZamani(); b.setHours(0, 0, 0, 0); b.setDate(1); b.setMonth(b.getMonth() - 11 + i); const s = new Date(b); s.setMonth(s.getMonth() + 1); return { bas: b.getTime(), son: s.getTime(), label: b.toLocaleDateString('tr-TR', { month: 'short' }), uzun: b.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }) }; }) : haftalar(12);
+    cizim.replaceChildren(sutunGrafik(l.map(h => ({ ...h, val: S.gecmis.reduce((n, r) => { const t = gunZamani(r.created_at).getTime(); if (t < h.bas || t >= h.son) return n; const m = rowMetrics(r); return n + (olcu === 'seans' ? 1 : olcu === 'set' ? m.sets : m.volume / 1000); }, 0) })), OLCU[olcu]));
   };
   const don = oge('button', 'Aylara bak', 'grafik-donem'); don.type = 'button'; don.onclick = () => { aylik = !aylik; don.textContent = aylik ? 'Haftalara bak' : 'Aylara bak'; ciz(); };
   kart.append(bolmeli([['seans', 'Antrenman'], ['set', 'Set'], ['ton', 'Ton']], 'seans', (k) => { olcu = k; ciz(); }), cizim, don); return kart;
@@ -105,7 +106,7 @@ const setYaz = (s) => `${s.type === 'W' ? 'ısınma ' : ''}${tr(Number(s.w) || 0
 // Son 17 hafta, gün gün: ne kadar çok set, o kadar parlak
 function takvim() {
   const kart = oge('section', undefined, 'kas-karti'), izgara = oge('div', undefined, 'gun-izgarasi'), yazi = oge('p', undefined, 'not'), gun = {}, bas = haftaBasi(); bas.setDate(bas.getDate() - 16 * 7);
-  S.gecmis.forEach(r => { const t = new Date(r.created_at); if (t >= bas) { const k = getLocalDateKey(t), g = (gun[k] ||= { set: 0, ad: [] }); g.set += rowMetrics(r).sets; g.ad.push(r.workout_data.dayLabel || 'Antrenman'); } });
+  S.gecmis.forEach(r => { const t = gunZamani(r.created_at); if (t >= bas) { const k = getLocalDateKey(t), g = (gun[k] ||= { set: 0, ad: [] }); g.set += rowMetrics(r).sets; g.ad.push(r.workout_data.dayLabel || 'Antrenman'); } });
   const enCok = Math.max(1, ...Object.values(gun).map(g => g.set)), bugun = getLocalDateKey(), genel = `Son 4 ayda ${Object.keys(gun).length} gün antrenman`; yazi.textContent = genel;
   for (let i = 0; i < 17 * 7; i++) { const t = new Date(bas); t.setDate(t.getDate() + i); const k = getLocalDateKey(t), g = gun[k], b = document.createElement('i'); if (k > bugun) b.className = 'ileri'; else if (g) { b.className = 'var'; b.style.setProperty('--g', (.35 + .65 * g.set / enCok).toFixed(2)); } if (k === bugun) b.classList.add('simdi'); b.dataset.y = `${t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' })}: ${g ? `${g.ad.join(', ')}, ${g.set} set` : 'dinlenme'}`; izgara.append(b); }
   izgara.setAttribute('role', 'img'); izgara.setAttribute('aria-label', genel);
@@ -116,7 +117,7 @@ function gecmis() {
   if (!S.gecmis.length) return [bos('Bitirdiğin antrenmanlar burada görünür.')];
   const cik = []; let ay = '';
   S.gecmis.slice(0, seansSayisi).forEach(r => {
-    const w = r.workout_data, t = new Date(r.created_at), buAy = t.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }); if (!w?.exercises) return;
+    const w = r.workout_data, t = gunZamani(r.created_at), buAy = t.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }); if (!w?.exercises) return;
     if (buAy !== ay) { ay = buAy; cik.push(oge('h3', ay)); }
     const sol = oge('span', undefined, 'sol'), sag = oge('span', undefined, 'sag'), rekor = w.exercises.filter(e => e.isPR).length;
     sol.append(oge('b', w.dayLabel || 'Antrenman'), oge('small', t.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' })));
@@ -135,7 +136,7 @@ function gecmis() {
 }
 
 export function renderGelisim() {
-  const main = document.getElementById('main'), sayfa = oge('div', undefined, 'gelisim'), y = yorumlar(), bas = haftaBasi().getTime(), topla = (a, b) => S.gecmis.reduce((n, r) => { const t = new Date(r.created_at).getTime(); if (t < a || t >= b) return n; const m = rowMetrics(r); return { seans: n.seans + 1, set: n.set + m.sets, ton: n.ton + m.volume / 1000 }; }, { seans: 0, set: 0, ton: 0 });
+  const main = document.getElementById('main'), sayfa = oge('div', undefined, 'gelisim'), y = yorumlar(), bas = haftaBasi().getTime(), topla = (a, b) => S.gecmis.reduce((n, r) => { const t = gunZamani(r.created_at).getTime(); if (t < a || t >= b) return n; const m = rowMetrics(r); return { seans: n.seans + 1, set: n.set + m.sets, ton: n.ton + m.volume / 1000 }; }, { seans: 0, set: 0, ton: 0 });
   if (!BOLUM[S.historySubTab]) S.historySubTab = 'rekor';
   sayfa.append(gelisimKopegi(y));
   if (S.gecmis.length) {

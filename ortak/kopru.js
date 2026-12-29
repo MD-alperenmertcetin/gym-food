@@ -53,7 +53,9 @@ export function antrenmaniSil(id) {
   d.egzersiz = d.egzersiz.filter((e) => e.id !== egzersizKimligi(id)); foodYaz(d);
 }
 
-// Food'un günü saat 04.00'te başlar; Gym'in ölçüm tarihi de aynı kurala uyar
+/* İki bölümde de gün saat 04.00'te başlar: gece 01.00'de biten antrenman ve yenen yemek önceki güne yazılır.
+   gunZamani bir anı, takvim günü doğru çıkacak şekilde kaydırır; yalnız gün ve hafta bulmak içindir, saat göstermek için değil. */
+export const gunZamani = (an = Date.now()) => new Date(new Date(an).getTime() - H.GUN_BASI_SAATI * 36e5);
 export const bugun = () => H.gunAnahtari();
 
 /* ---------- Kilo: Food kuruluysa tek doğru kayıt oradaki ---------- */
@@ -73,7 +75,7 @@ export function gymOku() {
 export function siradakiAntrenman(veri) {
   const plan = veri.session_state?.__meta_weekly_schedule;
   if (!Array.isArray(plan)) return null;
-  const bugunNo = (new Date().getDay() + 6) % 7;
+  const bugunNo = (gunZamani().getDay() + 6) % 7;
   for (let offset = 0; offset < 7; offset++) {
     const weekday = (bugunNo + offset) % 7, item = plan.find((x) => Number(x.weekday) === weekday);
     const program = item && (veri.saved_programs || []).find((p) => String(p.id) === String(item.programId)), day = program?.days?.find((d) => String(d.id) === String(item.dayId));
@@ -85,5 +87,5 @@ export function siradakiAntrenman(veri) {
 export function foodBugun() {
   const d = foodOku(); if (!d) return null;
   const g = H.gunAnahtari(), h = d.hedefler.filter((x) => x.gun <= g).at(-1) ?? d.hedefler[0], o = d.ogunler.filter((x) => x.gun === g), topla = (a) => o.reduce((t, x) => t + (x[a] || 0), 0);
-  return { isim: d.profil.isim || '', kcal: topla('kcal'), hedef: h.kcal, protein: topla('protein'), proteinHedef: h.protein, su: d.su[g] || 0, suHedef: h.su + H.egzersizSuyu(H.egzersizOzeti(d.egzersiz || [], g, g).dk) };
+  return { isim: d.profil.isim || '', kcal: topla('kcal'), hedef: h.kcal, protein: topla('protein'), proteinHedef: h.protein, karb: topla('karb'), karbHedef: H.makrolar(h).karb, yag: topla('yag'), yagHedef: H.makrolar(h).yag, su: d.su[g] || 0, suHedef: h.su + H.egzersizSuyu(H.egzersizOzeti(d.egzersiz || [], g, g).dk) };
 }
