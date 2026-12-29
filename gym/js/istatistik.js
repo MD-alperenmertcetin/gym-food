@@ -2,8 +2,8 @@
 import { kaydetSonra } from './depo.js';
 import { S, oturum } from './durum.js';
 import { getExerciseInfo } from './hareketler.js';
-import { escapeHtml, getLocalDateKey, normalizeExerciseName } from './ortak.js';
-import { foodAdi, siradakiAntrenman } from '../../ortak/kopru.js';
+import { getLocalDateKey, normalizeExerciseName } from './ortak.js';
+import { siradakiAntrenman } from '../../ortak/kopru.js';
 
 export const GUN_MS = 86400000;
 export const sayiYaz = (n, digits = 0) => Number(n || 0).toLocaleString('tr-TR', { maximumFractionDigits: digits, minimumFractionDigits: digits });
@@ -128,30 +128,20 @@ export function getDashboardStats() {
   while (haftalar.has(getLocalDateKey(cursor))) { streakWeeks++; cursor.setDate(cursor.getDate() - 7); }
   return { weekWorkouts, weekDaysActive, todayIdx: (new Date().getDay() + 6) % 7, streakWeeks, totalWorkouts: S.gecmis.length, totalTonnage: Math.round(totalTonnage) };
 }
-export function aggregateWeeklyWorkouts(days = 28) {
-  const weeks = new Map();
-  recentRows(days).forEach(({ row, date }) => {
-    const key = getLocalDateKey(haftaBasi(date)), item = weeks.get(key) || { sessions: 0, volume: 0, sets: 0 }, m = rowMetrics(row);
-    item.sessions++; item.volume += m.volume; item.sets += m.sets;
-    weeks.set(key, item);
-  });
-  return [...weeks.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([key, item]) => ({
-    key, label: new Date(key + 'T12:00:00').toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }), ...item, volume: Math.round(item.volume)
-  }));
-}
 
 /* Kas başına set: ana kas 1, veritabanındaki yardımcı kas 0,5 sayılır.
    Bu bir yaklaşıklıktır, ekranda da böyle söylenir. */
 export function aggregateMuscleVolume(days = 7) {
-  const sets = {}, gunler = {};
+  const sets = {}, gunler = {}, taninmayan = new Set();
   const ekle = (kas, n, gun) => { sets[kas] = (sets[kas] || 0) + n; (gunler[kas] ||= new Set()).add(gun); };
   recentRows(days).forEach(({ row, date }) => exList(row).forEach(ex => {
     const n = calismaSeti(ex), bilgi = getExerciseInfo(ex.name), gun = getLocalDateKey(date);
-    if (!n || !bilgi.muscleKey) return;
+    if (!n) return;
+    if (!bilgi.muscleKey) { taninmayan.add(ex.name); return; }
     ekle(bilgi.muscleKey, n, gun);
     bilgi.secondaryMuscles.forEach(kas => ekle(kas, n * 0.5, gun));
   }));
-  return { sets, frequency: Object.fromEntries(Object.entries(gunler).map(([k, v]) => [k, v.size])), days };
+  return { sets, frequency: Object.fromEntries(Object.entries(gunler).map(([k, v]) => [k, v.size])), days, taninmayan: [...taninmayan] };
 }
 
 /* ---------- Koç tercihleri, takvim, ad ---------- */
@@ -168,5 +158,3 @@ export function saveCoachPreferences(next) {
   kaydetSonra();
 }
 export const getScheduledWorkout = () => siradakiAntrenman(S.veri);
-// Food bölümündeki ad varsa onunla seslenir
-export const gorunenAd = () => escapeHtml((foodAdi() || 'SPORCU').trim().split(/\s+/)[0].toLocaleUpperCase('tr-TR'));

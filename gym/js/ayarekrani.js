@@ -1,8 +1,9 @@
 // Ayarlar ekranı
 import { getAppSettings, playTimerBeep, saveAppSettings, toggleTheme } from './ayar.js';
 import { exportBackupJSON } from './depo.js';
-import { exportHistoryCSV } from './gecmis.js';
+import { exportHistoryCSV } from './csv.js';
 import { createPageTopNav } from './gezinti.js';
+import { getCoachPreferences, saveCoachPreferences } from './istatistik.js';
 import { kopekSecici } from './kopek.js';
 import { clearPageIntervals, showAppToast } from './ortak.js';
 
@@ -54,7 +55,11 @@ export function renderSettingsSection() {
   kopekKarti.className = 'settings-card';
   kopekKarti.innerHTML = '<div class="analysis-title" style="font-size:19px; margin-bottom:10px;">Antrenman arkadaşın</div>';
   kopekKarti.appendChild(kopekSecici(renderSettingsSection));
-  main.append(kopekKarti, themeCard);
+  const hedef = getCoachPreferences(), hedefKarti = document.createElement('div'), sec = (ad, alan, l) => `<label>${ad}<select data-alan="${alan}">${l.map(([v, m]) => `<option value="${v}" ${String(v) === String(hedef[alan]) ? 'selected' : ''}>${m}</option>`).join('')}</select></label>`;
+  hedefKarti.className = 'settings-card hedefler';
+  hedefKarti.innerHTML = `<div class="analysis-title" style="font-size:19px; margin-bottom:10px;">Hedefin</div>${sec('Haftada', 'trainingDays', [1, 2, 3, 4, 5, 6, 7].map(n => [n, `${n} gün`]))}${sec('Amaç', 'goal', [['hypertrophy', 'Kas geliştirmek'], ['strength', 'Güçlenmek'], ['general', 'Formda kalmak']])}${sec('Ekipman', 'equipment', [['gym', 'Salon'], ['dumbbell', 'Dambıl, ev'], ['bodyweight', 'Vücut ağırlığı']])}`;
+  hedefKarti.onchange = (e) => { const { alan } = e.target.dataset; saveCoachPreferences({ [alan]: alan === 'trainingDays' ? Number(e.target.value) : e.target.value }); showAppToast('Hedefin kaydedildi.'); };
+  main.append(kopekKarti, hedefKarti, themeCard);
 
   const timerCard = document.createElement('div');
   timerCard.className = 'settings-card';

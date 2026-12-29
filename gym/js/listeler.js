@@ -2,11 +2,23 @@
 import { renderDaySection } from './antrenman.js';
 import { kaydet } from './depo.js';
 import { S } from './durum.js';
+import { renderImportedDraftCard, renderProgramCompareCard, renderScheduleCard } from './kockartlari.js';
+import { renderAdaptiveBuilder, renderExerciseLibrary, renderVersionManager } from './programaraclari.js';
 import { programPaylas } from './paylas.js';
-import { createPageTopNav, openSpecificProgram, openWorkoutListsMenu, renderView } from './gezinti.js';
+import { createPageTopNav, openSpecificProgram, openWorkoutListsMenu, renderView, sayfayaGit } from './gezinti.js';
 import { getProgramList, saveCustomProgram } from './olusturucu.js';
 import { PENCIL_SVG, clearPageIntervals, escapeHtml, showAppToast, showConfirmModal } from './ortak.js';
 
+// Listenin altı: yeni program, paylaşım, haftalık takvim ve nadir araçlar
+function programAltligi(main) {
+  const d = document.createElement('div'), arac = document.createElement('details');
+  d.className = 'program-isler'; d.innerHTML = '<button type="button" data-git="3">Yeni program</button><button type="button" data-git="4">Paylaş ya da al</button>';
+  d.onclick = (e) => { const b = e.target.closest('[data-git]'); if (b) sayfayaGit(Number(b.dataset.git)); };
+  main.append(d); if (getProgramList().length) renderScheduleCard(main);
+  arac.className = 'acilir'; arac.innerHTML = '<summary>Araçlar: otomatik program, hareket rehberi, sürümler</summary><div></div>';
+  arac.addEventListener('toggle', () => { const ic = arac.lastElementChild; if (arac.open && !ic.childElementCount) [renderImportedDraftCard, renderAdaptiveBuilder, renderExerciseLibrary, renderProgramCompareCard, renderVersionManager].forEach(k => k(ic)); });
+  main.append(arac);
+}
 export function renderWorkoutListsSection() {
   const main = document.getElementById('main');
   main.innerHTML = '';
@@ -18,12 +30,8 @@ export function renderWorkoutListsSection() {
     S.selectedProgramId = null;
   }
 
-  main.appendChild(createPageTopNav('<b>Antrenman Listelerim</b>'));
+  main.appendChild(createPageTopNav('<b>Programlarım</b>'));
 
-  const note = document.createElement('div');
-  note.className = 'day-note';
-  note.textContent = 'Kayıtlı programlarınız aşağıda sıralanır. Detayları açmak ve antrenmana başlamak için dokunun.';
-  main.appendChild(note);
 
   if (programs.length === 0) {
     const emptyDiv = document.createElement('div');
@@ -35,6 +43,7 @@ export function renderWorkoutListsSection() {
     `;
     emptyDiv.querySelector('button').onclick = () => { S.currentDay = 3; S.currentSubDay = 0; renderView(); };
     main.appendChild(emptyDiv);
+    programAltligi(main);
     return;
   }
 
@@ -76,6 +85,7 @@ export function renderWorkoutListsSection() {
   });
 
   main.appendChild(listStack);
+  programAltligi(main);
 }
 
 function promptEditProgram(program) {

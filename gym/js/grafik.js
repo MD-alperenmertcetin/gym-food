@@ -27,7 +27,7 @@ export function buildLineChartSVG(points, colorVar = 'var(--accent)') {
     const val = maxV - ratio * range;
     return `
       <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 3"/>
-      <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-dim)" font-family="IBM Plex Mono" font-size="11">${Math.round(val * 10) / 10}</text>
+      <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-dim)" font-family="IBM Plex Mono" font-size="11">${(Math.round(val * 10) / 10).toLocaleString('tr-TR')}</text>
     `;
   }).join('');
 

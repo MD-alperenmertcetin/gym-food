@@ -11,7 +11,6 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 
 /* 16 pikselden küçük kutuya dokununca iPhone sayfayı yakınlaştırır */
 :is(#main, #workout-mode-screen, .ex-modal) :is(input:not([type=checkbox]), select, textarea) { font-size: 16px !important; min-height: 44px !important; }
-#workout-mode-screen .wm-load-value .wnum-input { font-size: clamp(38px, 12vw, 50px) !important; }
 #main .weight-display .wnum-input { font-size: 22px !important; }
 
 /* Parmak en az 44 piksel ister */
@@ -51,7 +50,7 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 
 /* Set satırı: sil, sıra, tip, kg, tekrar, RPE, RIR, tamam. Hepsi 320 piksele kadar sığar */
 :is(#main, #workout-mode-screen) .set-details-panel { overflow-x: hidden !important; }
-:is(#main, #workout-mode-screen) :is(.set-detail-head, .set-detail-row) { display: grid !important; width: 100% !important; min-width: 0 !important; grid-template-columns: 30px 14px 34px minmax(0, 1.25fr) minmax(0, 1fr) 36px 36px 44px !important; gap: 4px !important; align-items: center !important; }
+:is(#main, #workout-mode-screen) :is(.set-detail-head, .set-detail-row) { display: grid !important; width: 100% !important; min-width: 0 !important; grid-template-columns: 30px 14px 34px minmax(0, 1.25fr) minmax(0, 1fr) 44px 46px !important; gap: 4px !important; align-items: center !important; }
 :is(#main, #workout-mode-screen) .set-detail-head span { font-size: 11px !important; letter-spacing: 0 !important; text-align: center !important; text-transform: none !important; overflow: visible !important; }
 :is(#main, #workout-mode-screen) .set-detail-row > * { width: 100% !important; min-width: 0 !important; height: 44px !important; margin: 0 !important; padding: 0 !important; text-align: center !important; }
 :is(#main, #workout-mode-screen) .set-detail-row .set-num-lbl { display: grid !important; place-items: center !important; font-size: 13px !important; }
@@ -61,35 +60,145 @@ button, a, select, input, summary, .sub-tab { touch-action: manipulation; }
 :is(#main, #workout-mode-screen) .set-detail-row .set-delete-btn { font-size: 18px !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 :is(#main, #workout-mode-screen) :is(.set-details-close, .set-mini-action) { min-height: 44px !important; font-size: 13px !important; }
 
-/* Antrenman ekranı */
+/* Antrenman ekranı: üstte gün, süre ve bitir */
 #workout-mode-screen .wm-top { min-height: 60px !important; padding: 8px 12px !important; gap: 8px !important; }
-#workout-mode-screen :is(.wm-brand-mark, .wm-brand-kicker, .wm-brand-copy small, .wm-global-label, .wm-exercise-kicker, .wm-panel-heading > div > span, .wm-unit-pill, .wm-live-pill, .wm-set-tracker-head > div:first-child > span, .wm-tools-label, .wm-load-hint, .wm-rest-note) { display: none !important; }
+#workout-mode-screen :is(.wm-brand-mark, .wm-brand-kicker, .wm-brand-copy small, .wm-global-label, .wm-end-btn b, .wm-mini-timer) { display: none !important; }
 #workout-mode-screen .wm-brand-group { flex: 1 1 0 !important; min-width: 0 !important; }
 #workout-mode-screen .wm-brand-copy strong { display: block !important; max-width: none !important; font-size: 20px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #workout-mode-screen .wm-global-timer-container { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; min-width: 0 !important; }
 #workout-mode-screen .wm-global-timer { font-size: 18px !important; }
 #workout-mode-screen .wm-wake-btn { width: 44px !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important; }
-#workout-mode-screen .wm-end-btn { min-height: 44px !important; height: 44px !important; padding-inline: 14px !important; font-size: 14px !important; white-space: nowrap; }
-#workout-mode-screen .wm-end-btn b { display: none !important; }
-#workout-mode-screen .wm-exercise-heading { align-items: center !important; }
-#workout-mode-screen .wm-exercise-meta small { font-size: 12px !important; text-transform: none !important; letter-spacing: 0 !important; }
-#workout-mode-screen .wm-exercise-meta b { font-size: 14px !important; }
-#workout-mode-screen :is(.wm-card .wm-prev-btn, .wm-card .wm-demo-btn, .wm-set-tracker .set-reset, .wm-card-tools .feature-action, .wm-card .details-toggle-btn, .wm-card .wm-last-session) { height: auto !important; min-height: 44px !important; font-size: 13px !important; }
-#workout-mode-screen .wm-last-session :is(small, b, span) { font-size: 12px !important; }
-#workout-mode-screen .wm-load-display { grid-template-columns: 56px minmax(0, 1fr) 56px !important; }
-#workout-mode-screen .wm-load-display > button { width: 56px !important; height: 56px !important; font-size: 28px !important; }
-#workout-mode-screen .wm-set-tracker .set-btn, #workout-mode-screen .wm-set-tracker .set-btn .set-label { font-size: 17px !important; }
-#workout-mode-screen .wm-set-tracker .set-btn { height: auto !important; min-height: 56px !important; }
-#workout-mode-screen .wm-rest-panel { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 8px !important; align-items: center !important; }
-#workout-mode-screen .wm-rest-panel .wm-panel-heading { grid-area: 1 / 1 !important; margin: 0 !important; }
-#workout-mode-screen .wm-rest-panel .wm-rest-clock { grid-area: 1 / 2 !important; justify-self: end !important; margin: 0 !important; }
-#workout-mode-screen .wm-rest-clock .timer-display { font-size: 32px !important; }
-#workout-mode-screen .wm-rest-clock > span { display: none !important; }
-#workout-mode-screen .wm-rest-panel .timer-row { grid-area: 2 / 1 / auto / -1 !important; margin: 0 !important; display: grid !important; grid-template-columns: 52px minmax(0, 1fr) 52px 52px !important; gap: 6px !important; width: 100% !important; }
-#workout-mode-screen .wm-rest-panel .timer-row .timer-btn { height: 48px !important; min-height: 48px !important; font-size: 14px !important; padding: 0 !important; }
-#workout-mode-screen .wm-skip-btn { min-height: 52px !important; font-size: 15px !important; }
+#workout-mode-screen .wm-end-btn { min-height: 44px !important; height: 44px !important; padding-inline: 14px !important; font-size: 14px !important; white-space: nowrap; background: var(--surface-2) !important; color: var(--text) !important; box-shadow: none !important; border: 1px solid var(--line) !important; }
 #workout-mode-screen .wm-progress-container { padding: 8px 14px calc(10px + var(--alt)) !important; }
 #workout-mode-screen .wm-progress-heading, #workout-mode-screen .wm-progress-heading b { font-size: 12px !important; letter-spacing: 0 !important; }
+
+/* Hareket kartı: kilo, tekrar, set, mola. Gerisi "Daha fazla" altında */
+#workout-mode-screen .wm-card { gap: 14px !important; padding: 16px 14px !important; }
+#workout-mode-screen .wm-card button { touch-action: manipulation; }
+.wm-bas small { font: 600 13px 'Inter', sans-serif; color: var(--text-dim); }
+#workout-mode-screen .wm-bas .ex-name { display: block !important; margin: 2px 0 4px !important; font: 800 30px/1.05 'Barlow Condensed', sans-serif !important; color: var(--text) !important; }
+#workout-mode-screen .wm-bas .pr-badge { font-size: 13px !important; vertical-align: middle; }
+.wm-bas p { margin: 0; font-size: 14px; color: var(--text-dim); }
+.wm-bas p b { color: var(--text); }
+.wm-ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wm-ayar { display: grid; justify-items: center; gap: 4px; padding: 12px 10px 10px; border-radius: 18px; background: var(--surface-2); }
+.wm-ayar label { font-size: 14px; font-weight: 600; color: var(--text-dim); }
+#workout-mode-screen .wm-ayar .wnum-input { width: 100% !important; min-height: 52px !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; text-align: center; color: var(--accent) !important; font: 700 clamp(38px, 12vw, 48px)/1 'Barlow Condensed', sans-serif !important; appearance: textfield; -moz-appearance: textfield; }
+.wm-ayar .wnum-input::-webkit-inner-spin-button { display: none; }
+.wm-ayar > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+#workout-mode-screen .wm-ayar button { min-height: 52px !important; border: 0 !important; border-radius: 13px !important; background: var(--surface-3) !important; color: var(--text) !important; font: 600 26px/1 'Inter', sans-serif !important; }
+#workout-mode-screen .last-session-pill { display: flex !important; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; margin: -6px 0 -4px !important; padding: 0 !important; border: 0 !important; background: none !important; color: var(--text-dim) !important; font: 500 14px 'Inter', sans-serif !important; }
+#workout-mode-screen .last-session-pill b { color: var(--text) !important; }
+#workout-mode-screen .last-session-pill span { color: var(--accent); font-weight: 700; margin-left: 4px; }
+#workout-mode-screen .wm-card .dots { display: flex !important; justify-content: center; gap: 8px; margin: 0 !important; }
+#workout-mode-screen .wm-card .set-dot { width: 12px !important; height: 12px !important; border-radius: 50%; }
+#workout-mode-screen .wm-card .set-dot.isinma { transform: scale(.65); }
+#workout-mode-screen .wm-card .set-btn { display: grid !important; place-items: center; width: 100% !important; flex: none !important; height: 66px !important; margin: -4px 0 0 !important; border: 0 !important; border-radius: 18px !important; background: var(--accent-grad) !important; color: var(--btn-text) !important; box-shadow: none !important; }
+#workout-mode-screen .wm-card .set-btn .set-label { font: 700 19px 'Inter', sans-serif !important; color: inherit !important; }
+#workout-mode-screen .wm-card .set-btn.complete { background: var(--surface-2) !important; color: var(--accent) !important; }
+#workout-mode-screen .wm-card .wm-rest-panel { display: block !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+.wm-mola { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 16px; background: var(--surface-2); }
+.wm-mola > span { font-size: 15px; font-weight: 600; }
+#workout-mode-screen .wm-mola .timer-display { flex: 1; margin: 0 !important; text-align: left !important; font: 700 24px 'IBM Plex Mono', monospace !important; color: var(--text) !important; }
+#workout-mode-screen .wm-card .wm-mola .timer-btn { flex: none !important; width: auto !important; min-width: 92px !important; min-height: 44px !important; height: 44px !important; padding: 0 14px !important; border: 0 !important; border-radius: 12px !important; background: var(--surface-3) !important; color: var(--text) !important; box-shadow: none !important; font: 700 15px 'Inter', sans-serif !important; }
+.wm-mola-ayar { display: none; grid-template-columns: 1fr 1fr 1.3fr; gap: 8px; margin-top: 8px; }
+.wm-rest-panel.acik .wm-mola-ayar { display: grid; }
+#workout-mode-screen .wm-rest-panel.acik .wm-mola .timer-display { font-size: 44px !important; color: var(--accent) !important; }
+#workout-mode-screen .wm-card .wm-mola-ayar .timer-btn { width: 100% !important; min-height: 46px !important; height: 46px !important; padding: 0 !important; border: 0 !important; border-radius: 12px !important; background: var(--surface-2) !important; color: var(--text) !important; font: 600 14px 'Inter', sans-serif !important; }
+.zorluk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+#workout-mode-screen .zorluk button { min-height: 52px; border: 0; border-radius: 14px; background: var(--surface-2); color: var(--text); font: 700 16px 'Inter', sans-serif; }
+#workout-mode-screen .zorluk .secildi { background: var(--accent); color: var(--btn-text); }
+.kopek-soru .kopek { --boy: 96px; }
+.wm-fazla summary { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--text-dim); cursor: pointer; list-style: none; }
+.wm-fazla summary::-webkit-details-marker { display: none; }
+.wm-fazla[open] summary { color: var(--text); }
+#workout-mode-screen .wm-fazla button { display: block !important; width: 100% !important; min-height: 50px !important; margin: 0 !important; padding: 0 6px !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-align: left !important; color: var(--text) !important; font: 500 15px 'Inter', sans-serif !important; }
+.wm-gecis { display: flex; gap: 8px; margin-top: auto; }
+#workout-mode-screen .wm-card.bitti :is(.wm-ikili, .last-session-pill, .wm-rest-panel) { display: none !important; }
+#workout-mode-screen .wm-gecis button { flex: 1; min-height: 52px !important; margin: 0 !important; border: 1px solid var(--line) !important; border-radius: 14px !important; background: none !important; color: var(--text) !important; font: 600 15px 'Inter', sans-serif !important; text-transform: none !important; }
+#workout-mode-screen .wm-gecis .wm-prev-btn { display: none !important; flex: .6; }
+#workout-mode-screen .wm-gecis .wm-prev-btn.show { display: block !important; }
+
+/* Bugün */
+.bugun { display: grid; gap: 14px; }
+.bugun-kart { padding: 20px 18px; border-radius: 24px; background: var(--surface); }
+.bugun-kart small { font-size: 14px; font-weight: 600; color: var(--text-dim); }
+.bugun-kart h2 { margin: 2px 0 2px; font: 800 44px/1 'Barlow Condensed', sans-serif; color: var(--text); overflow-wrap: anywhere; }
+.bugun-kart p { margin: 0; font-size: 15px; color: var(--text-dim); }
+.bugun-kart ol { margin: 14px 0 18px; padding: 0; list-style: none; }
+.bugun-kart li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 500; }
+.bugun-kart li.fazla { color: var(--text-dim); }
+#main .bugun-basla { display: block; width: 100%; min-height: 64px !important; margin-top: 16px; border: 0; border-radius: 18px; background: var(--accent-grad) !important; color: var(--btn-text) !important; font: 700 20px 'Inter', sans-serif; }
+#main .bugun-ikinci { display: block; width: 100%; min-height: 52px !important; margin-top: 10px; border: 0; border-radius: 16px; background: var(--surface-2) !important; color: var(--text) !important; font: 600 16px 'Inter', sans-serif; }
+.bugun-sec { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; color: var(--text-dim); white-space: nowrap; }
+#main .bugun-sec select { flex: 1; min-width: 0; padding: 0 10px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-weight: 600; text-overflow: ellipsis; }
+.bugun-hafta { padding: 16px 18px 6px; border-radius: 24px; background: var(--surface); }
+.bugun-hafta .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; }
+.bugun-hafta .ust span { font-size: 13px; color: var(--text-dim); }
+.bugun-hafta .gunler { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin: 12px 0 6px; }
+.bugun-hafta .gunler span { display: grid; gap: 5px; justify-items: center; font-size: 12px; color: var(--text-dim); }
+.bugun-hafta .gunler i { width: 100%; height: 30px; border-radius: 9px; background: var(--surface-3); }
+.bugun-hafta .gunler .dolu i { background: var(--accent); }
+.bugun-hafta .gunler .simdi { color: var(--text); font-weight: 700; }
+.bugun-hafta .gunler .simdi:not(.dolu) i { box-shadow: inset 0 0 0 2px var(--accent); }
+#main .bugun-hafta button { width: 100%; padding: 0; border: 0; background: none; text-align: left; font: 500 14px 'Inter', sans-serif; color: var(--text-dim); }
+#main .bugun-hafta button b { color: var(--text); }
+#main .bugun-kart .yorgun { display: block; width: 100%; margin-top: 4px; border: 0; background: none; color: var(--text-dim); font: 500 14px 'Inter', sans-serif; }
+
+/* Gelişim */
+.gelisim { display: grid; gap: 14px; }
+.gelisim h2 { margin: 2px 0 -6px; font: 700 18px 'Inter', sans-serif; }
+.yorumlar { margin: 0; padding: 0; list-style: none; }
+.yorumlar li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; color: var(--text-dim); }
+.hafta-ozeti { display: grid; grid-template-columns: repeat(3, 1fr); padding: 16px 6px; border-radius: 22px; background: var(--surface); text-align: center; }
+.hafta-ozeti div { display: grid; gap: 1px; }
+.hafta-ozeti div + div { border-left: 1px solid var(--line); }
+.hafta-ozeti b { font: 800 34px/1 'Barlow Condensed', sans-serif; color: var(--accent); }
+.hafta-ozeti span { font-size: 14px; font-weight: 600; }
+.hafta-ozeti small { font-size: 12px; color: var(--text-dim); }
+.sekmeler { position: sticky; z-index: 5; top: calc(60px + var(--ust)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: var(--surface-2); }
+#main .sekmeler button { padding: 0; border: 0; border-radius: 12px; background: none; color: var(--text-dim); font: 600 15px 'Inter', sans-serif; }
+#main .sekmeler [aria-selected=true] { background: var(--accent); color: var(--btn-text); }
+.bolum { display: grid; gap: 8px; }
+.bolum h3 { margin: 10px 2px 0; font: 600 14px 'Inter', sans-serif; color: var(--text-dim); }
+.bolum .bos { margin: 0; padding: 24px 12px; text-align: center; color: var(--text-dim); font-size: 15px; }
+.acilir { border-radius: 16px; background: var(--surface); }
+.acilir + .acilir { margin-top: 8px; }
+.bolum .acilir + .acilir { margin-top: 0; }
+#main .acilir > summary { display: flex; align-items: center; gap: 12px; min-height: 52px !important; padding: 8px 40px 8px 16px; position: relative; font-size: 15px; font-weight: 600; list-style: none; cursor: pointer; }
+.acilir > summary::-webkit-details-marker { display: none; }
+.acilir > summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -7px; border: solid var(--text-dim); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.acilir[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.acilir > div { padding: 0 16px 14px; }
+.acilir > div:empty { padding: 0; }
+.satir .sol, .satir .sag { display: grid; gap: 1px; min-width: 0; }
+.satir .sol { flex: 1; }
+.satir .sol b { overflow-wrap: anywhere; line-height: 1.25; }
+.satir .sag { text-align: right; white-space: nowrap; }
+.satir small { font-size: 13px; font-weight: 500; color: var(--text-dim); }
+.satir small.arti { color: var(--accent); font-weight: 700; }
+.satir > div p { margin: 6px 0; font-size: 14px; color: var(--text-dim); }
+.satir > div p b { color: var(--text); }
+.satir ul { margin: 0; padding: 0; list-style: none; }
+.satir li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--text-dim); }
+.satir li b { color: var(--text); }
+.satir li em { font-style: normal; font-weight: 700; color: var(--accent); }
+#main .acilir .hist-del { width: 100%; margin-top: 6px; }
+.kas-listesi { display: grid; gap: 11px; padding: 16px; border-radius: 22px; background: var(--surface); }
+.kas-listesi .not { margin: 0 0 4px; font-size: 14px; line-height: 1.4; color: var(--text-dim); }
+.kas { display: grid; grid-template-columns: 92px 1fr 34px; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; }
+.kas > i { position: relative; height: 12px; border-radius: 12px; background: var(--surface-3); overflow: hidden; }
+.kas > i::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--surface); }
+.kas > i > i { display: block; height: 100%; background: var(--accent); opacity: .45; }
+.kas.yeter > i > i { opacity: 1; }
+.kas.yok { color: var(--text-dim); }
+.kas b { text-align: right; }
+
+/* Program altı ve hedefler */
+.program-isler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+#main .program-isler button { min-height: 52px !important; border: 0; border-radius: 16px; background: var(--surface-2) !important; color: var(--text) !important; font: 600 15px 'Inter', sans-serif; }
+.hedefler label { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px; }
+.hedefler select { width: 100%; padding: 0 12px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-weight: 600; }
 
 /* Set düzenleme alttan açılan pencere */
 #app-screen .card:not(.wm-card) .set-details-panel.open, #workout-mode-screen .set-details-panel.open { display: block !important; z-index: 60 !important; height: auto !important; overflow-y: auto !important; background: var(--surface) !important; color: var(--text) !important; width: 100% !important; border: 0 !important; position: fixed !important; inset: auto 0 0 0 !important; max-width: 520px !important; margin-inline: auto !important; max-height: 82dvh !important; padding: 12px 10px calc(14px + var(--alt)) !important; border-radius: 22px 22px 0 0 !important; box-shadow: none !important; }
@@ -115,8 +224,6 @@ dialog.ex-modal::backdrop { background: none; }
 #app-screen .feature-muted { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; font-size: 12px !important; line-height: 1.5 !important; }
 #main .feature-row + .feature-muted { margin-top: 8px !important; }
 #main .last-session-pill { display: block !important; min-height: 0 !important; padding: 9px 12px !important; font-size: 12px !important; line-height: 1.4 !important; }
-#main .tf-home-hero-actions { display: grid !important; gap: 8px !important; }
-#main .tf-home-hero-actions button { width: 100% !important; min-height: 50px !important; justify-content: center !important; font-size: 15px !important; }
 #main .program-header { display: block !important; }
 #main .program-controls { width: 100% !important; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
 #main .program-controls button { width: 100% !important; margin: 0 !important; padding: 0 6px !important; font: 600 14px/1.1 'Inter', sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; }

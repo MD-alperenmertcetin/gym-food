@@ -5,9 +5,9 @@ export const S = {
   gecmis: [], // [{ id, created_at, workout_data }], en yeni başta
   surum: 0, // geçmiş her değiştiğinde artar; hesaplar buna göre önbelleklenir
 
-  // Gezinti: 0 ana, 1 listeler, 2 geçmiş, 3 oluştur, 4 paylaşım, 5 ölçümler, 6 ayarlar, 7 koç
+  // Gezinti: 0 ana, 1 listeler, 2 gelişim, 3 oluştur, 4 paylaşım, 5 ölçümler, 6 ayarlar
   currentDay: 0, currentSubDay: 0, selectedProgramId: null, pageIntervals: [],
-  historySubTab: 'list', selectedChartExercise: null, selectedChartMetric: 'weight',
+  historySubTab: 'rekor',
   selectedBodyMetricKey: 'weight', selectedMuscleBreakdown: null, selectedAnalysisMode: 'volume',
   builderSearchQuery: '', builderShowCustomForm: false, builderOpenPicker: {},
 

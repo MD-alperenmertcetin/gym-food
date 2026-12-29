@@ -379,33 +379,6 @@ main {
   gap: 10px;
   margin: 4px 2px 14px 2px;
 }
-.program-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--text);
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.program-title .edit-btn {
-  cursor: pointer;
-  color: var(--text-dim);
-  transition: 0.18s;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  border-radius: 9px;
-  padding: 6px;
-}
-.program-title .edit-btn:hover {
-  color: var(--accent);
-  border-color: var(--line-strong);
-}
 .program-controls {
   display: flex;
   gap: 7px;
@@ -1063,33 +1036,6 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
-.hist-datetime {
-  font-size: 11px;
-  color: var(--text-dim);
-  font-family: 'IBM Plex Mono', monospace;
-  margin-top: 3px;
-}
-.hist-meta-chips {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 5px;
-}
-.hist-chip {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-dim);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  padding: 2px 7px;
-  border-radius: 6px;
-}
-.hist-chip.pr {
-  color: var(--amber);
-  background: var(--amber-dim);
-  border-color: rgba(245, 158, 11, 0.25);
-}
 .hist-del {
   border: 1px solid var(--line);
   background: var(--surface-2);
@@ -1107,37 +1053,6 @@ main {
   color: #fff;
   border-color: var(--warn);
 }
-.hist-ex-row {
-  padding: 7px 0;
-  border-top: 1px dashed var(--line);
-}
-.hist-ex-row:first-of-type {
-  border-top: none;
-}
-.hist-ex-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  gap: 8px;
-}
-.hist-ex-name {
-  color: var(--text);
-  font-weight: 600;
-}
-.hist-ex-stats {
-  font-family: 'IBM Plex Mono', monospace;
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.hist-ex-sub {
-  font-size: 11px;
-  color: var(--text-dim);
-  font-family: 'IBM Plex Mono', monospace;
-  margin-top: 3px;
-}
 .hist-session-note {
   margin-top: 8px;
   padding: 8px 10px;
@@ -1147,22 +1062,6 @@ main {
   font-size: 12px;
   color: var(--text-dim);
   font-style: italic;
-}
-.chart-select {
-  width: 100%;
-  padding: 11px 12px;
-  border-radius: 11px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  font-size: 13.5px;
-  font-weight: 600;
-  outline: none;
-  margin-bottom: 10px;
-}
-.chart-select:focus {
-  border-color: var(--accent);
 }
 .metric-pills {
   display: flex;
@@ -1218,45 +1117,6 @@ main {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 10px 8px 6px 8px;
-}
-.chart-tooltip {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
-  color: var(--text-dim);
-  text-align: center;
-  margin-top: 6px;
-  min-height: 16px;
-}
-.chart-tooltip b {
-  color: var(--accent);
-}
-.pr-list-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 9px 0;
-  border-top: 1px dashed var(--line);
-  font-size: 12.5px;
-  gap: 8px;
-}
-.pr-list-row:first-of-type {
-  border-top: none;
-}
-.pr-ex-name {
-  font-weight: 600;
-  color: var(--text);
-}
-.pr-ex-vals {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11.5px;
-  color: var(--accent);
-  text-align: right;
-  white-space: nowrap;
-}
-.pr-ex-vals span {
-  color: var(--text-dim);
-  font-size: 11px;
-  display: block;
 }
 .metrics-grid {
   display: grid;
@@ -2218,17 +2078,6 @@ footer {
   font-size: 11px;
   line-height: 1.5;
 }
-.coach-preferences {
-  align-items: flex-end;
-}
-.coach-preferences label {
-  display: grid;
-  gap: 4px;
-  min-width: 125px;
-}
-.coach-preferences select {
-  width: 100%;
-}
 .ex-modal {
   position: fixed;
   top: 0;
@@ -2330,378 +2179,10 @@ to {
   transform: scale(1);
 }
 }
-.tf-home-dashboard {
-  display: grid;
-  gap: 17px;
-  padding-bottom: 18px;
-  color: var(--text);
-}
-.tf-home-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 21px 21px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: 25px;
-  background: linear-gradient(145deg,rgba(198,244,50,.105),transparent 48%),linear-gradient(125deg,var(--surface) 0%,var(--bg-elev) 100%);
-  box-shadow: 0 18px 44px -28px rgba(0,0,0,.65);
-}
-[data-accent="ember"] .tf-home-hero {
-  background: linear-gradient(145deg,rgba(255,107,44,.13),transparent 48%),linear-gradient(125deg,var(--surface) 0%,var(--bg-elev) 100%);
-}
-[data-accent="glacier"] .tf-home-hero {
-  background: linear-gradient(145deg,rgba(45,212,191,.13),transparent 48%),linear-gradient(125deg,var(--surface) 0%,var(--bg-elev) 100%);
-}
-.tf-home-hero-glow {
-  position: absolute;
-  z-index: -1;
-  width: 245px;
-  height: 245px;
-  right: -100px;
-  top: -130px;
-  border-radius: 50%;
-  background: radial-gradient(circle,var(--accent-dim),transparent 68%);
-  filter: blur(4px);
-  pointer-events: none;
-}
-.tf-home-hero-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.tf-home-date {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--text-dim);
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: .25px;
-  text-transform: capitalize;
-}
-.tf-home-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-dim);
-}
-.tf-home-brand-tag {
-  font: 700 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-  color: var(--text-dim);
-  white-space: nowrap;
-}
-.tf-home-brand-tag b {
-  color: var(--accent);
-}
-.tf-home-hero-copy {
-  margin-top: 27px;
-  max-width: 420px;
-}
-.tf-home-kicker,.tf-home-section-kicker {
-  font: 700 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-  color: var(--accent);
-}
-.tf-home-hero h2 {
-  margin: 8px 0 8px;
-  font: 800 clamp(31px,7vw,39px)/.98 'Barlow Condensed',sans-serif;
-  letter-spacing: .15px;
-  color: var(--text);
-}
-.tf-home-hero h2 span {
-  color: var(--accent);
-}
-.tf-home-hero-copy p {
-  max-width: 370px;
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 11.5px;
-  line-height: 1.62;
-}
-.tf-home-hero-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 19px;
-}
-.tf-home-primary-btn,.tf-home-ghost-btn {
-  min-height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 0 14px;
-  border-radius: 11px;
-  font: 700 11px 'Inter',sans-serif;
-  cursor: pointer;
-  transition: transform .18s ease,filter .18s ease,background .18s ease;
-}
-.tf-home-primary-btn {
-  border: 0;
-  background: var(--accent-grad);
-  color: var(--btn-text);
-  box-shadow: var(--accent-glow);
-}
-.tf-home-primary-btn svg,.tf-home-ghost-btn svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.tf-home-ghost-btn {
-  border: 1px solid var(--line-strong);
-  background: rgba(127,127,127,.055);
-  color: var(--text);
-}
-.tf-home-primary-btn:hover,.tf-home-ghost-btn:hover,.tf-home-shortcut:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-}
-.tf-home-hero-foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  color: var(--text-dim);
-  font-size: 11px;
-}
-.tf-home-hero-foot b {
-  color: var(--text);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf-home-foot-separator {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--text-dim);
-  opacity: .7;
-}
-.tf-home-section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 12px;
-  margin: 0 2px 10px;
-}
-.tf-home-section-heading h3 {
-  margin: 3px 0 0;
-  color: var(--text);
-  font: 800 22px/1 'Barlow Condensed',sans-serif;
-  letter-spacing: .3px;
-}
-.tf-home-period {
-  color: var(--text-dim);
-  font-size: 11px;
-  text-align: right;
-}
-.tf-home-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 8px;
-}
-.tf-home-stat {
-  position: relative;
-  min-width: 0;
-  padding: 12px 11px 11px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.tf-home-stat-featured {
-  border-color: color-mix(in srgb,var(--accent) 35%,var(--line));
-  background: linear-gradient(145deg,var(--accent-soft),transparent 78%),var(--surface);
-}
-.tf-home-stat-icon {
-  width: 27px;
-  height: 27px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 10px;
-  border-radius: 9px;
-  background: var(--accent-dim);
-  color: var(--accent);
-}
-.tf-home-stat-icon svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.tf-home-stat-icon-warm {
-  background: var(--amber-dim);
-  color: var(--amber);
-}
-.tf-home-stat-icon-blue {
-  background: var(--sky-dim);
-  color: var(--sky);
-}
-.tf-home-stat-value {
-  font: 700 clamp(19px,5vw,25px)/1 'IBM Plex Mono',monospace;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tf-home-stat-value small {
-  font-size: 11px;
-  color: var(--text-dim);
-}
-.tf-home-stat-label {
-  margin-top: 6px;
-  color: var(--text);
-  font-size: 11px;
-  font-weight: 750;
-}
-.tf-home-stat-note {
-  margin-top: 3px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.35;
-}
-.tf-home-weekly {
-  padding: 14px 15px 11px;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.tf-home-week-heading {
-  margin: 0 0 13px;
-  align-items: center;
-}
-.tf-home-week-count {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  color: var(--text-dim);
-  font-size: 11px;
-}
-.tf-home-week-count b {
-  color: var(--accent);
-  font: 700 18px 'IBM Plex Mono',monospace;
-}
-.tf-home-week-days {
-  display: grid;
-  grid-template-columns: repeat(7,minmax(0,1fr));
-  gap: 8px;
-}
-.tf-home-week-day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-}
-.tf-home-week-bar-wrap {
-  width: 100%;
-  height: 39px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 2px;
-}
-.tf-home-week-bar {
-  display: block;
-  width: min(100%,22px);
-  height: 9px;
-  border-radius: 5px;
-  background: var(--surface-3);
-  transition: height .25s ease,background .25s ease;
-}
-.tf-home-week-day.is-active .tf-home-week-bar {
-  height: 28px;
-  background: linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 38%,var(--surface-3)));
-  box-shadow: 0 3px 12px var(--accent-dim);
-}
-.tf-home-week-day.is-today .tf-home-week-bar {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
-}
-.tf-home-week-label {
-  font-size: 11px;
-  font-weight: 650;
-  color: var(--text-dim);
-}
-.tf-home-week-day.is-today .tf-home-week-label {
-  color: var(--accent);
-}
-.tf-home-today-dot,.tf-home-today-spacer {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-}
-.tf-home-today-dot {
-  background: var(--accent);
-}
-.tf-home-week-legend {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-  color: var(--text-dim);
-  font-size: 11px;
-}
-.tf-home-week-legend span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.tf-home-week-legend i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
 .tf-home-shortcut-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 9px;
-}
-.tf-home-shortcut {
-  position: relative;
-  min-width: 0;
-  min-height: 112px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 13px 13px 12px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--surface);
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  box-shadow: var(--card-shadow);
-  transition: transform .18s ease,border-color .18s ease,background .18s ease;
-}
-.tf-home-shortcut:hover {
-  border-color: var(--line-strong);
-  background: var(--surface-2);
-}
-.tf-home-shortcut.is-featured {
-  grid-column: 1/-1;
-  min-height: 80px;
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 15px;
-  background: linear-gradient(110deg,var(--accent-soft),transparent 70%),var(--surface);
-  border-color: color-mix(in srgb,var(--accent) 28%,var(--line));
 }
 .tf-home-shortcut-icon {
   width: 30px;
@@ -2764,60 +2245,10 @@ to {
   color: var(--text-dim);
   font-size: 13px;
 }
-.tf-home-shortcut.is-featured .tf-home-shortcut-arrow {
-  top: 50%;
-  transform: translateY(-50%);
-  right: 15px;
-  color: var(--accent);
-  font-size: 16px;
-}
-.tf-home-shortcut.is-featured .tf-home-shortcut-copy {
-  padding-right: 20px;
-}
 @media(max-width:390px) {
-.tf-home-hero {
-  padding: 17px 16px 14px;
-  border-radius: 21px;
-}
-.tf-home-hero-copy {
-  margin-top: 22px;
-}
-.tf-home-hero h2 {
-  font-size: 32px;
-}
-.tf-home-hero-actions {
-  gap: 7px;
-}
-.tf-home-primary-btn,.tf-home-ghost-btn {
-  min-height: 40px;
-  padding: 0 10px;
-  font-size: 11px;
-}
-.tf-home-stat-grid {
-  gap: 6px;
-}
-.tf-home-stat {
-  padding: 10px 8px;
-}
-.tf-home-stat-note {
-  font-size: 11px;
-}
-.tf-home-weekly {
-  padding: 12px 11px 10px;
-}
-.tf-home-week-days {
-  gap: 5px;
-}
-.tf-home-shortcut {
-  min-height: 108px;
-  padding: 11px;
-}
 .tf-home-shortcut-copy b {
   font-size: 11px;
 }
-}
-html.light-theme .tf-home-hero {
-  box-shadow: 0 16px 34px -27px rgba(15,23,42,.28);
 }
 #workout-mode-screen .wm-brand-group {
   display: flex;
@@ -2927,144 +2358,6 @@ html.light-theme .tf-home-hero {
   background: var(--surface-2);
   font: 700 11px 'Inter',sans-serif;
 }
-#workout-mode-screen .wm-card-overline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font: 800 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-card-overline i {
-  font-style: normal;
-  color: var(--line-strong);
-  padding: 0 4px;
-}
-#workout-mode-screen .wm-card-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-#workout-mode-screen .wm-card-live i {
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 9px var(--accent);
-}
-#workout-mode-screen .wm-exercise-heading {
-  justify-content: space-between;
-}
-#workout-mode-screen .wm-exercise-kicker {
-  font: 800 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font: 800 clamp(27px,4vw,38px)/1.05 'Barlow Condensed',sans-serif;
-  word-break: break-word;
-}
-#workout-mode-screen .wm-exercise-heading .ss-badge {
-  margin-left: 8px;
-  vertical-align: middle;
-}
-#workout-mode-screen .wm-exercise-meta span {
-  display: flex;
-  align-items: center;
-  color: var(--text-dim);
-}
-#workout-mode-screen .wm-exercise-meta small {
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .5px;
-}
-#workout-mode-screen .wm-exercise-meta b {
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-demo-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-#workout-mode-screen .wm-demo-icon {
-  color: var(--accent);
-}
-#workout-mode-screen .wm-last-session {
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-}
-#workout-mode-screen .wm-last-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-#workout-mode-screen .wm-last-session small {
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-#workout-mode-screen .wm-last-session b {
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-last-session i {
-  font-style: normal;
-  color: var(--text-dim);
-}
-#workout-mode-screen .wm-last-session em {
-  font: 700 11px 'Inter',sans-serif;
-  font-style: normal;
-}
-#workout-mode-screen .wm-history-empty span {
-  color: var(--sky);
-  font-size: 14px;
-}
-#workout-mode-screen .wm-unit-pill,#workout-mode-screen .wm-live-pill {
-  letter-spacing: .7px;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 45px minmax(0,1fr) 45px;
-}
-#workout-mode-screen .wm-load-display>button {
-  font-weight: 600;
-  cursor: pointer;
-}
-#workout-mode-screen .wm-load-display>button:active {
-  background: var(--accent);
-  color: var(--btn-text);
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font: 700 clamp(35px,5vw,48px)/1 'IBM Plex Mono',monospace;
-  outline: none;
-}
-#workout-mode-screen .wm-load-value .wnum-input:focus {
-  border-bottom: 2px solid var(--accent);
-}
-#workout-mode-screen .wm-set-tracker .set-dot {
-  border-radius: 50%;
-}
-#workout-mode-screen .wm-set-tracker .set-dot.filled {
-  box-shadow: 0 0 8px var(--accent-dim);
-}
-#workout-mode-screen .wm-set-tracker .set-btn {
-  letter-spacing: .25px;
-  cursor: pointer;
-  box-shadow: var(--accent-glow);
-}
-#workout-mode-screen .wm-set-tracker .set-btn .wm-set-check {
-  background: rgba(0,0,0,.09);
-}
-#workout-mode-screen .wm-set-tracker .set-btn.complete {
-  box-shadow: none;
-}
-#workout-mode-screen .wm-set-tracker .set-reset {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border: 0;
-  font: 650 11px 'Inter',sans-serif;
-  cursor: pointer;
-}
-#workout-mode-screen .wm-set-tracker .set-reset:hover {
-  color: var(--warn);
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  width: auto;
-}
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: 40px minmax(70px,1fr) 38px 40px;
 }
@@ -3072,13 +2365,6 @@ html.light-theme .tf-home-hero {
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--text-dim);
-}
-#workout-mode-screen .wm-rest-note {
-  margin-top: 9px;
-  color: var(--text-dim);
-}
-#workout-mode-screen .wm-tools-label {
-  white-space: nowrap;
 }
 #workout-mode-screen .details-toggle-btn {
   display: flex;
@@ -3248,17 +2534,6 @@ html.light-theme .tf-home-hero {
 #workout-mode-screen .wm-mini-timer button {
   height: 25px;
 }
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: 27px;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: 1fr;
-}
-@media(max-width:390px) {
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 39px minmax(0,1fr) 39px;
-}
-}
 #workout-mode-screen {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -3269,49 +2544,11 @@ html.light-theme .tf-home-hero {
 #workout-mode-screen .wm-card::-webkit-scrollbar {
   display: none;
 }
-#workout-mode-screen .wm-card-live i {
-  width: 5px;
-  height: 5px;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(21px, 6vw, 26px);
-}
-#workout-mode-screen .wm-demo-icon {
-  font-size: 11px;
-}
-#workout-mode-screen .wm-last-session>span:nth-child(2) {
-  align-items: center;
-  flex-wrap: wrap;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 32px minmax(0, 1fr) 32px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(26px, 7vw, 34px);
-}
 #workout-mode-screen .wm-rest-panel {
   flex-direction: column;
 }
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 27px minmax(0, 1fr);
-}
-#workout-mode-screen .wm-card-tools .feature-row {
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-@media (max-width: 390px) {
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: 22px;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 29px minmax(0, 1fr) 29px;
-}
 }
 #app-screen .card:not(.wm-card) {
   padding: 14px;
@@ -3382,46 +2619,17 @@ html.light-theme .tf-home-hero {
 #workout-mode-screen .wm-carousel {
   overscroll-behavior: contain;
 }
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(27px, 7vw, 34px);
-}
-#workout-mode-screen .wm-last-session em {
-  display: block;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1fr);
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 48px minmax(0,1fr) 48px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(39px, 11vw, 48px);
-}
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: minmax(92px,.72fr) minmax(0,1.28fr);
 }
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: repeat(4,minmax(0,1fr));
 }
-#workout-mode-screen .wm-card-tools .feature-row {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-}
-#workout-mode-screen .wm-card-navigation {
-  z-index: 8;
-}
 #workout-mode-screen .wm-top,
 #workout-mode-screen .wm-progress-container {
   border-color: var(--line);
 }
-#workout-mode-screen .wm-load-display,
-#workout-mode-screen .wm-rest-clock,
-#workout-mode-screen .wm-last-session,
-#workout-mode-screen .wm-history-empty {
-  color: var(--text);
-}
-#workout-mode-screen .wm-load-display>button,
 #workout-mode-screen .wm-rest-panel .timer-btn,
-#workout-mode-screen .wm-demo-btn,
 #workout-mode-screen .wm-prev-btn,
 #workout-mode-screen .wm-skip-btn,
 #workout-mode-screen .feature-action,
@@ -3430,7 +2638,6 @@ html.light-theme .tf-home-hero {
   border-color: var(--line-strong);
   color: var(--text);
 }
-#workout-mode-screen .wm-set-tracker .set-btn,
 #workout-mode-screen .wm-rest-panel .timer-btn.start,
 #workout-mode-screen .wm-skip-btn:focus-visible {
   background: var(--accent-grad);
@@ -3475,89 +2682,8 @@ html.light-theme .tf-home-hero {
 #workout-mode-screen .wm-track {
   will-change: auto;
 }
-#workout-mode-screen .wm-card-overline {
-  gap: 8px;
-}
-#workout-mode-screen .wm-exercise-kicker {
-  display: block;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(29px, 7vw, 37px);
-}
-#workout-mode-screen .wm-exercise-meta {
-  flex-wrap: wrap;
-}
-#workout-mode-screen .wm-exercise-meta span {
-  gap: 5px;
-  font-size: 11px;
-}
-#workout-mode-screen .wm-last-icon {
-  font-size: 16px;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1fr);
-}
-#workout-mode-screen .wm-panel-heading>div>span {
-  font: 800 11px 'IBM Plex Mono', monospace;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font: 800 19px/1 'Barlow Condensed', sans-serif;
-  letter-spacing: .25px;
-  text-transform: uppercase;
-}
-#workout-mode-screen .wm-unit-pill,
-  #workout-mode-screen .wm-live-pill {
-  font: 800 11px 'IBM Plex Mono', monospace;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 48px minmax(0,1fr) 48px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font: 750 clamp(38px,10vw,49px)/1 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-load-value>span {
-  font: 800 11px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-load-hint {
-  margin: 6px 2px 0;
-  color: var(--text-dim);
-  font-size: 11px;
-}
-#workout-mode-screen .wm-set-tracker {
-  border-top: 1px solid var(--line);
-}
-#workout-mode-screen .wm-set-tracker-head>div:first-child>span {
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-#workout-mode-screen .wm-set-tracker-head strong {
-  font: 700 13px 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-set-tracker .dots {
-  align-items: center;
-}
-#workout-mode-screen .wm-set-tracker .set-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font: 750 13px 'Inter',sans-serif;
-}
-#workout-mode-screen .wm-set-tracker .set-btn .wm-set-check {
-  font-size: 13px;
-}
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: 112px minmax(0,1fr);
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font: 750 28px/1 'IBM Plex Mono',monospace;
-}
-#workout-mode-screen .wm-rest-clock .timer-display.done {
-  color: var(--warn);
-}
-#workout-mode-screen .wm-rest-clock>span {
-  font: 800 11px 'IBM Plex Mono',monospace;
-  text-align: center;
 }
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: repeat(4,minmax(0,1fr));
@@ -3571,25 +2697,6 @@ html.light-theme .tf-home-hero {
 #workout-mode-screen .wm-rest-panel .timer-btn.reset {
   width: 100%;
   flex: initial;
-}
-#workout-mode-screen .wm-tools-label {
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-#workout-mode-screen .wm-card-tools .feature-row {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-}
-#workout-mode-screen .wm-card-tools .feature-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font: 650 11px 'Inter',sans-serif;
-  text-align: center;
-}
-#workout-mode-screen .wm-card-tools .feature-action span {
-  font-size: 14px;
 }
 #workout-mode-screen .details-toggle-btn {
   width: 100%;
@@ -3610,20 +2717,8 @@ html.light-theme .tf-home-hero {
   font-size: 11px;
 }
 @media (max-width: 420px) {
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(27px,7.4vw,32px);
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 44px minmax(0,1fr) 44px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(35px,10vw,43px);
-}
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: 98px minmax(0,1fr);
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: 25px;
 }
 }
 @media (max-width: 370px) {
@@ -3661,44 +2756,14 @@ html.light-theme .tf-home-hero {
   border-color: var(--accent);
 }
 @media (min-width:391px) {
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(28px,6.8vw,34px);
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.24fr) minmax(128px,.76fr);
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 37px minmax(0,1fr) 37px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(30px,7.8vw,38px);
-}
-#workout-mode-screen .wm-set-tracker .set-btn {
-  gap: 6px;
-}
-#workout-mode-screen .wm-set-tracker .set-btn .wm-set-check {
-  font-size: 11px;
-}
 #workout-mode-screen .wm-rest-panel {
   flex-direction: column;
-}
-#workout-mode-screen .wm-rest-panel .wm-panel-heading {
-  flex: 0 0 auto;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: clamp(22px,5.6vw,27px);
 }
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: repeat(2,minmax(0,1fr));
 }
 }
 @media (max-width: 390px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1fr);
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 44px minmax(0,1fr) 44px;
-}
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: 106px minmax(0,1fr);
 }
@@ -3707,88 +2772,16 @@ html.light-theme .tf-home-hero {
 }
 }
 @media (min-width:391px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.12fr) minmax(137px,.88fr);
-}
-#workout-mode-screen .wm-rest-panel .wm-panel-heading strong {
-  font-size: 14px;
-  white-space: nowrap;
-}
-#workout-mode-screen .wm-tools-label {
-  font-size: 11px;
-}
 #workout-mode-screen .wm-progress-text {
   font-size: 11px;
 }
 }
 @media (min-width: 360px) and (max-width: 390px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.12fr) minmax(126px,.88fr);
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: 27px;
-}
-#workout-mode-screen .wm-last-session em {
-  display: none;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 32px minmax(0,1fr) 32px;
-}
-#workout-mode-screen .wm-set-tracker .set-btn {
-  gap: 5px;
-}
-#workout-mode-screen .wm-set-tracker .set-btn .wm-set-check {
-  font-size: 11px;
-}
 #workout-mode-screen .wm-rest-panel {
   flex-direction: column;
 }
-#workout-mode-screen .wm-rest-panel .wm-panel-heading strong {
-  font-size: 12px;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: 22px;
-}
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: repeat(2,minmax(0,1fr));
-}
-}
-@media (max-width: 359px) {
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: 26px;
-}
-#workout-mode-screen .wm-last-session em {
-  display: none;
-}
-}
-@media (min-width: 360px) and (max-width: 450px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.68fr) minmax(124px,1fr);
-}
-#workout-mode-screen .wm-load-panel .wm-panel-heading strong {
-  font-size: 13px;
-  white-space: nowrap;
-}
-#workout-mode-screen .wm-rest-panel .wm-panel-heading strong {
-  font-size: 12px;
-  white-space: nowrap;
-}
-#workout-mode-screen .wm-rest-panel .wm-live-pill {
-  display: none;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 34px minmax(0,1fr) 34px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(25px,7.4vw,31px);
-}
-}
-@media (min-width:360px) and (max-width:390px) {
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 30px minmax(0,1fr) 30px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: 25px;
 }
 }
 :root {
@@ -3870,42 +2863,29 @@ body {
 #app-screen .count-row,
 #app-screen .program-list-item,
 #app-screen .trak-v2-card,
-#app-screen .tf3-panel,
-#app-screen .tf3-kpi,
-#app-screen .tf-home-hero,
-#app-screen .tf-home-shortcut,
-#app-screen .tf-home-stat {
+#app-screen .tf3-kpi {
   background-color: var(--surface) !important;
   color: var(--text) !important;
   border-color: var(--line) !important;
   box-shadow: var(--card-shadow);
-}
-#app-screen .tf-home-hero {
-  background-image: linear-gradient(135deg,rgba(198,244,50,.075),transparent 44%),linear-gradient(135deg,var(--surface),var(--bg-elev)) !important;
-  border: 1px solid var(--line-strong) !important;
-  border-radius: 24px !important;
 }
 #app-screen .hist-card,
 #app-screen .metric-card,
 #app-screen .chart-card,
 #app-screen .settings-card,
 #app-screen .card:not(.wm-card),
-#app-screen .trak-v2-card,
-#app-screen .tf3-panel {
+#app-screen .trak-v2-card {
   border-radius: 18px !important;
 }
-#app-screen .program-list-item,
-#app-screen .tf-home-shortcut {
+#app-screen .program-list-item {
   border-radius: 17px !important;
   transition: transform .18s,border-color .18s,background .18s;
 }
-#app-screen .program-list-item:hover,
-#app-screen .tf-home-shortcut:hover {
+#app-screen .program-list-item:hover {
   border-color: rgba(198,244,50,.28) !important;
   background: linear-gradient(120deg,rgba(198,244,50,.055),transparent 65%),var(--surface-2) !important;
 }
 #app-screen .hist-head,
-#app-screen .hist-ex-row,
 #app-screen .day-section-title,
 #app-screen .block-label {
   border-color: var(--line) !important;
@@ -3917,7 +2897,6 @@ body {
   color: var(--accent) !important;
 }
 #app-screen .analysis-title,
-#app-screen .program-title,
 #app-screen .program-list-name,
 #app-screen .settings-title,
 #app-screen .tf3-chart-title,
@@ -3926,7 +2905,6 @@ body {
 }
 #app-screen .settings-desc,
 #app-screen .day-note,
-#app-screen .tf3-muted,
 #app-screen .trak-v2-muted {
   color: var(--text-dim) !important;
 }
@@ -3951,28 +2929,18 @@ body {
   border-color: transparent !important;
 }
 #app-screen .chart-wrap,
-#app-screen .trak-v2-chart,
 #app-screen .tf3-chart-frame {
   background: var(--bg-elev) !important;
   border: 1px solid var(--line) !important;
   border-radius: 15px !important;
 }
-#app-screen .kpi-box,
-#app-screen .trak-v2-stat {
+#app-screen .kpi-box {
   background: var(--surface-2) !important;
   border: 1px solid var(--line) !important;
   border-radius: 13px !important;
 }
-#app-screen .kpi-val,
-#app-screen .trak-v2-stat strong,
-#app-screen .tf-home-stat-value {
+#app-screen .kpi-val {
   color: var(--accent) !important;
-}
-#app-screen .tf-home-stat {
-  background: linear-gradient(145deg,rgba(255,255,255,.025),transparent),var(--surface-2) !important;
-}
-#app-screen .tf-home-stat-featured {
-  border-color: rgba(198,244,50,.3) !important;
 }
 #app-screen .tf-home-shortcut-icon {
   background: var(--accent-dim) !important;
@@ -4011,8 +2979,7 @@ body {
   box-shadow: 0 0 0 3px rgba(198,244,50,.10) !important;
 }
 #app-screen .save-btn,
-#app-screen .auth-btn-primary,
-#app-screen .tf-home-primary-btn {
+#app-screen .auth-btn-primary {
   background: var(--accent-grad) !important;
   color: var(--btn-text) !important;
   border: 0 !important;
@@ -4064,13 +3031,11 @@ body {
   background: var(--accent-grad) !important;
   color: var(--btn-text) !important;
 }
-#app-screen .pr-badge,
-#app-screen .hist-chip.pr {
+#app-screen .pr-badge {
   background: rgba(245,158,11,.12) !important;
   color: #fbbf24 !important;
   border-color: rgba(245,158,11,.24) !important;
 }
-#app-screen .hist-chip,
 #app-screen .program-badge,
 #app-screen .metric-pill {
   background: var(--surface-2) !important;
@@ -4160,195 +3125,8 @@ body {
 #workout-mode-screen .wm-prev-btn.show {
   align-items: center;
 }
-#workout-mode-screen .wm-card-overline {
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-card-live {
-  color: var(--accent) !important;
-}
-#workout-mode-screen .wm-exercise-heading {
-  display: flex !important;
-  padding: 0 0 8px !important;
-  border-bottom: 1px solid var(--line) !important;
-}
-#workout-mode-screen .wm-exercise-title-wrap {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-#workout-mode-screen .wm-exercise-kicker {
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  color: var(--text) !important;
-  font: 800 clamp(26px,4vw,38px)/.98 'Barlow Condensed',sans-serif !important;
-  letter-spacing: .1px;
-  overflow-wrap: anywhere;
-}
-#workout-mode-screen .wm-exercise-meta {
-  display: flex !important;
-}
-#workout-mode-screen .wm-exercise-meta small {
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-exercise-meta b {
-  color: var(--text) !important;
-}
-#workout-mode-screen .wm-demo-btn {
-  flex: 0 0 auto;
-  border-radius: 9px !important;
-  background: var(--surface-2) !important;
-  color: var(--text) !important;
-  border: 1px solid var(--line-strong) !important;
-}
-#workout-mode-screen .wm-last-session,
-#workout-mode-screen .wm-history-empty {
-  display: flex !important;
-  align-items: center !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 11px !important;
-  background: var(--surface-2) !important;
-  color: var(--text) !important;
-}
-#workout-mode-screen .wm-last-icon {
-  border-radius: 8px !important;
-  background: var(--accent-dim) !important;
-  color: var(--accent) !important;
-}
-#workout-mode-screen .wm-last-session>span:nth-child(2) {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-#workout-mode-screen .wm-last-session small {
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-last-session b {
-  line-height: 1.2;
-  color: var(--text) !important;
-}
-#workout-mode-screen .wm-last-session em {
-  margin-left: auto;
-  white-space: nowrap;
-  color: var(--accent) !important;
-}
-#workout-mode-screen .wm-history-empty {
-  font-size: 11px !important;
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.16fr) minmax(0,.84fr) !important;
-  align-items: stretch !important;
-}
-#workout-mode-screen .wm-control-panel {
-  border: 1px solid var(--line) !important;
-  background: linear-gradient(145deg,rgba(255,255,255,.025),transparent 66%),var(--bg-elev) !important;
-}
-#workout-mode-screen .wm-panel-heading {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-}
-#workout-mode-screen .wm-panel-heading>div {
-  display: grid;
-}
-#workout-mode-screen .wm-panel-heading>div>span {
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font: 800 clamp(14px,2vw,19px)/1 'Barlow Condensed',sans-serif !important;
-  color: var(--text) !important;
-}
-#workout-mode-screen .wm-unit-pill,
-#workout-mode-screen .wm-live-pill {
-  background: var(--surface-3) !important;
-  border: 1px solid var(--line) !important;
-  color: var(--accent) !important;
-  border-radius: 7px !important;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 42px minmax(0,1fr) 42px !important;
-  background: var(--surface-2) !important;
-  border: 1px solid var(--line) !important;
-}
-#workout-mode-screen .wm-load-display>button {
-  padding: 0 !important;
-  background: var(--surface-3) !important;
-  border: 1px solid var(--line-strong) !important;
-  color: var(--text) !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  width: min(100%,116px) !important;
-  border: 0 !important;
-  background: transparent !important;
-  color: var(--accent) !important;
-  font: 800 clamp(25px,5.5vw,42px)/1 'IBM Plex Mono',monospace !important;
-}
-#workout-mode-screen .wm-load-value>span {
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-set-tracker-head {
-  flex: 0 0 auto;
-  display: flex !important;
-  justify-content: space-between;
-  align-items: center;
-}
-#workout-mode-screen .wm-set-tracker-head>div:first-child {
-  display: grid;
-  gap: 2px;
-}
-#workout-mode-screen .wm-set-tracker-head>div:first-child>span {
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-set-tracker-head strong {
-  color: var(--text) !important;
-}
-#workout-mode-screen .wm-set-tracker .dots {
-  display: flex;
-}
-#workout-mode-screen .wm-set-tracker .set-dot {
-  background: var(--surface-3) !important;
-  border: 1px solid var(--line-strong) !important;
-}
-#workout-mode-screen .wm-set-tracker .set-dot.filled {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
-}
-#workout-mode-screen .wm-set-tracker .set-btn {
-  background: var(--accent-grad) !important;
-  color: var(--btn-text) !important;
-  border: 0 !important;
-  font-weight: 800;
-}
-#workout-mode-screen .wm-set-tracker .set-btn.complete {
-  background: var(--accent-dim) !important;
-  color: var(--accent) !important;
-  border: 1px solid rgba(198,244,50,.42) !important;
-}
-#workout-mode-screen .wm-set-tracker .set-btn .wm-set-check {
-  width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-#workout-mode-screen .wm-set-tracker .set-reset {
-  padding: 3px !important;
-  background: transparent !important;
-  color: var(--text-dim) !important;
-}
 #workout-mode-screen .wm-rest-panel {
   justify-content: flex-start;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font: 800 clamp(24px,5vw,39px)/1 'IBM Plex Mono',monospace !important;
-  color: var(--text) !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display.running {
-  color: var(--accent) !important;
-}
-#workout-mode-screen .wm-rest-clock>span {
-  color: var(--text-dim) !important;
 }
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: repeat(4,minmax(0,1fr));
@@ -4369,15 +3147,6 @@ body {
   background: var(--surface-3) !important;
   color: var(--accent) !important;
   border: 1px solid rgba(198,244,50,.3) !important;
-}
-#workout-mode-screen .wm-card-tools .feature-action {
-  border: 1px solid var(--line) !important;
-  border-radius: 9px !important;
-  background: var(--surface-2) !important;
-  color: var(--text-dim) !important;
-}
-#workout-mode-screen .wm-card-tools .feature-action span {
-  color: var(--accent) !important;
 }
 #workout-mode-screen .details-toggle-btn {
   border: 1px dashed var(--line-strong) !important;
@@ -4446,47 +3215,8 @@ body {
 #workout-mode-screen .wm-top-actions {
   flex-direction: row !important;
 }
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(25px,6.5vw,32px) !important;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr) !important;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 35px minmax(0,1fr) 35px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  width: min(100%,100px) !important;
-  font-size: clamp(24px,6.2vw,32px) !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: clamp(23px,5.8vw,34px) !important;
-}
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: repeat(4,minmax(0,1fr));
-}
-@media (max-width:390px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr) !important;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 31px minmax(0,1fr) 31px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  width: min(100%,82px) !important;
-  font-size: 25px !important;
-}
-#workout-mode-screen .wm-last-session em {
-  display: none !important;
-}
-}
-@media (max-width:340px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr) !important;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 27px minmax(0,1fr) 27px !important;
-}
 }
 @media (prefers-reduced-motion:reduce) {
 #app-screen *, #workout-mode-screen * {
@@ -4501,78 +3231,9 @@ body {
 #workout-mode-screen .wm-track {
   overflow: visible !important;
 }
-#workout-mode-screen .wm-card-overline,
-  #workout-mode-screen .wm-card-live {
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(29px,7vw,35px) !important;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr) !important;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font-size: 17px !important;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 40px minmax(0,1fr) 40px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  width: min(100%,104px) !important;
-  font-size: clamp(27px,6.5vw,35px) !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: clamp(25px,6vw,36px) !important;
-}
 @media (max-height:740px) {
 #workout-mode-screen .wm-top {
   height: 50px !important;
-}
-#workout-mode-screen .wm-exercise-kicker {
-  display: none !important;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: 29px !important;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font-size: 16px !important;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 36px minmax(0,1fr) 36px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: 27px !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: 27px !important;
-}
-}
-@media (max-height:620px) {
-#workout-mode-screen .wm-last-session,
-  #workout-mode-screen .wm-history-empty {
-  display: none !important;
-}
-#workout-mode-screen .wm-set-tracker .set-reset {
-  display: none !important;
-}
-}
-@media (max-width:390px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr) !important;
-}
-}
-@media (max-width:340px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr) !important;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font-size: 14px !important;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 29px minmax(0,1fr) 29px !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: 22px !important;
 }
 }
 #app-screen table {
@@ -4586,9 +3247,6 @@ body {
 }
 #app-screen td {
   border-color: var(--line) !important;
-}
-#app-screen .muted {
-  color: var(--text-dim) !important;
 }
 #app-screen .accent {
   color: var(--accent) !important;
@@ -4691,10 +3349,6 @@ body {
   border-color: color-mix(in srgb, var(--accent) 42%, var(--line)) !important;
   color: var(--accent) !important;
 }
-#app-screen .tf-home-primary-btn,
-#app-screen .tf-home-ghost-btn,
-#app-screen .tf-home-command-btn,
-#app-screen .tf9-home-action,
 #app-screen .trak-v2-actions button,
 #app-screen .feature-action,
 #app-screen .feature-muted,
@@ -4711,18 +3365,6 @@ body {
   line-height: 1.25 !important;
   vertical-align: middle !important;
   text-indent: 0 !important;
-}
-#app-screen .tf-home-primary-btn,
-#app-screen .tf-home-ghost-btn,
-#app-screen .tf-home-command-btn,
-#app-screen .tf9-home-action {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 10px !important;
-  min-width: 0 !important;
-  text-align: left !important;
-  padding-block: 10px !important;
 }
 #app-screen button svg,
 #workout-mode-screen button svg,
@@ -4753,40 +3395,6 @@ body {
   height: 40px !important;
   min-height: 40px !important;
   flex-basis: 40px !important;
-}
-#app-screen .tf-home-primary-btn,
-  #app-screen .tf-home-ghost-btn,
-  #app-screen .tf-home-command-btn,
-  #app-screen .tf9-home-action {
-  min-height: 44px !important;
-  padding-inline: 12px !important;
-  font-size: 12px !important;
-}
-.trak-v2-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 8px;
-  margin: 10px 0;
-}
-.trak-v2-stat {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 11px;
-}
-.trak-v2-stat small {
-  display: block;
-  color: var(--text-dim);
-  font-size: 11px;
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: .4px;
-}
-.trak-v2-stat strong {
-  display: block;
-  color: var(--accent);
-  font: 700 19px 'IBM Plex Mono',monospace;
-  margin-top: 4px;
 }
 .trak-v2-card {
   background: var(--surface-2);
@@ -4862,13 +3470,6 @@ body {
   font-weight: 700;
   color: var(--text-dim);
 }
-.trak-v2-chart {
-  margin-top: 10px;
-  padding: 8px;
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
 @media(max-width:380px) {
 .trak-v2-form-grid {
   grid-template-columns: 1fr;
@@ -4914,18 +3515,8 @@ body {
 .trak-v2-exercise-body li {
   margin: 4px 0;
 }
-#trak-advanced-modules {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
-}
 .trak-extra-card {
   margin-bottom: 0 !important;
-}
-.tf3-panel {
-  margin: 12px 0 !important;
-  padding: 16px !important;
-  overflow: hidden;
 }
 .tf3-heading-row {
   display: flex;
@@ -4954,12 +3545,10 @@ body {
   color: var(--text-dim);
   font: 700 11px 'IBM Plex Mono',monospace;
 }
-.tf3-muted,.tf3-footnote {
+.tf3-footnote {
   font-size: 11px;
   line-height: 1.55;
   color: var(--text-dim);
-}
-.tf3-footnote {
   margin-top: 9px;
   padding-top: 9px;
   border-top: 1px solid var(--line);
@@ -4982,9 +3571,6 @@ body {
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 7px;
   margin: 11px 0;
-}
-.tf3-kpi-grid-three {
-  grid-template-columns: repeat(3,minmax(0,1fr));
 }
 .tf3-kpi {
   min-width: 0;
@@ -5186,14 +3772,8 @@ body {
   font-size: 11px;
 }
 @media(max-width:390px) {
-.tf3-panel {
-  padding: 13px !important;
-}
 .tf3-kpi-grid {
   grid-template-columns: repeat(2,minmax(0,1fr));
-}
-.tf3-kpi-grid-three {
-  grid-template-columns: repeat(3,minmax(0,1fr));
 }
 .tf3-kpi strong {
   font-size: 16px;
@@ -5219,7 +3799,7 @@ body {
   color: var(--text);
   color-scheme: inherit;
 }
-#main .trak-v2-input,#main .tf3-override,#main .coach-pref,#main .set-cell-input,#main .ex-note-input,#main .settings-card input:not([type="checkbox"]),#workout-mode-screen .set-cell-input,#workout-mode-screen .ex-note-input {
+#main .trak-v2-input,#main .tf3-override,#main .set-cell-input,#main .ex-note-input,#main .settings-card input:not([type="checkbox"]),#workout-mode-screen .set-cell-input,#workout-mode-screen .ex-note-input {
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
@@ -5308,569 +3888,8 @@ body {
 #workout-mode-screen .set-details-close {
   font-size: 11px;
 }
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 48px minmax(0,1fr) 48px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  width: 100%;
-  font-size: clamp(38px,5vw,48px);
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: clamp(27px,3vw,34px);
-}
-#workout-mode-screen .wm-rest-note {
-  font-size: 11px;
-  line-height: 1.35;
-}
-.tf-home-command-grid {
-  display: grid;
-  margin: 0 0 2px;
-}
-.tf-home-command-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-width: 0;
-  border: 1px solid var(--line-strong);
-  background: linear-gradient(145deg,var(--accent-soft),transparent 62%),var(--surface);
-  box-shadow: var(--card-shadow);
-  color: var(--text);
-}
-.tf-home-command-card:after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 130px;
-  height: 130px;
-  right: -55px;
-  top: -65px;
-  border-radius: 50%;
-  background: radial-gradient(circle,var(--accent-dim),transparent 68%);
-  pointer-events: none;
-}
-.tf-home-command-card.coach {
-  background: linear-gradient(145deg,var(--sky-dim),transparent 68%),var(--surface);
-}
-.tf-home-command-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 11px;
-}
-.tf-home-command-kicker {
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-  color: var(--accent);
-}
-.tf-home-command-card.coach .tf-home-command-kicker {
-  color: var(--sky);
-}
-.tf-home-command-chip {
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: var(--surface-2);
-  font: 700 11px 'IBM Plex Mono',monospace;
-  color: var(--text-dim);
-  white-space: nowrap;
-}
-.tf-home-command-card h3 {
-  margin: 0 0 5px;
-  color: var(--text);
-  font: 800 22px/1.05 'Barlow Condensed',sans-serif;
-  letter-spacing: .25px;
-}
-.tf-home-command-card p {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-.tf-home-command-meta {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-  color: var(--text-dim);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf-home-command-meta b {
-  color: var(--text);
-}
-.tf-home-command-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--text);
-  font: 750 11px 'Inter',sans-serif;
-  cursor: pointer;
-}
-.tf-home-command-card.primary .tf-home-command-btn {
-  background: var(--accent-grad);
-  color: var(--btn-text);
-  border-color: transparent;
-  box-shadow: var(--accent-glow);
-}
-.tf-home-command-card.coach .tf-home-command-btn {
-  border-color: color-mix(in srgb,var(--sky) 35%,var(--line));
-}
-.tf-home-command-btn span:last-child {
-  font-size: 15px;
-}
-.tf4-coach-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  background: radial-gradient(360px circle at 100% 0%,rgba(198,244,50,.14),transparent 66%),linear-gradient(145deg,var(--surface),var(--bg-elev));
-  box-shadow: var(--card-shadow);
-}
-.tf4-coach-orbit {
-  position: absolute;
-  z-index: -1;
-  width: 230px;
-  height: 230px;
-  right: -105px;
-  top: -137px;
-  border: 1px solid rgba(198,244,50,.16);
-  border-radius: 50%;
-  box-shadow: 0 0 0 18px rgba(198,244,50,.025),0 0 0 38px rgba(198,244,50,.018);
-}
-.tf4-coach-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf4-coach-brand b {
-  color: var(--accent);
-}
-.tf4-coach-brand i {
-  font-style: normal;
-  opacity: .72;
-}
-.tf4-coach-brand-mark {
-  width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--accent-grad);
-  color: var(--btn-text);
-  font-size: 13px;
-  box-shadow: var(--accent-glow);
-}
-.tf4-coach-hero-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.tf4-coach-eyebrow,.tf4-section-head>div>small {
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-  color: var(--accent);
-}
-.tf4-coach-hero h3 {
-  margin: 6px 0 0;
-  font: 800 clamp(29px,6vw,38px)/.98 'Barlow Condensed',sans-serif;
-  color: var(--text);
-  letter-spacing: .15px;
-}
-.tf4-coach-hero h3 em {
-  font-style: normal;
-  color: var(--accent);
-}
-.tf4-coach-status {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 9px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: var(--surface-2);
-  color: var(--text-dim);
-  font: 750 11px 'Inter',sans-serif;
-}
-.tf4-coach-status i {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 9px var(--accent);
-}
-.tf4-coach-status.amber i {
-  background: var(--amber);
-  box-shadow: 0 0 9px var(--amber);
-}
-.tf4-coach-status.blue i {
-  background: var(--sky);
-  box-shadow: 0 0 9px var(--sky);
-}
-.tf4-coach-intro {
-  max-width: 610px;
-  margin: 11px 0 15px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.55;
-}
-.tf4-coach-kpis {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 7px;
-}
-.tf4-coach-kpis>div {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: rgba(0,0,0,.15);
-}
-.tf4-coach-kpis small {
-  display: block;
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-  line-height: 1.3;
-}
-.tf4-coach-kpis strong {
-  display: block;
-  margin-top: 5px;
-  color: var(--accent);
-  font: 700 19px 'IBM Plex Mono',monospace;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tf4-coach-kpis span {
-  display: block;
-  margin-top: 2px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.3;
-}
-.tf4-coach-section {
-  margin-top: 15px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.tf4-section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.tf4-section-head h4 {
-  margin: 3px 0 0;
-  color: var(--text);
-  font: 800 22px/1 'Barlow Condensed',sans-serif;
-  letter-spacing: .25px;
-}
-.tf4-count-pill,.tf4-muted-count {
-  flex: none;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: var(--surface-2);
-  color: var(--text-dim);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf4-featured-insight {
-  padding: 14px;
-  border: 1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
-  border-radius: 14px;
-  background: linear-gradient(135deg,var(--accent-soft),transparent 72%),var(--surface-2);
-}
-.tf4-featured-insight.amber {
-  border-color: color-mix(in srgb,var(--amber) 35%,var(--line));
-  background: linear-gradient(135deg,var(--amber-dim),transparent 72%),var(--surface-2);
-}
-.tf4-featured-insight.blue {
-  border-color: color-mix(in srgb,var(--sky) 35%,var(--line));
-  background: linear-gradient(135deg,var(--sky-dim),transparent 72%),var(--surface-2);
-}
-.tf4-featured-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.tf4-insight-icon {
-  width: 32px;
-  height: 32px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--surface-3);
-  color: var(--text);
-  font-size: 17px;
-  font-weight: 800;
-}
-.tf4-insight-icon.blue {
-  background: var(--sky-dim);
-  color: var(--sky);
-}
-.tf4-insight-icon.amber {
-  background: var(--amber-dim);
-  color: var(--amber);
-}
-.tf4-insight-icon.green {
-  background: var(--accent-dim);
-  color: var(--accent);
-}
-.tf4-insight-icon.violet {
-  background: rgba(167,139,250,.14);
-  color: #a78bfa;
-}
-.tf4-featured-top>div {
-  min-width: 0;
-}
-.tf4-featured-top small {
-  display: block;
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf4-featured-top h5 {
-  margin: 3px 0 0;
-  color: var(--text);
-  font: 800 16px/1.15 'Inter',sans-serif;
-  overflow-wrap: anywhere;
-}
-.tf4-featured-insight>p {
-  margin: 11px 0;
-  color: var(--text);
-  font-size: 11px;
-  line-height: 1.55;
-}
-.tf4-coach-action {
-  display: grid;
-  gap: 4px;
-  padding: 10px 11px;
-  border-left: 2px solid var(--accent);
-  border-radius: 0 9px 9px 0;
-  background: var(--accent-soft);
-}
-.tf4-coach-action small {
-  color: var(--accent);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf4-coach-action span {
-  color: var(--text);
-  font-size: 11px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-.tf4-insight-evidence {
-  display: grid;
-  gap: 8px;
-  margin-top: 10px;
-}
-.tf4-insight-evidence span {
-  min-width: 0;
-  display: grid;
-  gap: 3px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-.tf4-insight-evidence b {
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .5px;
-  color: var(--text-dim);
-  text-transform: uppercase;
-}
-.tf4-insight-stack {
-  display: grid;
-  gap: 7px;
-}
-.tf4-insight {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-.tf4-insight>summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px;
-  cursor: pointer;
-}
-.tf4-insight>summary::-webkit-details-marker {
-  display: none;
-}
-.tf4-insight-heading {
-  display: grid;
-  gap: 3px;
-  flex: 1;
-  min-width: 0;
-}
-.tf4-insight-heading small {
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf4-insight-heading b {
-  color: var(--text);
-  font-size: 11px;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-.tf4-insight-chevron {
-  color: var(--text-dim);
-  font-size: 17px;
-  transition: transform .18s ease;
-}
-.tf4-insight[open] .tf4-insight-chevron {
-  transform: rotate(180deg);
-}
-.tf4-insight-content {
-  padding: 0 11px 11px 51px;
-}
-.tf4-insight-content>p {
-  margin: 0 0 8px;
-  color: var(--text);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.tf4-insight-content .tf4-coach-action {
-  margin-top: 8px;
-}
-.tf4-insight-content .tf4-insight-evidence {
-  margin-top: 8px;
-}
-.tf4-readiness-grid {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 7px;
-}
-.tf4-readiness-grid>div {
-  min-width: 0;
-  padding: 10px 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-2);
-}
-.tf4-readiness-grid small {
-  display: block;
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf4-readiness-grid b {
-  display: block;
-  margin-top: 4px;
-  color: var(--accent);
-  font: 700 15px 'IBM Plex Mono',monospace;
-  overflow-wrap: anywhere;
-}
-.tf4-coach-context-note {
-  margin-top: 10px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.tf4-readiness-link {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  min-height: 38px;
-  margin-top: 10px;
-  padding: 0 11px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface-2);
-  color: var(--text);
-  font: 750 11px 'Inter',sans-serif;
-  cursor: pointer;
-}
-.tf4-readiness-link span {
-  color: var(--accent);
-  font-size: 14px;
-}
-.tf4-empty {
-  padding: 14px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 11px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.tf4-methodology {
-  margin-top: 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  overflow: hidden;
-}
-.tf4-methodology>summary {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px;
-  cursor: pointer;
-  color: var(--text);
-  font-size: 11px;
-  font-weight: 800;
-}
-.tf4-methodology>summary small {
-  color: var(--text-dim);
-  font-size: 11px;
-  font-weight: 600;
-}
-.tf4-methodology-body {
-  padding: 0 12px 12px;
-}
-.tf4-methodology-body p {
-  margin: 8px 0;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.55;
-}
-.tf4-methodology-body p b {
-  color: var(--text);
-}
-.tf4-source-links {
-  display: grid;
-  gap: 7px;
-  margin-top: 10px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-}
-.tf4-source-links a {
-  color: var(--sky);
-  font-size: 11px;
-  line-height: 1.4;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.tf4-source-links a:hover {
-  text-decoration: underline;
-}
 html.light-theme #workout-mode-screen .wm-mini-timer {
   background: linear-gradient(90deg,var(--accent-soft),transparent 55%),var(--surface);
-}
-html.light-theme #main .tf-home-command-card,html.light-theme #main .tf4-coach-section,html.light-theme #main .tf4-methodology {
-  color: var(--text);
-}
-html.light-theme #main .tf4-coach-hero {
-  background: radial-gradient(360px circle at 100% 0%,rgba(101,163,13,.10),transparent 66%),linear-gradient(145deg,var(--surface),var(--bg-elev));
 }
 html.light-theme, body.light-theme {
   color-scheme: light !important;
@@ -5913,17 +3932,9 @@ html.light-theme #app-screen>header {
   border-bottom-color: var(--line) !important;
   box-shadow: 0 10px 28px -24px rgba(15,23,42,.25) !important;
 }
-html.light-theme #app-screen .tf-home-hero {
-  background-image: linear-gradient(135deg,rgba(132,204,22,.075),transparent 48%),linear-gradient(135deg,var(--surface),var(--bg-elev)) !important;
-  border-color: var(--line-strong) !important;
-}
-html.light-theme #app-screen .program-list-item:hover,
-html.light-theme #app-screen .tf-home-shortcut:hover {
+html.light-theme #app-screen .program-list-item:hover {
   background: linear-gradient(120deg,rgba(101,163,13,.055),transparent 65%),var(--surface-2) !important;
   border-color: rgba(101,163,13,.30) !important;
-}
-html.light-theme #app-screen .tf-home-stat-featured {
-  border-color: rgba(101,163,13,.28) !important;
 }
 html.light-theme #app-screen .tf-home-shortcut-icon {
   background: var(--accent-dim) !important;
@@ -5947,19 +3958,11 @@ html.light-theme #workout-mode-screen .wm-card {
   border-color: var(--line-strong) !important;
   box-shadow: 0 20px 48px -34px rgba(15,23,42,.24),var(--card-shadow) !important;
 }
-html.light-theme #workout-mode-screen .wm-control-panel,
-html.light-theme #workout-mode-screen .wm-load-display,
-html.light-theme #workout-mode-screen .wm-rest-clock {
-  background: var(--surface-2) !important;
-  border-color: var(--line) !important;
-}
-html.light-theme #workout-mode-screen .wm-load-display>button,
 html.light-theme #workout-mode-screen .timer-btn {
   background: var(--surface) !important;
   color: var(--text) !important;
   border-color: var(--line) !important;
 }
-html.light-theme #workout-mode-screen .wm-card-navigation,
 html.light-theme #workout-mode-screen .wm-progress-container {
   background: rgba(242,244,247,.96) !important;
   border-color: var(--line) !important;
@@ -5971,34 +3974,6 @@ html.light-theme #workout-mode-screen .set-details-panel {
   box-shadow: 0 16px 40px rgba(15,23,42,.18) !important;
 }
 html.light-theme #workout-mode-screen .set-details-toolbar {
-  background: var(--surface) !important;
-}
-html.light-theme #workout-mode-screen .wm-last-session,
-html.light-theme #workout-mode-screen .wm-history-empty {
-  background: var(--surface-2) !important;
-  color: var(--text) !important;
-  border-color: var(--line) !important;
-}
-html.light-theme .tf-home-command-card,
-html.light-theme .tf4-coach-section,
-html.light-theme .tf4-methodology {
-  color: var(--text) !important;
-}
-html.light-theme .tf4-coach-hero {
-  background: radial-gradient(360px circle at 100% 0%,rgba(101,163,13,.10),transparent 66%),linear-gradient(145deg,var(--surface),var(--bg-elev)) !important;
-}
-html.light-theme .tf4-coach-kpis>div {
-  background: rgba(15,23,42,.025) !important;
-}
-html.light-theme .tf4-featured-insight,
-html.light-theme .tf4-insight,
-html.light-theme .tf4-readiness-grid>div {
-  background-color: var(--surface-2) !important;
-}
-html.light-theme .tf4-coach-action {
-  background: var(--accent-soft) !important;
-}
-html.light-theme .tf4-methodology {
   background: var(--surface) !important;
 }
 html.light-theme[data-accent="ember"], body.light-theme[data-accent="ember"] {
@@ -6019,91 +3994,16 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
   --accent-glow: 0 8px 20px -6px rgba(13,148,136,.22) !important;
   --status-ok: #0d9488 !important;
 }
-#main .trak-v2-input,#main .coach-pref,#main .tf3-override,#main .ex-note-input,#main .set-cell-input,#workout-mode-screen .ex-note-input,#workout-mode-screen .set-cell-input {
+#main .trak-v2-input,#main .tf3-override,#main .ex-note-input,#main .set-cell-input,#workout-mode-screen .ex-note-input,#workout-mode-screen .set-cell-input {
   letter-spacing: normal;
   overflow-wrap: normal;
   word-break: normal;
 }
-#main .trak-v2-input,#main .coach-pref,#main .tf3-override {
+#main .trak-v2-input,#main .tf3-override {
   min-height: 39px;
   padding: 10px 12px;
   font-size: 13px;
   line-height: 1.35;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 48px minmax(0,1fr) 48px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  width: min(100%,132px) !important;
-  font-size: clamp(34px,10vw,48px) !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: clamp(24px,7vw,31px) !important;
-}
-@media(max-width:390px) {
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 40px minmax(0,1fr) 40px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(34px,10vw,40px) !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: clamp(24px,7vw,27px) !important;
-}
-}
-.tf-home-command-grid {
-  grid-template-columns: 1fr;
-  gap: 9px;
-}
-.tf-home-command-card {
-  padding: 14px;
-  border-radius: 16px;
-}
-.tf-home-command-card p {
-  min-height: 0;
-}
-.tf-home-command-btn {
-  min-height: 37px;
-  margin-top: 10px;
-}
-.tf4-coach-hero {
-  padding: 16px 14px 14px;
-  border-radius: 18px;
-}
-.tf4-coach-hero-row {
-  flex-direction: column;
-  gap: 9px;
-  margin-top: 14px;
-}
-.tf4-coach-hero h3 {
-  font-size: 31px;
-}
-.tf4-coach-status {
-  max-width: none;
-}
-.tf4-coach-kpis {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-}
-.tf4-coach-kpis>div {
-  padding: 10px;
-}
-.tf4-coach-section {
-  padding: 12px;
-  border-radius: 14px;
-}
-.tf4-insight-evidence {
-  grid-template-columns: 1fr;
-}
-.tf4-insight-content {
-  padding-left: 11px;
-}
-.tf4-readiness-grid {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-}
-.tf4-methodology>summary {
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 4px;
 }
 @media(max-width:390px) {
 .set-details-toolbar-copy span {
@@ -6114,20 +4014,6 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
   padding: 0 8px;
   font-size: 11px;
 }
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 36px minmax(0,1fr) 36px;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: 34px;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: 26px;
-}
-}
-@media(max-width:350px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: 1fr !important;
-}
 }
 :root {
   --tf9-radius-xl: 24px;
@@ -6136,18 +4022,6 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
   --tf9-space: clamp(12px,2vw,20px);
 }
 #main {
-  min-width: 0;
-}
-#main .tf-home-dashboard {
-  gap: clamp(13px,2vw,20px);
-}
-#main .tf-home-hero {
-  isolation: isolate;
-}
-#main .tf-home-section-heading h3 {
-  letter-spacing: .15px;
-}
-#main .tf-home-stat,#main .tf-home-weekly,#main .tf-home-shortcut,#main .tf-home-command-card,#main .tf4-coach-section,#main .tf4-methodology {
   min-width: 0;
 }
 #main input:not([type="checkbox"]):not([type="radio"]),
@@ -6261,32 +4135,9 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
   flex: 0 0 auto !important;
   align-self: flex-start !important;
 }
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(24px,6.3vw,31px) !important;
-}
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr) !important;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font-size: clamp(13px,3.7vw,17px) !important;
-}
-#workout-mode-screen .wm-load-display {
-  flex: 0 0 auto !important;
-  grid-template-columns: 36px minmax(0,1fr) 36px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  width: min(100%,112px) !important;
-  font-size: clamp(28px,8vw,40px) !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: clamp(25px,6.8vw,35px) !important;
-}
 #workout-mode-screen .wm-rest-panel .timer-row {
   flex: 0 0 auto !important;
   grid-template-columns: repeat(4,minmax(0,1fr)) !important;
-}
-#workout-mode-screen .wm-card-tools .feature-row {
-  min-width: 0 !important;
 }
 #workout-mode-screen .details-toggle-btn {
   white-space: nowrap !important;
@@ -6335,20 +4186,6 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
 #workout-mode-screen .wm-end-btn {
   padding-inline: 6px !important;
 }
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 32px minmax(0,1fr) 32px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(25px,7.4vw,34px) !important;
-}
-}
-@media(max-width:340px) {
-#workout-mode-screen .wm-controls-grid {
-  grid-template-columns: minmax(0,1fr) !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: 28px !important;
-}
 }
 @media(max-height:700px) and (min-width:341px) {
 #workout-mode-screen .wm-top {
@@ -6361,537 +4198,8 @@ html.light-theme[data-accent="glacier"], body.light-theme[data-accent="glacier"]
   padding-block: 7px !important;
 }
 }
-.tf9-home-pulse {
-  grid-column: 1/-1;
-  display: grid;
-  gap: 12px;
-  min-width: 0;
-  padding: clamp(14px,2.3vw,20px);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: linear-gradient(140deg,var(--accent-soft),transparent 38%),var(--surface);
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
-}
-.tf9-home-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.tf9-home-head h3 {
-  margin: 4px 0 0;
-  color: var(--text);
-  font: 800 clamp(23px,3vw,29px)/1 'Barlow Condensed',sans-serif;
-  letter-spacing: .25px;
-}
-.tf9-home-kicker {
-  color: var(--accent);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf9-live-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-  padding: 6px 9px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: var(--surface-2);
-  color: var(--text-dim);
-  font: 750 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf9-live-tag i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 9px var(--accent);
-}
-.tf9-home-grid {
-  display: grid;
-  gap: 10px;
-}
-.tf9-home-card {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--bg-elev);
-}
-.tf9-home-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 11px;
-}
-.tf9-home-card-head b {
-  color: var(--text);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf9-home-card-head span {
-  color: var(--text-dim);
-  font-size: 11px;
-}
-.tf9-home-metrics {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 7px;
-}
-.tf9-home-metric {
-  min-width: 0;
-  padding: 10px 9px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--surface);
-}
-.tf9-home-metric strong {
-  display: block;
-  color: var(--accent);
-  font: 700 clamp(17px,2.6vw,23px) 'IBM Plex Mono',monospace;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tf9-home-metric small {
-  display: block;
-  margin-top: 4px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.3;
-}
-.tf9-home-bars {
-  display: grid;
-  grid-template-columns: repeat(7,minmax(0,1fr));
-  align-items: end;
-  gap: 7px;
-  height: 58px;
-  margin-top: 13px;
-  padding: 0 3px;
-}
-.tf9-home-bar-day {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-}
-.tf9-home-bar {
-  display: block;
-  width: min(100%,18px);
-  height: var(--bar-height);
-  min-height: 4px;
-  border-radius: 99px 99px 4px 4px;
-  background: var(--surface-3);
-}
-.tf9-home-bar-day.is-active .tf9-home-bar {
-  background: linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 44%,var(--surface-3)));
-  box-shadow: 0 0 12px var(--accent-dim);
-}
-.tf9-home-bar-day.is-today .tf9-home-bar {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
-}
-.tf9-home-bar-day small {
-  color: var(--text-dim);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf9-home-last {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.tf9-home-last-date {
-  color: var(--accent);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf9-home-last h4 {
-  margin: 0;
-  color: var(--text);
-  font: 800 21px/1.02 'Barlow Condensed',sans-serif;
-  overflow-wrap: anywhere;
-}
-.tf9-home-last p {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.45;
-}
-.tf9-home-last-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-}
-.tf9-home-last-stats span {
-  padding: 5px 7px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text-dim);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf9-home-action {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  min-height: 35px;
-  margin-top: 5px;
-  padding: 0 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 9px;
-  background: var(--surface-2);
-  color: var(--text);
-  font: 750 11px 'Inter',sans-serif;
-  cursor: pointer;
-}
-.tf9-home-action span:last-child {
-  color: var(--accent);
-  font-size: 13px;
-}
-.tf9-home-note {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.45;
-}
-.tf9-home-note b {
-  color: var(--text);
-}
-.tf9-coach-overview {
-  display: grid;
-  gap: 12px;
-  margin: 14px 0;
-}
-.tf9-coach-profile {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 13px 14px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: linear-gradient(100deg,var(--accent-soft),transparent 55%),var(--surface);
-}
-.tf9-coach-profile-copy {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-.tf9-coach-profile-copy small {
-  color: var(--accent);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf9-coach-profile-copy b {
-  color: var(--text);
-  font: 800 18px 'Barlow Condensed',sans-serif;
-}
-.tf9-coach-profile-copy span {
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.4;
-}
-.tf9-coach-prefs {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-.tf9-coach-prefs label {
-  display: grid;
-  gap: 4px;
-  color: var(--text-dim);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf9-coach-prefs select {
-  min-width: 112px;
-  padding: 7px 25px 7px 9px;
-  border: 1px solid var(--line-strong);
-  border-radius: 9px;
-  background: var(--surface-2);
-  color: var(--text);
-  font: 650 11px 'Inter',sans-serif;
-}
-.tf9-coach-grid {
-  display: grid;
-  gap: 10px;
-}
-.tf9-coach-card {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.tf9-coach-card-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 11px;
-}
-.tf9-coach-card-head>div {
-  min-width: 0;
-}
-.tf9-coach-card-head small {
-  display: block;
-  color: var(--accent);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  letter-spacing: .4px;
-}
-.tf9-coach-card-head h4 {
-  margin: 4px 0 0;
-  color: var(--text);
-  font: 800 21px/1 'Barlow Condensed',sans-serif;
-}
-.tf9-coach-badge {
-  flex: none;
-  padding: 5px 7px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: var(--surface-2);
-  color: var(--text-dim);
-  font: 750 11px 'IBM Plex Mono',monospace;
-}
-.tf9-bars-list {
-  display: grid;
-  gap: 9px;
-}
-.tf9-bar-row {
-  display: grid;
-  grid-template-columns: minmax(64px,.75fr) minmax(60px,1fr) 31px;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-}
-.tf9-bar-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-dim);
-  font-size: 11px;
-}
-.tf9-bar-track {
-  height: 7px;
-  overflow: hidden;
-  border-radius: 99px;
-  background: var(--surface-3);
-}
-.tf9-bar-fill {
-  display: block;
-  height: 100%;
-  width: var(--bar);
-  border-radius: 99px;
-  background: linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 54%,var(--sky)));
-}
-.tf9-bar-value {
-  text-align: right;
-  color: var(--text);
-  font: 700 11px 'IBM Plex Mono',monospace;
-}
-.tf9-coach-empty {
-  padding: 13px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 11px;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.tf9-coach-foot {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.tf9-performance-list {
-  display: grid;
-  gap: 7px;
-}
-.tf9-performance-row {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-2);
-}
-.tf9-performance-row>div:first-child {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-.tf9-performance-row b {
-  color: var(--text);
-  font-size: 11px;
-  overflow-wrap: anywhere;
-}
-.tf9-performance-row small {
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.4;
-}
-.tf9-performance-delta {
-  padding: 5px 7px;
-  border-radius: 8px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  font: 800 11px 'IBM Plex Mono',monospace;
-  white-space: nowrap;
-}
-.tf9-performance-delta.down {
-  background: var(--amber-dim);
-  color: var(--amber);
-}
-.tf9-coach-method {
-  margin-top: 10px;
-  padding: 12px 13px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: linear-gradient(120deg,var(--sky-dim),transparent 55%),var(--surface-2);
-}
-.tf9-coach-method b {
-  display: block;
-  color: var(--text);
-  font: 800 13px 'Barlow Condensed',sans-serif;
-}
-.tf9-coach-method p {
-  margin: 5px 0 0;
-  color: var(--text-dim);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.tf9-coach-links {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-.tf9-coach-links a {
-  color: var(--sky);
-  font-size: 11px;
-  text-decoration: none;
-}
-.tf9-coach-links a:hover {
-  text-decoration: underline;
-}
-.tf9-coach-shortcuts {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-.tf9-coach-shortcuts button {
-  min-height: 33px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface-2);
-  color: var(--text);
-  font: 750 11px 'Inter',sans-serif;
-  cursor: pointer;
-}
-.tf9-coach-shortcuts button:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.tf9-home-grid,.tf9-coach-grid {
-  grid-template-columns: 1fr;
-}
-.tf9-home-card {
-  padding: 12px;
-}
-.tf9-home-last {
-  min-height: 0;
-}
-.tf9-coach-profile {
-  align-items: flex-start;
-}
-.tf9-coach-prefs {
-  width: 100%;
-}
-.tf9-coach-prefs label {
-  flex: 1;
-  min-width: 0;
-}
-.tf9-coach-prefs select {
-  width: 100% !important;
-  max-width: none;
-}
-.tf9-coach-card {
-  padding: 13px;
-}
-html.light-theme .tf9-home-pulse,html.light-theme .tf9-coach-card,html.light-theme .tf9-coach-profile {
-  box-shadow: 0 12px 28px -23px rgba(15,23,42,.26);
-}
-html.light-theme .tf9-home-card {
-  background: var(--surface-2);
-}
-html.light-theme .tf9-home-metric,html.light-theme .tf9-performance-row {
-  background: var(--surface);
-}
 html.light-theme #workout-mode-screen .wm-wake-btn.is-active {
   background: var(--accent-dim) !important;
-}
-#workout-mode-screen .wm-card-overline {
-  letter-spacing: .8px !important;
-}
-#workout-mode-screen .wm-exercise-kicker {
-  letter-spacing: .8px !important;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(28px,7.4vw,35px) !important;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font-size: clamp(15px,4.2vw,19px) !important;
-}
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 40px minmax(0,1fr) 40px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(32px,8.5vw,43px) !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: clamp(28px,7vw,39px) !important;
-}
-@media(max-width:390px) {
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 36px minmax(0,1fr) 36px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(29px,8vw,38px) !important;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font-size: 15px !important;
-}
-}
-@media(max-height:700px) and (min-width:341px) {
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: 28px !important;
-}
-}
-.tf9-highlight {
-  outline: 2px solid var(--accent) !important;
-  outline-offset: 3px !important;
-  transition: outline-color .2s ease;
 }
 .set-details-close {
   display: inline-flex !important;
@@ -6901,9 +4209,7 @@ html.light-theme #workout-mode-screen .wm-wake-btn.is-active {
   white-space: nowrap !important;
 }
 #main .trak-v2-form-grid,
-#main .feature-row,
-#main .coach-preferences,
-#main .tf9-coach-prefs {
+#main .feature-row {
   min-width: 0;
 }
 #main .trak-v2-form-grid {
@@ -7405,199 +4711,6 @@ html.light-theme #workout-summary-screen {
   min-height: 28px !important;
   font-size: 11px !important;
 }
-#workout-mode-screen .wm-card-overline {
-  flex: 0 0 auto !important;
-  margin: 0 !important;
-  font-size: 11px !important;
-  line-height: 1.2 !important;
-}
-#workout-mode-screen .wm-exercise-heading {
-  flex: 0 0 auto !important;
-  align-items: center !important;
-  gap: 8px !important;
-  padding-bottom: 8px !important;
-}
-#workout-mode-screen .wm-exercise-kicker {
-  margin: 0 0 3px !important;
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(27px, 7.2vw, 34px) !important;
-  line-height: 1 !important;
-}
-#workout-mode-screen .wm-exercise-meta {
-  gap: 12px !important;
-  margin-top: 6px !important;
-}
-#workout-mode-screen .wm-exercise-meta small {
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-exercise-meta b {
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-demo-btn {
-  min-height: 36px !important;
-  padding: 6px 8px !important;
-  font-size: 11px !important;
-  white-space: nowrap !important;
-}
-#workout-mode-screen .wm-last-session,
-  #workout-mode-screen .wm-history-empty {
-  flex: 0 0 auto !important;
-  min-height: 40px !important;
-  margin: 0 !important;
-  padding: 6px 9px !important;
-  gap: 7px !important;
-}
-#workout-mode-screen .wm-last-icon {
-  width: 25px !important;
-  height: 25px !important;
-}
-#workout-mode-screen .wm-last-session small {
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-last-session b {
-  font-size: 11px !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-}
-#workout-mode-screen .wm-last-session em {
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-controls-grid {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  grid-template-rows: auto auto !important;
-  flex: 0 0 auto !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  gap: 7px !important;
-  margin: 2px 0 0 !important;
-}
-#workout-mode-screen .wm-control-panel {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  width: 100% !important;
-  padding: 10px 11px !important;
-  overflow: visible !important;
-  border-radius: 13px !important;
-}
-#workout-mode-screen .wm-panel-heading {
-  flex: 0 0 auto !important;
-  margin: 0 0 7px !important;
-  gap: 8px !important;
-}
-#workout-mode-screen .wm-panel-heading>div {
-  min-width: 0 !important;
-  gap: 2px !important;
-}
-#workout-mode-screen .wm-panel-heading>div>span {
-  font-size: 11px !important;
-  letter-spacing: .4px !important;
-}
-#workout-mode-screen .wm-panel-heading strong {
-  font-size: clamp(17px, 4.8vw, 21px) !important;
-  line-height: 1.05 !important;
-}
-#workout-mode-screen .wm-unit-pill,
-  #workout-mode-screen .wm-live-pill {
-  padding: 4px 7px !important;
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-load-display {
-  display: grid !important;
-  grid-template-columns: 48px minmax(0, 1fr) 48px !important;
-  align-items: center !important;
-  gap: 8px !important;
-  width: 100% !important;
-  min-height: 76px !important;
-  padding: 8px 10px !important;
-  border-radius: 12px !important;
-}
-#workout-mode-screen .wm-load-display>button {
-  width: 48px !important;
-  height: 50px !important;
-  font-size: 27px !important;
-  border-radius: 10px !important;
-}
-#workout-mode-screen .wm-load-value {
-  display: flex !important;
-  align-items: baseline !important;
-  justify-content: center !important;
-  gap: 5px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  overflow: visible !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  display: block !important;
-  flex: 0 1 155px !important;
-  width: min(100%, 155px) !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  font-size: clamp(38px, 10.5vw, 48px) !important;
-  line-height: 1 !important;
-  letter-spacing: -1.8px !important;
-  text-align: center !important;
-  overflow: visible !important;
-}
-#workout-mode-screen .wm-load-value>span {
-  flex: 0 0 auto !important;
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-load-hint {
-  display: none !important;
-}
-#workout-mode-screen .wm-set-tracker {
-  display: flex !important;
-  flex: 0 0 auto !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  min-height: 0 !important;
-  margin: 8px 0 0 !important;
-  padding: 8px 0 0 !important;
-}
-#workout-mode-screen .wm-set-tracker-head {
-  margin: 0 0 7px !important;
-  gap: 8px !important;
-}
-#workout-mode-screen .wm-set-tracker-head>div:first-child>span {
-  font-size: 11px !important;
-}
-#workout-mode-screen .wm-set-tracker-head strong {
-  font-size: 12px !important;
-}
-#workout-mode-screen .wm-set-tracker .dots {
-  gap: 5px !important;
-}
-#workout-mode-screen .wm-set-tracker .set-dot {
-  width: 9px !important;
-  height: 9px !important;
-}
-#workout-mode-screen .wm-set-tracker .set-btn {
-  flex: 0 0 auto !important;
-  width: 100% !important;
-  min-height: 50px !important;
-  max-height: none !important;
-  margin: 0 !important;
-  border-radius: 10px !important;
-  font-size: 12px !important;
-}
-#workout-mode-screen .wm-set-tracker .set-reset {
-  flex: 0 0 auto !important;
-  min-height: 25px !important;
-  height: 25px !important;
-  margin: 4px 0 0 !important;
-  font-size: 11px !important;
-}
 #workout-mode-screen .wm-rest-panel {
   display: grid !important;
   grid-template-columns: minmax(88px, .72fr) minmax(0, 1.28fr) !important;
@@ -7606,43 +4719,6 @@ html.light-theme #workout-summary-screen {
   gap: 5px 9px !important;
   min-height: 0 !important;
   padding: 9px 11px !important;
-}
-#workout-mode-screen .wm-rest-panel .wm-panel-heading {
-  grid-column: 1 / -1 !important;
-  margin: 0 !important;
-}
-#workout-mode-screen .wm-rest-clock {
-  grid-column: 1 !important;
-  grid-row: 2 !important;
-  display: flex !important;
-  flex: 0 0 auto !important;
-  flex-direction: row !important;
-  align-items: baseline !important;
-  justify-content: flex-start !important;
-  gap: 7px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 36px !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  flex: 0 0 auto !important;
-  font-size: clamp(23px, 6.5vw, 29px) !important;
-  line-height: 1 !important;
-  letter-spacing: -1px !important;
-  white-space: nowrap !important;
-}
-#workout-mode-screen .wm-rest-clock>span {
-  margin: 0 !important;
-  font-size: 11px !important;
-  line-height: 1.2 !important;
-  letter-spacing: .3px !important;
-  white-space: normal !important;
 }
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-column: 2 !important;
@@ -7667,38 +4743,6 @@ html.light-theme #workout-summary-screen {
 #workout-mode-screen .wm-rest-panel .timer-btn.start {
   font-size: 11px !important;
 }
-#workout-mode-screen .wm-rest-note {
-  display: none !important;
-}
-#workout-mode-screen .wm-card-tools {
-  display: flex !important;
-  flex: 0 0 auto !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: stretch !important;
-  gap: 7px !important;
-  margin: 2px 0 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-}
-#workout-mode-screen .wm-tools-label {
-  display: none !important;
-}
-#workout-mode-screen .wm-card-tools .feature-row {
-  display: flex !important;
-  flex: 1 1 auto !important;
-  width: 100% !important;
-  gap: 7px !important;
-  margin: 0 !important;
-}
-#workout-mode-screen .wm-card-tools .feature-action {
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
-  min-height: 38px !important;
-  padding: 6px 8px !important;
-  font-size: 11px !important;
-  white-space: normal !important;
-}
 #workout-mode-screen .details-toggle-btn {
   flex: 0 0 auto !important;
   min-height: 38px !important;
@@ -7709,16 +4753,6 @@ html.light-theme #workout-summary-screen {
 }
 #workout-mode-screen .set-details-panel {
   margin-top: 5px !important;
-}
-#workout-mode-screen .wm-card-navigation {
-  position: relative !important;
-  inset: auto !important;
-  display: flex !important;
-  flex: 0 0 auto !important;
-  justify-content: stretch !important;
-  margin: 3px 0 0 !important;
-  padding: 0 !important;
-  background: none !important;
 }
 #workout-mode-screen .wm-skip-btn {
   display: flex !important;
@@ -7754,26 +4788,9 @@ html.light-theme #workout-summary-screen {
   display: none !important;
 }
 @media (max-width: 380px) {
-#workout-mode-screen .wm-load-display {
-  grid-template-columns: 43px minmax(0,1fr) 43px !important;
-  gap: 6px !important;
-}
-#workout-mode-screen .wm-load-display>button {
-  width: 43px !important;
-  height: 46px !important;
-}
-#workout-mode-screen .wm-load-value .wnum-input {
-  font-size: clamp(34px, 10vw, 42px) !important;
-}
 #workout-mode-screen .wm-rest-panel {
   grid-template-columns: minmax(78px,.68fr) minmax(0,1.32fr) !important;
   gap: 5px 6px !important;
-}
-#workout-mode-screen .wm-rest-clock {
-  gap: 4px !important;
-}
-#workout-mode-screen .wm-rest-clock .timer-display {
-  font-size: 23px !important;
 }
 #workout-mode-screen .wm-rest-panel .timer-row {
   grid-template-columns: 30px minmax(42px,1fr) 27px 30px !important;
@@ -7797,24 +4814,6 @@ html.light-theme #workout-summary-screen {
 #workout-mode-screen .wm-card {
   gap: 5px !important;
   padding: 9px !important;
-}
-#workout-mode-screen .wm-exercise-heading {
-  padding-bottom: 5px !important;
-}
-#workout-mode-screen .wm-controls-grid {
-  gap: 5px !important;
-}
-#workout-mode-screen .wm-control-panel {
-  padding: 8px 9px !important;
-}
-#workout-mode-screen .wm-load-display {
-  min-height: 64px !important;
-}
-#workout-mode-screen .wm-load-display>button {
-  height: 44px !important;
-}
-#workout-mode-screen .wm-set-tracker .set-btn {
-  min-height: 44px !important;
 }
 #workout-mode-screen .wm-rest-panel {
   padding: 7px 9px !important;
@@ -7862,37 +4861,12 @@ to {
   min-height: calc(100dvh - 118px) !important;
 }
 @media (max-height:760px) {
-#workout-mode-screen .wm-last-session,
-  #workout-mode-screen .wm-history-empty {
-  display: none !important;
-}
 #workout-mode-screen .wm-card {
   gap: 5px !important;
   padding: 10px !important;
 }
-#workout-mode-screen .wm-exercise-heading {
-  padding-bottom: 5px !important;
-}
-#workout-mode-screen .wm-controls-grid {
-  gap: 5px !important;
-}
-#workout-mode-screen .wm-control-panel {
-  padding: 8px 9px !important;
-}
-#workout-mode-screen .wm-load-display {
-  min-height: 66px !important;
-}
-#workout-mode-screen .wm-load-display>button {
-  height: 44px !important;
-}
-#workout-mode-screen .wm-set-tracker .set-btn {
-  min-height: 45px !important;
-}
 #workout-mode-screen .wm-rest-panel {
   padding: 7px 9px !important;
-}
-#workout-mode-screen .wm-card-tools .feature-action {
-  min-height: 34px !important;
 }
 #workout-mode-screen .details-toggle-btn {
   min-height: 34px !important;
@@ -7906,45 +4880,9 @@ to {
   gap: 4px !important;
   padding: 8px !important;
 }
-#workout-mode-screen .wm-card-overline {
-  margin-bottom: 0 !important;
-}
-#workout-mode-screen .wm-exercise-heading {
-  gap: 5px !important;
-}
-#workout-mode-screen .wm-exercise-heading .ex-name {
-  font-size: clamp(24px, 6.4vw, 29px) !important;
-}
-#workout-mode-screen .wm-exercise-meta {
-  margin-top: 3px !important;
-}
-#workout-mode-screen .wm-load-panel .wm-panel-heading {
-  margin-bottom: 5px !important;
-}
-#workout-mode-screen .wm-load-display {
-  min-height: 60px !important;
-  padding-block: 5px !important;
-}
-#workout-mode-screen .wm-set-tracker {
-  margin-top: 5px !important;
-  padding-top: 5px !important;
-}
-#workout-mode-screen .wm-set-tracker-head {
-  margin-bottom: 4px !important;
-}
-#workout-mode-screen .wm-set-tracker .set-reset {
-  min-height: 20px !important;
-  height: 20px !important;
-}
-#workout-mode-screen .wm-rest-panel .wm-panel-heading {
-  margin-bottom: 2px !important;
-}
 #workout-mode-screen .wm-rest-panel .timer-btn {
   height: 30px !important;
   min-height: 30px !important;
-}
-#workout-mode-screen .wm-card-tools .feature-action {
-  min-height: 31px !important;
 }
 #workout-mode-screen .details-toggle-btn {
   min-height: 31px !important;
@@ -7977,154 +4915,14 @@ to {
   will-change: auto;
 }
 }
-#main:has(.tf-home-dashboard) {
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-#main .tf-home-dashboard {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  align-items: stretch !important;
-  gap: clamp(15px, 1.8vw, 22px) !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  margin-inline: auto !important;
-}
-#main .tf-home-dashboard>.tf-home-hero,
-#main .tf-home-dashboard>.tf-home-overview,
-#main .tf-home-dashboard>.tf-home-command-grid,
-#main .tf-home-dashboard>.tf-home-weekly,
-#main .tf-home-dashboard>.tf-home-shortcuts,
-#main .tf-home-dashboard>.tf9-home-pulse {
-  grid-column: 1 / -1 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-#main .tf-home-overview,
-#main .tf-home-weekly,
-#main .tf-home-shortcuts,
-#main .tf9-home-pulse {
-  min-width: 0 !important;
-}
-#main .tf-home-section-heading {
-  align-items: end;
-  flex-wrap: wrap;
-}
-#main .tf-home-weekly {
-  padding: clamp(15px, 1.8vw, 20px) !important;
-}
-#main .tf-home-week-days {
-  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-  gap: clamp(8px, 1.3vw, 16px) !important;
-}
-#main .tf-home-week-bar-wrap {
-  height: clamp(42px, 5vw, 58px) !important;
-}
-#main .tf-home-week-bar {
-  width: min(100%, 28px) !important;
-}
-#main .tf-home-command-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  align-items: stretch !important;
-  gap: clamp(12px, 1.5vw, 18px) !important;
-  margin: 0 !important;
-}
-#main .tf-home-command-card {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  min-width: 0 !important;
-  height: 100%;
-  padding: clamp(16px, 1.7vw, 21px) !important;
-  box-sizing: border-box !important;
-}
-#main .tf-home-command-card h3 {
-  line-height: 1.12;
-  overflow-wrap: anywhere;
-}
-#main .tf-home-command-card p {
-  min-height: 0 !important;
-  line-height: 1.55;
-}
-#main .tf-home-command-btn {
-  margin-top: auto !important;
-  min-height: 44px !important;
-  white-space: normal !important;
-  text-align: left;
-}
-#main .tf9-home-pulse {
-  padding: clamp(16px, 2vw, 22px) !important;
-}
-#main .tf9-home-grid {
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr) !important;
-  align-items: stretch !important;
-  gap: clamp(11px, 1.5vw, 17px) !important;
-}
 #main .tf-home-shortcut-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 11px !important;
-}
-#main .tf-home-shortcut {
-  min-width: 0 !important;
-  min-height: 108px !important;
-  box-sizing: border-box !important;
-}
-#main:has(.tf-home-dashboard) {
-  width: calc(100% - 28px) !important;
-  max-width: 620px !important;
-}
-#main .tf-home-command-grid,
-  #main .tf9-home-grid {
-  grid-template-columns: minmax(0, 1fr) !important;
-}
-#main .tf-home-command-card {
-  min-height: 0 !important;
-}
-#main .tf-home-shortcut-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 }
 @media (max-width: 420px) {
-#main:has(.tf-home-dashboard) {
-  width: calc(100% - 22px) !important;
-}
-#main .tf-home-dashboard {
-  gap: 13px !important;
-}
-#main .tf-home-hero {
-  padding: 18px 16px 15px !important;
-}
-#main .tf-home-stat-grid {
-  gap: 7px !important;
-}
-#main .tf-home-stat {
-  padding: 11px 9px !important;
-}
-#main .tf-home-stat-note {
-  font-size: 11px !important;
-}
-#main .tf-home-week-legend {
-  flex-wrap: wrap;
-}
 #main .tf-home-shortcut-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-#main .tf-home-shortcut {
-  min-height: 112px !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  gap: 8px !important;
-  padding: 11px !important;
-}
-#main .tf-home-shortcut.is-featured {
-  grid-column: 1 / -1 !important;
-  min-height: 74px !important;
-  flex-direction: row !important;
-  align-items: center !important;
 }
 #main .tf-home-shortcut-copy b {
   font-size: 11px !important;
@@ -8132,7 +4930,4 @@ to {
 #main .tf-home-shortcut-copy small {
   font-size: 11px !important;
 }
-}
-#workout-mode-screen .wm-rest-clock>span {
-  display: none !important;
 }

@@ -186,7 +186,8 @@ export function getExerciseCoachingSignal(exercise, stats) {
     const atRangeTop = plannedSetsOnly.every(set => (parseFloat(set.r) || 0) >= repRange.max);
     const success = plannedSetsOnly.every(set => (parseFloat(set.r) || 0) >= repRange.max + 1);
     const effortKnown = point.rpe !== null || point.rir !== null;
-    const highEffort = (point.rpe !== null && point.rpe >= 9) || (point.rir !== null && point.rir <= 1);
+    // RPE 8-9 ya da 1-2 tekrar payı normal çalışmadır; yalnız tükeniş aşırı zor sayılır
+    const highEffort = (point.rpe !== null && point.rpe > 9) || (point.rir !== null && point.rir < 1);
     const effortAllowsIncrease = !highEffort;
     return { point, sets: plannedSetsOnly, success, atRangeTop, enoughData: true, effortKnown, highEffort, effortAllowsIncrease };
   };
@@ -237,11 +238,11 @@ export function buildSetDetailsPanel(panel, ex, dayId, idx, setsTotal, defaultWe
   const renderRows = () => {
     panel.innerHTML = `
       <div class="set-details-toolbar">
-        <div class="set-details-toolbar-copy"><strong>SET DÜZENLEME</strong><span>Yük · tekrar · set tipi · RPE / RIR</span></div>
+        <div class="set-details-toolbar-copy"><strong>SET DÜZENLEME</strong><span>Kalan: sette yapabileceğin fazladan tekrar</span></div>
         <button type="button" class="set-details-close" aria-label="Set düzenleme panelini kapat">✕ Kapat</button>
       </div>
       <div class="set-detail-head">
-        <span></span><span>#</span><span>Tip</span><span>Kg</span><span>Tekrar</span><span>RPE</span><span>RIR</span><span>Oldu</span>
+        <span></span><span>#</span><span>Tip</span><span>Kg</span><span>Tekrar</span><span>Kalan</span><span>Oldu</span>
       </div>
       <div class="sd-rows"></div>
       <div class="set-details-actions">
@@ -261,7 +262,6 @@ export function buildSetDetailsPanel(panel, ex, dayId, idx, setsTotal, defaultWe
         <button class="set-type-btn type-${s.type || 'N'}" title="${SET_TYPE_TITLES[s.type || 'N']}">${s.type || 'N'}</button>
         <input type="number" inputmode="decimal" step="0.5" min="0" class="set-cell-input sd-w" value="${fmt(parseFloat(s.w) || 0)}" />
         <input type="number" inputmode="numeric" min="0" class="set-cell-input sd-r" value="${s.r || 0}" />
-        <input type="number" inputmode="decimal" min="1" max="10" step="0.5" class="set-cell-input sd-rpe" placeholder="-" value="${s.rpe ?? ''}" />
         <input type="number" inputmode="decimal" min="0" max="10" step="0.5" class="set-cell-input sd-rir" placeholder="-" value="${s.rir ?? ''}" />
         <button class="set-check-btn ${s.done ? 'done' : ''}">✓</button>
       `;
@@ -291,10 +291,6 @@ export function buildSetDetailsPanel(panel, ex, dayId, idx, setsTotal, defaultWe
         s.r = Math.max(0, parseInt(e.target.value, 10) || 0);
         saveSetLogs(dayId, idx, ex, logs);
         onSyncUI(logs);
-      };
-      row.querySelector('.sd-rpe').onchange = (e) => {
-        s.rpe = e.target.value;
-        saveSetLogs(dayId, idx, ex, logs);
       };
       row.querySelector('.sd-rir').onchange = (e) => {
         s.rir = e.target.value;
@@ -467,7 +463,7 @@ export function renderDaySection(day, main, isReadOnly) {
         <button class="plus">+</button>
       </div>
       <div class="sets-row"><button class="set-btn"><span class="dots"></span><span class="set-label"></span></button><button class="set-reset">↺</button></div>
-      <button class="details-toggle-btn">Set detayları · RPE / RIR / Not</button>
+      <button class="details-toggle-btn">Setleri tek tek düzenle, not yaz</button>
       <dialog class="set-details-panel" aria-label="Set düzenleme"></dialog>
       <div class="timer-label-row">
         <span>Dinlenme Sayacı</span>
@@ -497,7 +493,7 @@ export function renderDaySection(day, main, isReadOnly) {
       setWeight(day.id, idx, ex, current);
       checkLivePR(current);
       const logs = getSetLogs(day.id, idx, ex, setsTotal, current, defaultReps);
-      logs.forEach(l => { if (!l.done) l.w = current; });
+      logs.forEach(l => { if (!l.done && l.type !== 'W') l.w = current; });
       saveSetLogs(day.id, idx, ex, logs);
       if (setDetailsCtrl) setDetailsCtrl.refresh();
     };
@@ -626,7 +622,7 @@ export function renderDaySection(day, main, isReadOnly) {
         logs.forEach(l => l.done = false);
       } else {
         logs[setsDone].done = true;
-        logs[setsDone].w = current;
+        if (logs[setsDone].type !== 'W') logs[setsDone].w = current;
         setsDone++;
         if (getAppSettings().autoTimer && setsDone < tCount) startTimer(true);
         else if (getAppSettings().autoTimer && setsDone === tCount && !ex.superset) startTimer(true);

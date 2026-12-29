@@ -32,10 +32,27 @@ function hareketDizini() {
       if (!dizin.has(ad)) dizin.set(ad, { muscleKey, secondaryMuscles: h.secondaryMuscles || [], type: h.type || '' });
     }
   }
+  // "Lat Pulldown (Wide Grip)" yalın "Lat Pulldown" adıyla da bulunsun
+  for (const [muscleKey, liste] of Object.entries(EXERCISE_DB)) for (const h of liste) {
+    const ad = normalizeExerciseName(h.name.replace(/\(.*?\)/g, ''));
+    if (!dizin.has(ad)) dizin.set(ad, { muscleKey, secondaryMuscles: h.secondaryMuscles || [], type: h.type || '' });
+  }
   return dizin;
 }
+// Veritabanında olmayan adlar için son çare; sıra önemli (leg curl arka bacaktır, biceps değil)
+const ADDAN_KAS = [
+  ['hamstring', /legcurl|hamstring|romanian|rdl|stiffleg|goodmorning|nordic|arkabacak/], ['triceps', /triceps|pushdown|skullcrush|closegripbench|arkakol/],
+  ['kalca', /hipthrust|glute|abduct|kalca/], ['karin', /crunch|plank|situp|legraise|kneeraise|abwheel|mekik|karin/], ['onkol', /wrist|forearm|reversecurl|onkol/], ['baldir', /calf|baldir/],
+  ['omuz', /shoulder|overheadpress|militarypress|lateralraise|frontraise|reardelt|reversefly|facepull|uprightrow|arnold|omuz/], ['biceps', /curl|biceps|pazu/],
+  ['gogus', /bench|chest|pushup|sinav|fly|dips|pecdeck|gogus/], ['quad', /squat|legpress|legextension|lunge|stepup|onbacak/], ['sirt', /row|pulldown|pullup|chinup|deadlift|barfiks|sirt/]
+];
 const BILINMEYEN = { muscleKey: null, secondaryMuscles: [], type: '' };
-export function getExerciseInfo(name) { return hareketDizini().get(normalizeExerciseName(name)) || BILINMEYEN; }
+export function getExerciseInfo(name) {
+  const ad = normalizeExerciseName(name), bulunan = hareketDizini().get(ad); if (bulunan) return bulunan;
+  for (const p of S.veri.saved_programs || []) for (const g of p.days || []) for (const e of g.exercises || []) if (MUSCLE_LABELS[e.muscleKey] && normalizeExerciseName(e.name) === ad) return { muscleKey: e.muscleKey, secondaryMuscles: e.secondaryMuscles || [], type: e.type || '' };
+  const kas = ADDAN_KAS.find(([, re]) => re.test(ad))?.[0];
+  return kas ? { muscleKey: kas, secondaryMuscles: [], type: '' } : BILINMEYEN;
+}
 export function kasBilgisi(ex) {
   const bilgi = getExerciseInfo(ex?.name);
   return {

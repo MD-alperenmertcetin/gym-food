@@ -1,10 +1,8 @@
 // Aktivite, hareket ailesi ve koç içgörüleri
 import { kaydetSonra } from './depo.js';
-import { S, oturum } from './durum.js';
-import { MUSCLE_LABELS } from './hareket-verisi.js';
+import { oturum } from './durum.js';
 import { kasBilgisi } from './hareketler.js';
-import { aggregateMuscleVolume, GUN_MS, calismaSeti, exList, gecmisListesi, getExerciseHistoryStats, rowMetrics, sayiYaz } from './istatistik.js';
-import { buildTrainingHistoryProgram, renderAnalysis } from './kasharitasi.js';
+import { GUN_MS, calismaSeti, exList, gecmisListesi, rowMetrics, sayiYaz } from './istatistik.js';
 import { escapeHtml, getLocalDateKey, normalizeExerciseName, showAppToast } from './ortak.js';
 
 const AILELER = [
@@ -195,7 +193,7 @@ export function renderActivityPanel(panel) {
   panel.querySelectorAll('[data-tf3-metric]').forEach(btn=>btn.onclick=()=>{activityMetric=btn.dataset.tf3Metric;renderActivityPanel(panel);});
 }
 
-export function collectMovement(days) {
+function collectMovement(days) {
   const cutoff=Date.now()-days*GUN_MS;
   const groups=Object.fromEntries(AILELER.map(p=>[p.key,{...p,sets:0,exerciseMap:new Map(),days:new Set()}]));
   let totalSets=0;
@@ -219,19 +217,13 @@ export function renderMovementPanel(panel) {
   const data=collectMovement(movementPeriod);
   const groups=Object.values(data.groups).sort((a,b)=>b.sets-a.sets);
   const max=Math.max(1,...groups.map(g=>g.sets));
-  const review=data.groups.review;
-  const autoCoverage=data.totalSets?Math.round((data.totalSets-review.sets)/data.totalSets*100):100;
   const selectors=AILELER.map(p=>`<option value="${p.key}">${escapeHtml(p.label)}</option>`).join('');
   panel.innerHTML=`
-    <div class="tf3-heading-row"><div><div class="tf3-kicker">HAREKET DAĞILIMI</div><h3>Hareket aileleri</h3></div><span class="tf3-chip">Gerçekleşen antrenman</span></div>
-    <div class="tf3-muted">Yatay/dikey yön ayrımı yerine ana hareket ailesi kullanılır. Her hareket tek bir ana aileye atanır; böylece setler çift sayılmaz. Tanınmayan hareketler kaybolmaz, “İncelenecek” grubunda kalır ve elle düzeltilebilir.</div>
     <div class="tf3-tabs" role="group" aria-label="Hareket analizi dönemi">${[[7,'7 gün'],[30,'30 gün'],[90,'90 gün']].map(([d,l])=>`<button class="feature-action ${movementPeriod===d?'active':''}" data-tf3-move-days="${d}">${l}</button>`).join('')}</div>
-    <div class="tf3-kpi-grid tf3-kpi-grid-three"><div class="tf3-kpi"><small>Çalışma seti</small><strong>${sayiYaz(data.totalSets)}</strong><span>bu dönemde</span></div><div class="tf3-kpi"><small>Farklı hareket</small><strong>${data.movements}</strong><span>isim bazında</span></div><div class="tf3-kpi"><small>Otomatik tanıma</small><strong>${autoCoverage}%</strong><span>set katkısı üzerinden</span></div></div>
     <div class="tf3-pattern-list">${groups.filter(g=>g.sets>0).map(g=>{
       const items=[...g.exerciseMap.values()].sort((a,b)=>b.sets-a.sets);
       return `<details class="tf3-pattern" ${g.key==='review'?'open':''}><summary><div class="tf3-pattern-head"><div><b>${escapeHtml(g.label)}</b><small>${escapeHtml(g.desc)}</small></div><div class="tf3-pattern-value"><strong>${sayiYaz(g.sets)}</strong><small>set · ${g.days.size} gün</small></div></div><div class="tf3-pattern-track"><span style="width:${Math.max(1,g.sets/max*100)}%"></span></div></summary><div class="tf3-pattern-exercises">${items.map(item=>`<div class="tf3-pattern-exercise"><div><b>${escapeHtml(item.name)}</b><small>${sayiYaz(item.sets)} set · ${item.days.size} gün</small></div><label class="tf3-override-label">Aileyi düzelt<select class="tf3-override" data-exercise="${escapeHtml(item.name)}" data-current="${g.key}"><option value="">Otomatik sınıflandırma</option>${selectors}</select></label></div>`).join('')}</div></details>`;
     }).join('') || '<div class="tf3-empty">Bu dönemde tamamlanmış çalışma seti kaydı bulunmuyor.</div>'}</div>
-    <div class="tf3-footnote">Düşük güvenli otomatik eşleşmeler kas grubuna veya hareket adına dayalı tahmindir. Hareket ailesi teknik biyomekaniğin tam analizi değildir; kayıttaki ad ve veritabanı bilgisiyle oluşturulmuş izleme sınıflandırmasıdır.</div>
   `;
   panel.querySelectorAll('[data-tf3-move-days]').forEach(btn=>btn.onclick=()=>{movementPeriod=Number(btn.dataset.tf3MoveDays);renderMovementPanel(panel);});
   panel.querySelectorAll('.tf3-override').forEach(select=>{
@@ -248,211 +240,3 @@ export function renderMovementPanel(panel) {
   });
 }
 
-function recentReadiness() {
-  const now = Date.now();
-  const records = Object.values(oturum().__meta_readiness || {}).filter(x => {
-    if (!x || !x.date) return false;
-    const stamp = new Date(x.date + 'T23:59:59').getTime();
-    return Number.isFinite(stamp) && stamp <= now && now - stamp <= 7 * GUN_MS;
-  });
-  const mean = key => {
-    const values = records.map(r => r[key]).filter(value => value !== '' && value != null && Number.isFinite(Number(value))).map(Number);
-    return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-  };
-  return { records, fatigue: mean('fatigue'), soreness: mean('soreness'), sleep: mean('sleepHours'), motivation: mean('motivation') };
-}
-
-export function buildInsights() {
-  const rows=gecmisListesi().map(row=>({row,date:dateOf(row)})).filter(x=>x.date);
-  const now=Date.now(), insights=[];
-  const prefs=oturum().__meta_coach_preferences||{};
-  const targetDays=Math.max(1,Math.min(7,Number(prefs.trainingDays)||4));
-  const goal=prefs.goal||'hypertrophy';
-  const recent28=rows.filter(x=>now-x.date.getTime()<=28*GUN_MS);
-  const days28=new Set(recent28.map(x=>getLocalDateKey(x.date)));
-  const avgDays=days28.size/4;
-  if(days28.size>=2 && avgDays<targetDays-1.25){
-    insights.push({kind:'consistency',priority:1,title:'Haftalık devamlılık hedefin gerisinde',why:`Son 28 günde ${days28.size} farklı antrenman günü var; bu, haftada yaklaşık ${sayiYaz(avgDays,1)} güne karşılık geliyor. Tercih ettiğin hedef ${targetDays} gün.`,action:'Kaçırılan seansları telafi etmek için aynı güne yığmak yerine bir sonraki 7 gün için gerçekçi iki veya üç sabit zaman belirle; devamlılık oturduğunda sıklığı artır.',evidence:`${days28.size} aktif gün / 28 gün · ${recent28.length} kayıtlı seans`,confidence:'Orta · son 4 haftalık geçmiş'});
-  }
-  const start7=now-7*GUN_MS, prev7=now-14*GUN_MS;
-  const curr=rows.filter(x=>x.date.getTime()>=start7), prev=rows.filter(x=>x.date.getTime()>=prev7 && x.date.getTime()<start7);
-  const currSets=curr.reduce((s,x)=>s+rowMetrics(x.row).sets,0), prevSets=prev.reduce((s,x)=>s+rowMetrics(x.row).sets,0);
-  if(prevSets>=8 && currSets>=0){
-    const delta=(currSets-prevSets)/prevSets;
-    if(delta>=0.3) insights.push({kind:'load',priority:0,title:'Çalışma seti yükü geçen haftaya göre yükselmiş',why:`Tamamlanan çalışma seti ${prevSets} değerinden ${currSets} değerine çıktı (${Math.round(delta*100)}% artış).`,action:'Bu artışı otomatik olarak iyi veya kötü sayma. Sonraki seanslarda tekrar kalitesi, performans ve kas ağrısı/yorgunluk seyrini izle; aynı anda hem set hem yük artışını zorunlu görme.',evidence:`Son 7 gün ${currSets} set · önceki 7 gün ${prevSets} set`,confidence:'Yüksek · tamamlanan set kayıtları'});
-    else if(delta<=-0.3 && currSets>0) insights.push({kind:'load',priority:2,title:'Antrenman hacmi son haftada azalmış',why:`Çalışma seti ${prevSets} değerinden ${currSets} değerine geriledi (${Math.round(Math.abs(delta)*100)}% azalma).`,action:'Bunun planlı hafif hafta, yoğun yaşam dönemi veya eksik kayıt olup olmadığını ayırt et. Planlı değilse önce düzenli seans ritmini geri kur; kaybolan hacmi bir seansta telafi etme.',evidence:`Son 7 gün ${currSets} set · önceki 7 gün ${prevSets} set`,confidence:'Yüksek · tamamlanan set kayıtları'});
-  }
-  const muscle=aggregateMuscleVolume(7).sets;
-  const keyMuscles=['gogus','sirt','omuz','quad','hamstring','kalca','karin','baldir'];
-  const currDays=new Set(curr.map(x=>getLocalDateKey(x.date)));
-  if(currDays.size>=3){
-    const absent=keyMuscles.filter(k=>(muscle[k]||0)===0);
-    if(absent.length){
-      const labels=absent.slice(0,3).map(k=>(MUSCLE_LABELS[k])||k);
-      insights.push({kind:'muscle',priority:2,title:'Son 7 günde bazı ana kas gruplarında kayıt yok',why:`En az üç farklı antrenman günü olmasına rağmen ${labels.join(', ')} için doğrudan veya veritabanında tanımlı yardımcı set katkısı görünmüyor.`,action:goal==='hypertrophy'?'Bu kaslar önceliğinse haftalık plana küçük bir doğrudan çalışma eklemeyi ve kas grubunu haftaya nasıl dağıttığını kontrol et.':'Hedefin gerektiriyorsa bu kas gruplarını planına ekle; her programda tüm bölgelerin aynı hacimde olması gerekmez.',evidence:`${currDays.size} aktif gün · son 7 gün kas katkısı`,confidence:'Orta · egzersiz-kas eşleştirmelerinin doğruluğuna bağlı'});
-    }
-  }
-  const movement=collectMovement(30);
-  const activeMovementDays=new Set(rows.filter(x=>now-x.date.getTime()<=30*GUN_MS).map(x=>getLocalDateKey(x.date)));
-  const essential=['knee','hip','push','pull'];
-  if(activeMovementDays.size>=5){
-    const missing=essential.filter(k=>movement.groups[k].sets===0);
-    const push=movement.groups.push.sets, pull=movement.groups.pull.sets;
-    if(missing.length){
-      insights.push({kind:'patterns',priority:3,title:'Hareket ailesi dağılımında boşluk var',why:`Son 30 günde ${activeMovementDays.size} aktif antrenman gününe rağmen ${missing.map(k=>PATTERN_BY_KEY[k].label).join(', ')} ailesinde set kaydı bulunmuyor.`,action:'Program hedefinle uyumluysa eksik aileyi bir sonraki mikro döngüde düşük hacimli bir hareketle temsil et. Ağrı, sakatlık veya spor-spesifik amaç varsa bu aileyi eklemek zorunlu değildir.',evidence:`30 günlük hareket aileleri · tamamlanan setler`,confidence:'Orta · hareket adlarının sınıflandırılmasına bağlı'});
-    } else if(push>=8 && pull>=8 && (push/pull>2.2 || pull/push>2.2)){
-      insights.push({kind:'patterns',priority:3,title:'İtiş ve çekiş setleri belirgin asimetrik',why:`Son 30 günde üst gövde itiş ${push} set, çekiş ${pull} set. Oran yaklaşık ${(push/pull).toFixed(1)}:1.`,action:'Bu oran tek başına yaralanma riski göstermez. Program amacını, egzersiz seçimini ve omuz konforunu kontrol et; bilinçli bir uzmanlaşma dönemi değilse iki aileyi daha dengeli dağıtmayı düşün.',evidence:`Son 30 gün · ana aile başına çalışma seti`,confidence:'Orta · isim temelli sınıflandırma'});
-    }
-  }
-  const exerciseNames=new Map();
-  rows.filter(x=>now-x.date.getTime()<=120*GUN_MS).forEach(x=>exList(x.row).forEach(ex=>{if(ex?.name) exerciseNames.set(normalizeExerciseName(ex.name),ex.name);}));
-  const trends=[];
-  {
-    exerciseNames.forEach(name=>{
-      try{
-        const series=(getExerciseHistoryStats(name).series||[]).filter(p=>Number(p.est1RM)>0).slice(-4);
-        if(series.length<4) return;
-        const a=(Number(series[0].est1RM)+Number(series[1].est1RM))/2;
-        const b=(Number(series[2].est1RM)+Number(series[3].est1RM))/2;
-        if(!a || !b) return;
-        const change=(b/a-1)*100;
-        if(change>=3) trends.push({name,change,series,kind:'up'});
-        else if(change<=-5) trends.push({name,change,series,kind:'down'});
-        else if(Math.abs(change)<=1.5 && new Date(series[3].date).getTime()-new Date(series[0].date).getTime()>=21*GUN_MS) trends.push({name,change,series,kind:'flat'});
-      }catch(_){}
-    });
-  }
-  trends.sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
-  if(trends.length){
-    const t=trends[0], direction=t.kind==='up'?'olumlu':t.kind==='down'?'aşağı yönlü':'yatay';
-    const action=t.kind==='up'?'Aynı teknik ve tekrar standardını koruyarak kademeli ilerlemeyi sürdür; sırf artış var diye her seansta yük ekleme.':t.kind==='down'?'Yük, tekrar, dinlenme, hareket açıklığı ve RPE/RIR kayıtlarını karşılaştır. Tek düşüşe dayanarak programı değiştirme; düşüş sürüyorsa yorgunluk ve toparlanma bağlamını değerlendir.':'Son dört kayıtta tahmini 1RM belirgin değişmemiş. Önce kayıtların ve tekniğin karşılaştırılabilirliğini kontrol et; sonra küçük tekrar/ yük hedefi veya egzersiz varyasyonu değişikliğini değerlendir.';
-    insights.push({kind:'performance',priority:1,title:`${t.name}: performans eğilimi ${direction}`,why:`Son dört geçerli kaydın ilk iki ve son iki tahmini 1RM ortalamaları karşılaştırıldığında değişim ${t.change>0?'+':''}${sayiYaz(t.change,1)}%.`,action,evidence:`${t.series[0].dateLabel||''} → ${t.series[3].dateLabel||''} · tahmini 1RM`,confidence:'Orta · e1RM tahmini; tekrar ve teknik standardı eşit varsayılır'});
-  }
-  const ready=recentReadiness();
-  if(ready.records.length>=2 && ((ready.fatigue||0)>=4 || (ready.soreness||0)>=4 || (ready.sleep!==null && ready.sleep<6))){
-    insights.push({kind:'readiness',priority:0,title:'Hazır oluş kayıtları yük yönetiminde dikkat gerektiriyor',why:`Son 7 gün ortalaması: yorgunluk ${sayiYaz(ready.fatigue,1)}/5, kas ağrısı ${sayiYaz(ready.soreness,1)}/5${ready.sleep!==null?`, uyku ${sayiYaz(ready.sleep,1)} saat`:''}.`,action:'Bir sonraki seansta ısınma performansını ve ağrı niteliğini kontrol et. Belirgin ağrı, hastalık veya olağandışı performans düşüşü varsa yükü azaltmak ya da dinlenmek daha uygun olabilir. Öznel kayıt tek başına fizyolojik ölçüm değildir.',evidence:`${ready.records.length} günlük hazır oluş kaydı`,confidence:'Öznel izlem · tek başına karar verdirmez'});
-  }
-  if(!insights.length){
-    if(rows.length<4) insights.push({kind:'data',priority:5,title:'Koç değerlendirmesi için kayıt derinliği artmalı',why:'Henüz eğilim analizi yapmaya yetecek sayıda ve ayrıntıda antrenman kaydı bulunmuyor.',action:'Birkaç hafta boyunca seansları ve tamamlanan setleri düzenli kaydet. Mümkün olduğunda set ayrıntılarına tekrar, ağırlık ve RPE/RIR ekle; koç böylece tek bir sayıdan çok zaman içindeki değişimi yorumlayabilir.',evidence:`${rows.length} kayıtlı seans`,confidence:'Veri yeterliliği düşük'});
-    else insights.push({kind:'steady',priority:5,title:'Belirgin bir uyarı sinyali saptanmadı',why:'Mevcut antrenman kayıtlarında bu kurallara göre öncelikli bir hacim, devamlılık veya performans uyarısı oluşmadı.',action:'Aynı kayıt standardını sürdür. İlerlemeyi yalnızca tonajla değil; tekrar kalitesi, hareket standardı, efor düzeyi ve hedefe göre değerlendir.',evidence:`${rows.length} kayıtlı seans · son 120 gün hareket geçmişi`,confidence:'Otomatik tarama · kapsam dahilindeki sinyallerle sınırlı'});
-  }
-  return insights.sort((a,b)=>a.priority-b.priority).slice(0,5);
-}
-
-export function renderCoachPanel(panel) {
-  const insights = buildInsights();
-  const now = Date.now();
-  const allRows = gecmisListesi().map(row => ({ row, date: dateOf(row) })).filter(item => item.date);
-  const recent28 = allRows.filter(item => now - item.date.getTime() <= 28 * GUN_MS);
-  const recent7 = allRows.filter(item => now - item.date.getTime() <= 7 * GUN_MS);
-  const activeDays28 = new Set(recent28.map(item => getLocalDateKey(item.date))).size;
-  const sets7 = recent7.reduce((sum, item) => sum + rowMetrics(item.row).sets, 0);
-  const volume7 = recent7.reduce((sum, item) => sum + rowMetrics(item.row).volume, 0);
-  const prefs = oturum().__meta_coach_preferences || {};
-  const targetDays = Math.max(1, Math.min(7, Number(prefs.trainingDays) || 4));
-  let rpeTotal = 0, rpeCovered = 0;
-  recent28.forEach(item => exList(item.row).forEach(ex => {
-    (Array.isArray(ex.setDetails) ? ex.setDetails : []).forEach(set => {
-      if (!set || set.type === 'W') return;
-      rpeTotal++;
-      if ((set.rpe !== '' && set.rpe != null) || (set.rir !== '' && set.rir != null)) rpeCovered++;
-    });
-  }));
-  const effortCoverage = rpeTotal ? Math.round(rpeCovered / rpeTotal * 100) : null;
-  const ready = recentReadiness();
-  const top = insights[0] || null;
-  const status = top?.kind === 'readiness'
-    ? { label: 'Hazır oluşu gözden geçir', tone: 'amber' }
-    : top && top.priority <= 1
-      ? { label: 'Öncelikli koç notu var', tone: 'lime' }
-      : recent28.length < 4
-        ? { label: 'Veri birikimi sürüyor', tone: 'blue' }
-        : { label: 'Öncelikli uyarı yok', tone: 'lime' };
-  const category = {
-    consistency: 'DEVAMLILIK', load: 'ANTRENMAN YÜKÜ', muscle: 'KAS DAĞILIMI',
-    patterns: 'HAREKET ÇEŞİTLİLİĞİ', performance: 'PERFORMANS',
-    readiness: 'HAZIR OLUŞ', data: 'VERİ YETERLİLİĞİ', steady: 'GENEL DURUM'
-  };
-  const icon = { consistency: '◷', load: '↗︎', muscle: '◉', patterns: '⌘', performance: '↟', readiness: '⌁', data: '＋', steady: '✓' };
-  const tone = { consistency: 'blue', load: 'amber', muscle: 'violet', patterns: 'blue', performance: 'green', readiness: 'amber', data: 'muted', steady: 'green' };
-  const renderInsight = (item, index) => `
-    <details class="tf4-insight" ${index === 0 ? 'open' : ''}>
-      <summary>
-        <span class="tf4-insight-icon ${tone[item.kind] || 'muted'}">${icon[item.kind] || '•'}</span>
-        <span class="tf4-insight-heading"><small>${escapeHtml(category[item.kind] || 'KOÇ NOTU')}</small><b>${escapeHtml(item.title)}</b></span>
-        <span class="tf4-insight-chevron">⌄</span>
-      </summary>
-      <div class="tf4-insight-content">
-        <p>${escapeHtml(item.why)}</p>
-        <div class="tf4-coach-action"><small>ÖNERİLEN SONRAKİ ADIM</small><span>${escapeHtml(item.action)}</span></div>
-        <div class="tf4-insight-evidence"><span><b>Dayanak</b>${escapeHtml(item.evidence)}</span><span><b>Güven düzeyi</b>${escapeHtml(item.confidence)}</span></div>
-      </div>
-    </details>`;
-
-  panel.innerHTML = `
-    <div class="tf4-coach-hero">
-      <div class="tf4-coach-orbit" aria-hidden="true"></div>
-      <div class="tf4-coach-brand"><span class="tf4-coach-brand-mark">✦</span><span>TRAK <b>INTELLIGENCE</b> <i>/ TRAINING COACH</i></span></div>
-      <div class="tf4-coach-hero-row">
-        <div><div class="tf4-coach-eyebrow">KİŞİSEL PERFORMANS ANALİZİ</div><h3>Antrenmanının<br><em>net fotoğrafı.</em></h3></div>
-        <span class="tf4-coach-status ${status.tone}"><i></i>${status.label}</span>
-      </div>
-      <p class="tf4-coach-intro">Kayıtlı antrenmanlarını, set hacmini, performans eğilimlerini ve kendi hazır oluş bildirimlerini birlikte yorumluyorum. Her değerlendirme dayandığı veriyle birlikte sunulur.</p>
-      <div class="tf4-coach-kpis">
-        <div><small>SON 28 GÜN</small><strong>${sayiYaz(recent28.length)}</strong><span>tamamlanan seans</span></div>
-        <div><small>SON 7 GÜN</small><strong>${sayiYaz(sets7)}</strong><span>${sayiYaz(volume7 / 1000, 1)} t tahmini tonaj</span></div>
-        <div><small>HAFTALIK SIKLIK</small><strong>${sayiYaz(activeDays28 / 4, 1)} / ${targetDays}</strong><span>ortalama gün / kişisel hedef</span></div>
-        <div><small>RPE / RIR KAYDI</small><strong>${effortCoverage == null ? '—' : `${effortCoverage}%`}</strong><span>${rpeTotal ? `${rpeCovered}/${rpeTotal} sette` : 'henüz set verisi yok'}</span></div>
-      </div>
-    </div>
-
-    <section class="tf4-coach-section">
-      <div class="tf4-section-head"><div><small>01 / ÖNCELİKLİ DEĞERLENDİRME</small><h4>Koçun odağı</h4></div><span class="tf4-count-pill">${insights.length} içgörü</span></div>
-      ${top ? `<article class="tf4-featured-insight ${tone[top.kind] || 'muted'}"><div class="tf4-featured-top"><span class="tf4-insight-icon ${tone[top.kind] || 'muted'}">${icon[top.kind] || '•'}</span><div><small>${escapeHtml(category[top.kind] || 'KOÇ NOTU')}</small><h5>${escapeHtml(top.title)}</h5></div></div><p>${escapeHtml(top.why)}</p><div class="tf4-coach-action"><small>ŞİMDİ NE YAPABİLİRSİN?</small><span>${escapeHtml(top.action)}</span></div><div class="tf4-insight-evidence"><span><b>Veri dayanağı</b>${escapeHtml(top.evidence)}</span><span><b>Güven</b>${escapeHtml(top.confidence)}</span></div></article>` : '<div class="tf4-empty">Henüz değerlendirme üretilemedi. Antrenman kayıtların geldikçe bu alan kişisel içgörülerle güncellenecek.</div>'}
-    </section>
-
-    <section class="tf4-coach-section">
-      <div class="tf4-section-head"><div><small>02 / DERİN ANALİZ</small><h4>Diğer koç içgörüleri</h4></div><span class="tf4-muted-count">Açmak için dokun</span></div>
-      <div class="tf4-insight-stack">${insights.length > 1 ? insights.slice(1).map((item, index) => renderInsight(item, index + 1)).join('') : '<div class="tf4-empty">Şu an başka bir öncelikli sinyal yok. Yeni kayıtlar geldikçe performans, hacim ve devamlılık eğilimleri yeniden değerlendirilir.</div>'}</div>
-    </section>
-
-    <section class="tf4-coach-section tf4-coach-context">
-      <div class="tf4-section-head"><div><small>03 / BAĞLAM</small><h4>Hazır oluş ve veri kalitesi</h4></div><span class="tf4-count-pill">${ready.records.length} kayıt</span></div>
-      ${ready.records.length ? `<div class="tf4-readiness-grid"><div><small>ORT. UYKU</small><b>${ready.sleep == null ? '—' : `${sayiYaz(ready.sleep, 1)} sa`}</b></div><div><small>YORGUNLUK</small><b>${ready.fatigue == null ? '—' : `${sayiYaz(ready.fatigue, 1)}/5`}</b></div><div><small>KAS AĞRISI</small><b>${ready.soreness == null ? '—' : `${sayiYaz(ready.soreness, 1)}/5`}</b></div><div><small>MOTİVASYON</small><b>${ready.motivation == null ? '—' : `${sayiYaz(ready.motivation, 1)}/5`}</b></div></div>` : '<div class="tf4-empty">Son 7 günde hazır oluş kaydı yok. Uyku, yorgunluk ve kas ağrısı bildirimleri değerlendirmeyi bağlama oturtmaya yardımcı olur.</div>'}
-      <div class="tf4-coach-context-note">Hazır oluş verileri öznel kullanıcı bildirimidir; fizyolojik toparlanma, sakatlık riski veya tıbbi durum ölçümü değildir. ${effortCoverage == null ? 'RPE/RIR kaydı eklendikçe yük önerilerinin efor bağlamı güçlenir.' : `Son 28 gündeki set kayıtlarının ${effortCoverage}%'inde RPE veya RIR alanı doldurulmuş.`}</div>
-      <button type="button" class="tf4-readiness-link">Bugünkü hazır oluş kaydını aç <span>↗︎</span></button>
-    </section>
-
-    <details class="tf4-methodology">
-      <summary><span>Koç nasıl karar veriyor?</span><small>Bilimsel çerçeve ve kaynaklar</small></summary>
-      <div class="tf4-methodology-body">
-        <p><b>Hedefe göre yorumlama:</b> Kas gelişimi, kuvvet ve genel kondisyon aynı reçeteyle ele alınmaz. Haftalık set hacmi, sıklık, efor ve devamlılık birlikte değerlendirilir. Yaklaşık 10 set/hafta bir başlangıç referansıdır; herkes için zorunlu eşik değildir.</p>
-        <p><b>Performans:</b> Tek seanstan kesin sonuç çıkarılmaz. Egzersiz bazında yük, tekrar, tahmini 1RM ve varsa RPE/RIR eğilimi birkaç kayıt boyunca karşılaştırılır.</p>
-        <p><b>Yük yönetimi:</b> Set sayısındaki artış otomatik olarak iyi veya kötü kabul edilmez. Performans, kullanıcı bildirimleri ve önceki dönemle birlikte incelenir.</p>
-        <p><b>Veri sınırlılığı:</b> Egzersiz-kas eşleşmeleri ve set ayrıntıları doğru kaydedilmelidir. Bu ekran antrenman günlüğü üzerinden kural tabanlı değerlendirme yapar; klinik karar, gerçek zamanlı biyometrik ölçüm veya insan antrenör değerlendirmesi değildir.</p>
-        <div class="tf4-source-links"><a href="https://acsm.org/resistance-training-guidelines-update-2026/" target="_blank" rel="noopener noreferrer">ACSM · 2026 direnç antrenmanı güncellemesi ↗︎</a><a href="https://help.hevyapp.com/hc/en-us/articles/33106320824727-Everything-You-Need-to-Know-About-the-Hevy-App-2026-Features-Guide" target="_blank" rel="noopener noreferrer">Hevy · egzersiz geçmişi, PR, e1RM, RPE ve antrenman raporları ↗︎</a><a href="https://www.hevyapp.com/features/training-chart/" target="_blank" rel="noopener noreferrer">Hevy · kas dağılımı ve dönemsel antrenman grafikleri ↗︎</a></div>
-      </div>
-    </details>
-  `;
-  const readinessLink = panel.querySelector('.tf4-readiness-link');
-  if (readinessLink) readinessLink.onclick = () => {
-    const target = document.getElementById('trak-v2-save-readiness');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      target.focus({ preventScroll: true });
-    } else showAppToast('Hazır oluş kaydı biraz aşağıdaki kartta bulunuyor.');
-  };
-}
-
-export function buildMuscleMapPanel() {
-  const panel=document.createElement('section'); panel.className='feature-card tf3-panel'; panel.id='tf3-muscle-map-panel';
-  panel.innerHTML=`<div class="tf3-heading-row"><div><div class="tf3-kicker">KAS KATKISI</div><h3>Kas haritası · son 7 gün</h3></div><span class="tf3-chip">7 günlük kayan pencere</span></div><div class="tf3-muted">Gerçekleşen antrenman geçmişinden hesaplanır. Doğrudan çalışan kas 1,0; veritabanında tanımlı ikincil kas 0,5 set katkısı alır. Renkler fizyolojik toparlanma veya herkes için ideal hacim ölçümü değildir.</div><div id="tf3-muscle-map-mount"></div>`;
-  const mount=panel.querySelector('#tf3-muscle-map-mount');
-  S.selectedAnalysisMode='volume';
-  renderAnalysis(buildTrainingHistoryProgram(7),mount);
-  const recovery=mount.querySelector('[data-mode="recovery"]'); if(recovery) recovery.remove();
-  const volume=mount.querySelector('[data-mode="volume"]'); if(volume) volume.textContent='Son 7 gün';
-  const title=mount.querySelector('.analysis-title'); if(title) title.textContent='Gerçekleşen antrenman · 7 günlük kas dağılımı';
-  const legend=mount.querySelector('.volume-legend'); if(legend) legend.insertAdjacentHTML('afterend','<div class="feature-muted" style="margin:0 0 8px;font-size:11px">Set katkısı tahminidir; yardımcı kasların katılımı egzersiz veritabanındaki eşleştirmeye bağlıdır.</div>');
-  return panel;
-}

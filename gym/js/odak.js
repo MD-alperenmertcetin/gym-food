@@ -5,7 +5,7 @@ import { getAppSettings, playTimerBeep } from './ayar.js';
 import { kaydet, seansKaydet, yarimSeansOku, yarimSeansSil, yarimSeansYaz } from './depo.js';
 import { antrenmanAcik, renderView } from './gezinti.js';
 import { getExerciseHistoryStats } from './istatistik.js';
-import { molaKopegi, molaSus, oneriKopegi } from './kopek.js';
+import { molaKopegi, molaSus, oneriKopegi, zorlukSorusu } from './kopek.js';
 import { clearPageIntervals, escapeHtml, fmt, fmtTime, openImageModal, showAppToast, showConfirmModal } from './ortak.js';
 import { showWorkoutCompletionSummary } from './ozet.js';
 
@@ -175,67 +175,41 @@ function buildWMCarousel() {
     if (displaySr && displaySr.includes('undefined')) displaySr = displaySr.replace('undefined', '');
 
     card.innerHTML = `
-      <button class="wm-prev-btn">↑ Önceki harekete dön</button>
-      <div class="wm-card-overline">
-        <span>HAREKET ${String(i + 1).padStart(2, '0')} <i>/</i> ${String(S.wmState.length).padStart(2, '0')}</span>
-        <span class="wm-card-live"><i></i> AKTİF HAREKET</span>
+      <div class="wm-bas">
+        <small>Hareket ${i + 1}/${S.wmState.length}${(ex.superset || prevSS) ? ' · Süper set' : ''}</small>
+        <div class="ex-name">${escapeHtml(ex.name)}<span class="pr-live-slot"></span></div>
+        <p>Hedef <b>${escapeHtml(displaySr)}</b>, mola <b>${escapeHtml(restValueForDisplay)}</b></p>
       </div>
-      <div class="wm-exercise-heading">
-        <div class="wm-exercise-title-wrap">
-          <div class="wm-exercise-kicker">ŞİMDİ SIRA SENDE</div>
-          <div class="ex-name">${escapeHtml(ex.name)}${(ex.superset || prevSS) ? `<span class="ss-badge">SÜPER SET</span>` : ''}<span class="pr-live-slot"></span></div>
-          <div class="wm-exercise-meta">
-            <span><small>HEDEF</small><b>${escapeHtml(displaySr)}</b></span>
-            <span><small>DİNLENME</small><b>${escapeHtml(restValueForDisplay)}</b></span>
-          </div>
-        </div>
-        <button class="link-btn wm-demo-btn"><span class="wm-demo-icon">▶︎</span> Hareketi gör</button>
-      </div>
-
       <div class="kopek-oneri" aria-live="polite" hidden></div>
-      ${hist.last ? `<button class="last-session-pill wm-last-session"><span class="wm-last-icon">↗︎</span><span><small>ÖNCEKİ ANTRENMAN</small><b>${fmt(hist.last.weight)} kg <i>·</i> ${hist.last.sets} set <i>·</i> ~${hist.last.repsAvg} tekrar</b></span><em>Bu ağırlığı kullan</em></button>` : `<div class="wm-history-empty"><span>↗︎</span> Bu hareket için henüz önceki kayıt bulunmuyor.</div>`}
 
-      <div class="wm-controls-grid">
-        <section class="wm-control-panel wm-load-panel">
-          <div class="wm-panel-heading"><div><span>01 / LOAD</span><strong>Çalışma ağırlığı</strong></div><span class="wm-unit-pill">KG</span></div>
-          <div class="wm-load-display">
-            <button class="minus" aria-label="Ağırlığı azalt">−</button>
-            <div class="wm-load-value"><input type="number" inputmode="decimal" class="wnum-input" value="${fmt(ex.weight)}" step="0.5" min="0"/><span>KG</span></div>
-            <button class="plus" aria-label="Ağırlığı artır">+</button>
-          </div>
-          <div class="wm-load-hint">Kullandığın çalışma ağırlığını ayarla.</div>
-          <div class="wm-set-tracker">
-            <div class="wm-set-tracker-head"><div><span>02 / SET TRACKER</span><strong class="wm-set-count">Set 0/${ex.setsTotal}</strong></div><div class="dots"></div></div>
-            <button class="set-btn"><span class="wm-set-check">✓</span><span class="set-label">Set 0/${ex.setsTotal}</span></button>
-            <button class="set-reset"><span>↺</span> Setleri sıfırla</button>
-          </div>
-        </section>
-
-        <section class="wm-control-panel wm-rest-panel">
-          <div class="wm-panel-heading"><div><span>03 / RECOVERY</span><strong>Dinlenme sayacı</strong></div><span class="wm-live-pill">LIVE</span></div>
-          <div class="wm-rest-clock"><div class="timer-display">${fmtTime(ex.restSeconds)}</div><span>SONRAKİ SETE KADAR</span></div>
-          <div class="timer-row">
-            <button class="timer-btn timer-adjust" data-seconds="-15">−15</button>
-            <button class="timer-btn start">Başlat</button>
-            <button class="timer-btn reset" aria-label="Sayacı sıfırla">↺</button>
-            <button class="timer-btn timer-adjust" data-seconds="15">+15</button>
-          </div>
-          <div class="kopek-mola" aria-live="polite" hidden></div>
-        </section>
+      <div class="wm-ikili">
+        <div class="wm-ayar"><label for="wm-kg-${i}">Kilo</label><input id="wm-kg-${i}" type="number" inputmode="decimal" class="wnum-input" value="${fmt(ex.weight)}" step="0.5" min="0"/>
+          <div><button class="minus" aria-label="Ağırlığı azalt">−</button><button class="plus" aria-label="Ağırlığı artır">+</button></div></div>
+        <div class="wm-ayar"><label for="wm-tekrar-${i}">Tekrar</label><input id="wm-tekrar-${i}" type="number" inputmode="numeric" class="wnum-input tekrar-input" min="0"/>
+          <div><button class="tekrar-eksi" aria-label="Tekrarı azalt">−</button><button class="tekrar-arti" aria-label="Tekrarı artır">+</button></div></div>
       </div>
+      ${hist.last ? `<button class="last-session-pill">Geçen sefer <b>${fmt(hist.last.weight)} kg × ${String(hist.last.repsAvg).replace('.', ',')}</b><span>Kullan</span></button>` : ''}
 
-      <div class="wm-card-tools">
-        <div class="wm-tools-label">HAREKET ARAÇLARI</div>
-        <div class="feature-row">
-          <button class="feature-action warmup-add"><span>＋</span> Isınma seti ekle</button>
-          <button class="feature-action exercise-swap"><span>⇄</span> Alternatif hareket</button>
-        </div>
-      </div>
-      <button class="details-toggle-btn">＋ Set detayları · RPE / RIR / Not</button>
+      <div class="dots" aria-hidden="true"></div>
+      <button class="set-btn"><span class="set-label"></span></button>
+      <div class="kopek-soru" hidden></div>
+
+      <section class="wm-rest-panel" aria-label="Mola sayacı">
+        <div class="wm-mola"><span>Mola</span><div class="timer-display">${fmtTime(ex.restSeconds)}</div><button class="timer-btn start">Başlat</button></div>
+        <div class="wm-mola-ayar"><button class="timer-btn timer-adjust" data-seconds="-15">−15 sn</button><button class="timer-btn timer-adjust" data-seconds="15">+15 sn</button><button class="timer-btn reset">Molayı geç</button></div>
+        <div class="kopek-mola" aria-live="polite" hidden></div>
+      </section>
+
+      <details class="wm-fazla">
+        <summary>Daha fazla</summary>
+        <button class="warmup-add">Isınma seti ekle</button>
+        <button class="exercise-swap">Alternatif hareket bul</button>
+        <button class="details-toggle-btn">Setleri tek tek düzenle, not yaz</button>
+        <button class="link-btn">Hareketi görsellerde ara</button>
+        <button class="set-reset">Setleri sıfırla</button>
+      </details>
       <dialog class="set-details-panel" aria-label="Set düzenleme"></dialog>
-      <div class="wm-card-navigation">
-        <button class="wm-skip-btn">Sonraki harekete geç <span>↓</span></button>
-      </div>
+      <div class="wm-gecis"><button class="wm-prev-btn">Önceki</button><button class="wm-skip-btn">${i < S.wmState.length - 1 ? 'Sonraki hareket' : 'Antrenmanı bitir'}</button></div>
     `;
     card.querySelector('.link-btn').onclick = () => openImageModal(ex.name);
 
@@ -255,13 +229,25 @@ function buildWMCarousel() {
       wInput.value = fmt(ex.weight);
       setWeight(S.wmCurrentDayObj.id, ex.originalIdx, ex, ex.weight);
       const logs = getSetLogs(S.wmCurrentDayObj.id, ex.originalIdx, ex, ex.setsTotal, ex.weight, ex.defaultReps);
-      logs.forEach(l => { if (!l.done) l.w = ex.weight; });
+      logs.forEach(l => { if (!l.done && l.type !== 'W') l.w = ex.weight; }); // ısınma setlerinin kilosu kendine ait
       saveSetLogs(S.wmCurrentDayObj.id, ex.originalIdx, ex, logs);
       if (detailsCtrl) detailsCtrl.refresh();
       checkPR();
       saveActiveWorkoutState();
     };
     checkPR();
+    const setler = () => getSetLogs(S.wmCurrentDayObj.id, ex.originalIdx, ex, ex.setsTotal, ex.weight, ex.defaultReps);
+    const tInput = card.querySelector('.tekrar-input'), tekrarOku = () => { const l = setler().filter(x => x.type !== 'W'); return Number((l.find(x => !x.done) || l.at(-1))?.r) || 0; };
+    // Tekrar da kilo gibi kalan bütün setlere uygulanır
+    const updateReps = (yeni) => {
+      const r = Math.max(0, parseInt(yeni, 10) || 0), logs = setler();
+      logs.forEach(l => { if (!l.done && l.type !== 'W') l.r = r; });
+      saveSetLogs(S.wmCurrentDayObj.id, ex.originalIdx, ex, logs);
+      tInput.value = r; detailsCtrl?.refresh(); saveActiveWorkoutState();
+    };
+    tInput.addEventListener('change', (e) => updateReps(e.target.value));
+    card.querySelector('.tekrar-eksi').onclick = () => updateReps(tekrarOku() - 1);
+    card.querySelector('.tekrar-arti').onclick = () => updateReps(tekrarOku() + 1);
     const lastPill = card.querySelector('.last-session-pill');
     if (lastPill && hist.last) lastPill.onclick = () => updateWeight(hist.last.weight);
     card.querySelector('.minus').onclick = () => updateWeight(ex.weight - STEP);
@@ -271,20 +257,15 @@ function buildWMCarousel() {
     const setBtn = card.querySelector('.set-btn');
     const dotsEl = card.querySelector('.dots');
     const setLabelEl = card.querySelector('.set-label');
-    const setCountEl = card.querySelector('.wm-set-count');
-
     const renderWMSetUI = () => {
-      dotsEl.innerHTML = '';
-      for (let j = 0; j < Math.min(ex.setsTotal, 12); j++) {
-        const d = document.createElement('span');
-        d.className = 'set-dot' + (j < ex.setsDone ? ' filled' : '');
-        d.style.width = '11px'; d.style.height = '11px';
-        dotsEl.appendChild(d);
-      }
-      const complete = ex.setsDone >= ex.setsTotal;
-      setLabelEl.textContent = complete ? 'Tamamlandı ✓' : `Set ${ex.setsDone}/${ex.setsTotal}`;
-      if (setCountEl) setCountEl.textContent = complete ? 'Tüm setler tamamlandı' : `Set ${ex.setsDone}/${ex.setsTotal}`;
-      setBtn.classList.toggle('complete', complete);
+      const logs = setler(), siradaki = logs.find(l => !l.done), isinma = logs.filter(l => l.type === 'W').length;
+      dotsEl.replaceChildren(...logs.slice(0, 12).map(l => { const d = document.createElement('span'); d.className = `set-dot${l.done ? ' filled' : ''}${l.type === 'W' ? ' isinma' : ''}`; return d; }));
+      const no = siradaki ? logs.indexOf(siradaki) + 1 : 0;
+      setLabelEl.textContent = !siradaki ? 'Setler tamam ✓' : siradaki.type === 'W' ? `Isınma: ${fmt(siradaki.w)} kg × ${siradaki.r} bitti` : `${no - isinma}. seti bitir`;
+      setBtn.classList.toggle('complete', !siradaki);
+      card.classList.toggle('bitti', !siradaki); // bitince yalnız soru ve geçiş kalır
+      tInput.value = tekrarOku();
+      if (siradaki) card.querySelector('.kopek-soru').hidden = true;
       oneriYaz();
     };
     renderWMSetUI();
@@ -295,6 +276,7 @@ function buildWMCarousel() {
       timerDisplay.textContent = fmtTime(ex.timeLeft);
       timerDisplay.classList.toggle('running', ex.timerRunning);
       timerDisplay.classList.toggle('done', ex.timeLeft <= 0);
+      card.querySelector('.wm-rest-panel').classList.toggle('acik', ex.timerRunning || ex.timeLeft !== ex.restSeconds && ex.timeLeft > 0);
       updateWMMiniTimer();
     };
     const startWMTimer = (resetFirst = false) => {
@@ -326,16 +308,30 @@ function buildWMCarousel() {
     renderWMTimer();
     card.querySelectorAll('.timer-adjust').forEach(button => button.onclick = () => adjustWMTimer(parseInt(button.dataset.seconds, 10)));
 
-    const advanceAfterComplete = () => {
-      setTimeout(() => {
-        if (S.wmActiveIndex < S.wmState.length - 1) {
-          S.wmActiveIndex++;
-          updateWMCarouselClasses();
-          saveActiveWorkoutState();
-        } else {
-          confirmFinishWorkoutMode();
-        }
-      }, 650);
+    const timerSifirla = () => {
+      ex.timerRunning = false;
+      molaSus(card.querySelector('.kopek-mola'));
+      clearInterval(ex.timerInterval);
+      ex.timeLeft = ex.restSeconds;
+      timerStartBtn.textContent = 'Başlat';
+      timerStartBtn.className = 'timer-btn start';
+      renderWMTimer();
+    };
+    const ilerle = () => {
+      if (S.wmActiveIndex < S.wmState.length - 1) { S.wmActiveIndex++; updateWMCarouselClasses(); saveActiveWorkoutState(); } else confirmFinishWorkoutMode();
+    };
+    /* Hareket bitince tek soru: son set nasıldı? Cevap son çalışma setine kalan tekrar (RIR) olarak yazılır.
+       Cevaplamak zorunlu değil, "Sonraki hareket" ile geçilir. */
+    const hareketBitti = () => {
+      setPenceresiniKapat();
+      timerSifirla();
+      const kap = card.querySelector('.kopek-soru');
+      zorlukSorusu(kap, (rir) => {
+        const logs = setler(), son = logs.filter(l => l.done && l.type !== 'W').at(-1);
+        if (son) { son.rir = rir; son.rpe = ''; saveSetLogs(S.wmCurrentDayObj.id, ex.originalIdx, ex, logs); }
+        ilerle();
+      });
+      kap.scrollIntoView({ block: 'nearest' });
     };
 
     const panel = card.querySelector('.set-details-panel');
@@ -352,7 +348,7 @@ function buildWMCarousel() {
         saveActiveWorkoutState();
       },
       () => {
-        if (ex.setsDone >= ex.setsTotal) advanceAfterComplete();
+        if (ex.setsDone >= ex.setsTotal) hareketBitti();
         else if (getAppSettings().autoTimer && !ex.superset) startWMTimer(true);
       }
     );
@@ -372,11 +368,11 @@ function buildWMCarousel() {
     setPenceresi(panel, toggleBtn);
 
     setBtn.onclick = () => {
-      const logs = getSetLogs(S.wmCurrentDayObj.id, ex.originalIdx, ex, ex.setsTotal, ex.weight, ex.defaultReps);
-      if (ex.setsDone >= logs.length) return;
-      logs[ex.setsDone].done = true;
-      logs[ex.setsDone].w = ex.weight;
-      ex.setsDone++;
+      const logs = setler(), set = logs.find(l => !l.done);
+      if (!set) return;
+      set.done = true;
+      if (set.type !== 'W') { set.w = ex.weight; set.r = parseInt(tInput.value, 10) || 0; }
+      ex.setsDone = logs.filter(l => l.done).length;
       ex.setsTotal = logs.length;
       saveSetLogs(S.wmCurrentDayObj.id, ex.originalIdx, ex, logs);
       setSetsDone(S.wmCurrentDayObj.id, ex.originalIdx, ex, ex.setsDone);
@@ -386,7 +382,7 @@ function buildWMCarousel() {
       saveActiveWorkoutState();
 
       if (ex.setsDone >= ex.setsTotal) {
-        advanceAfterComplete();
+        hareketBitti();
       } else if (getAppSettings().autoTimer && !ex.superset) {
         startWMTimer(true);
       }
@@ -407,30 +403,21 @@ function buildWMCarousel() {
       if (S.wmActiveIndex > 0) { S.wmActiveIndex--; updateWMCarouselClasses(); saveActiveWorkoutState(); }
     };
     card.querySelector('.wm-skip-btn').onclick = () => {
-      if (S.wmActiveIndex < S.wmState.length - 1) { S.wmActiveIndex++; updateWMCarouselClasses(); saveActiveWorkoutState(); }
-      else confirmFinishWorkoutMode();
+      ilerle();
     };
 
     timerStartBtn.onclick = () => {
       if (!ex.timerRunning) startWMTimer(false);
       else {
         ex.timerRunning = false;
-      molaSus(card.querySelector('.kopek-mola'));
+        molaSus(card.querySelector('.kopek-mola'));
         clearInterval(ex.timerInterval);
         timerStartBtn.textContent = 'Devam';
         timerStartBtn.className = 'timer-btn start';
         renderWMTimer();
       }
     };
-    card.querySelector('.timer-btn.reset').onclick = () => {
-      ex.timerRunning = false;
-      molaSus(card.querySelector('.kopek-mola'));
-      clearInterval(ex.timerInterval);
-      ex.timeLeft = ex.restSeconds;
-      timerStartBtn.textContent = 'Başlat';
-      timerStartBtn.className = 'timer-btn start';
-      renderWMTimer();
-    };
+    card.querySelector('.timer-btn.reset').onclick = timerSifirla;
     container.appendChild(card);
   });
 
@@ -496,7 +483,7 @@ function updateWMCarouselClasses() {
       outgoingClone = previousCard.cloneNode(true);
       outgoingClone.removeAttribute('id');
       outgoingClone.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
-      outgoingClone.className = 'wm-card wm-slide-ghost' + (previousCard.classList.contains('superset') ? ' superset' : '');
+      outgoingClone.className = 'wm-card wm-slide-ghost' + (previousCard.classList.contains('superset') ? ' superset' : '') + (previousCard.classList.contains('bitti') ? ' bitti' : '');
       outgoingClone.setAttribute('aria-hidden', 'true');
       outgoingClone.style.setProperty('position', 'absolute', 'important');
       outgoingClone.style.setProperty('display', 'flex', 'important');
@@ -520,7 +507,7 @@ function updateWMCarouselClasses() {
     const card = document.getElementById('wm-card-' + i);
     if (!card) return;
     const prevSS = i > 0 && S.wmState[i - 1].superset;
-    card.className = 'wm-card' + (ex.superset || prevSS ? ' superset' : '');
+    card.className = 'wm-card' + (ex.superset || prevSS ? ' superset' : '') + (ex.setsTotal > 0 && ex.setsDone >= ex.setsTotal ? ' bitti' : '');
     const prevBtn = card.querySelector('.wm-prev-btn');
     if (i === currentIndex) {
       card.classList.add('active');

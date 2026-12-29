@@ -1,7 +1,8 @@
 // Kas haritası ve kas başına set dağılımı
 import { S } from './durum.js';
+import { calismaSeti, recentRows } from './istatistik.js';
 import { MUSCLE_LABELS } from './hareket-verisi.js';
-import { getExerciseMuscleKey, getMergedExerciseDB } from './hareketler.js';
+import { getExerciseInfo, getExerciseMuscleKey, getMergedExerciseDB } from './hareketler.js';
 import { escapeHtml } from './ortak.js';
 
 // --- AKILLI HACİM ANALİZİ (LEGEND + TIKLANABİLİR KAS GRUPLARI) ---
@@ -50,9 +51,7 @@ export function renderAnalysis(prog, container) {
       (row.workout_data?.exercises || []).forEach(ex => {
         const key = getExerciseMuscleKey(ex);
         if (!key) return;
-        const sets = Array.isArray(ex.setDetails) && ex.setDetails.length
-          ? ex.setDetails.filter(set => set.type !== 'W').length
-          : (parseInt(ex.sets, 10) || 0);
+        const sets = calismaSeti(ex);
         ana_totals[key] += sets;
         contributors[key].push({ name: ex.name, day: new Date(row.created_at).toLocaleDateString('tr-TR'), sets, role: 'Son 72 saat' });
       });
@@ -212,19 +211,11 @@ export function renderAnalysis(prog, container) {
   if (S.selectedMuscleBreakdown) showBreakdown(S.selectedMuscleBreakdown);
 }
 
+// Biten seanslar, aggregateMuscleVolume ile aynı hesap: harita ve kas listesi aynı sayıyı gösterir
 export function buildTrainingHistoryProgram(days) {
-  const cutoff = Date.now() - days * 86400000;
-  const exercises = [];
-  S.gecmis.forEach(row => {
-    if (new Date(row.created_at).getTime() < cutoff) return;
-    (row.workout_data?.exercises || []).forEach(ex => {
-      const muscleKey = getExerciseMuscleKey(ex);
-      if (!muscleKey) return;
-      const sets = Array.isArray(ex.setDetails) && ex.setDetails.length
-        ? ex.setDetails.filter(set => set && set.type !== 'W' && Number(set.w) > 0 && Number(set.r) > 0).length
-        : (parseInt(ex.sets, 10) || 0);
-      if (sets > 0) exercises.push({ name: ex.name, muscleKey, sets });
-    });
-  });
-  return { days: [{ name: 'Son 7 gün · tamamlanan çalışma setleri', exercises }] };
+  const exercises = recentRows(days).flatMap(({ row }) => (row.workout_data?.exercises || []).map(ex => {
+    const { muscleKey, secondaryMuscles } = getExerciseInfo(ex.name);
+    return { name: ex.name, muscleKey, secondaryMuscles, sets: calismaSeti(ex) };
+  })).filter(ex => ex.muscleKey && ex.sets > 0);
+  return { days: [{ name: `Son ${days} gün`, exercises }] };
 }
