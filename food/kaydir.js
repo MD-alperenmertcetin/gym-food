@@ -2,6 +2,7 @@
 const ESIK = 0.26, HIZ = 0.4, SURE = 260;
 let h = null;
 export const kayiyor = () => Boolean(h?.aktif);
+export const kaydirmaBirak = () => { if (h && !h.aktif) h = null; }; // parmak basılı tutup sürüklemeye geçti, sayfa kaymasın
 
 /* kok: bölümlerin kabı. komsu(yon): yandaki bölümün adı ya da null (yon 1 sağdaki, -1 soldaki).
    bolum(ad): öğesi. hazirla(ad): çizip görünür yapar. bitir(ad): geçişi kesinleştirir. ilerle(oran): menüdeki işaret. basladi(): kaydırma başladı. */

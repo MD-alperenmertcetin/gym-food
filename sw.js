@@ -1,7 +1,7 @@
 /* Bu dosyayı elle değiştirme: araclar/surum.mjs üretir, kaynağı araclar/sw-kaynak.js.
    Dosyalar önce telefondaki kopyadan açılır, salonda çekmeyen internet uygulamayı bekletmez.
    Yeni sürüm arkada iner ve bir sonraki sayfa geçişinde devreye girer. */
-const DEPO = 'gym-food-fe03cb573a';
+const DEPO = 'gym-food-f3ae68d337';
 const DOSYALAR = [
  "./",
  "food/",
@@ -15,6 +15,7 @@ const DOSYALAR = [
  "food/arac.js",
  "food/besin.js",
  "food/dolap.js",
+ "food/duzen.js",
  "food/egzersiz.js",
  "food/gorsel/bitkin-arka.webp",
  "food/gorsel/bitkin-on.webp",
@@ -94,6 +95,8 @@ const DOSYALAR = [
  "food/seri.js",
  "food/sozler.js",
  "food/stil.css",
+ "food/surukle.js",
+ "food/tus.js",
  "food/yazi/fredoka-tr-400.woff2",
  "food/yazi/fredoka-tr-700.woff2",
  "gym/css/gym.css",

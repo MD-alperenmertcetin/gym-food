@@ -25,7 +25,6 @@ function sutunlar({ tur, veri, hedef = 0, renk, bugun, etiket, ipucu }) {
   return el('div', { class: 'grafik', onpointerdown: goster, onpointermove: goster, onpointerleave: () => { ip.hidden = true; } }, s, ip);
 }
 const donemSec = (ad, kayma, kaydir) => el('div', { class: 'donem' }, el('button', { type: 'button', class: 'yuvarlak', 'aria-label': 'Önceki dönem', onclick: () => kaydir(kayma - 1) }, '‹'), el('b', {}, ad), el('button', { type: 'button', class: 'yuvarlak', 'aria-label': 'Sonraki dönem', disabled: kayma >= 0, onclick: () => kaydir(kayma + 1) }, '›'));
-const baslik = (ad, geri) => el('div', { class: 'geri-bas' }, el('button', { type: 'button', class: 'yuvarlak', 'aria-label': 'Bugün sayfasına dön', onclick: geri }, '‹'), el('h1', {}, ad));
 const gunYaz = (v, tur) => (tur === '6ay' ? tarih(v.bas, { month: 'long' }) : tarih(v.bas, { day: 'numeric', month: 'short' }));
 
 /* ---------- Makroların ---------- */
@@ -35,13 +34,13 @@ export function makroAc({ ogunler, hedef, bugun }) {
   const dolu = (kayma) => { const p = H.donem('hafta', bugun, kayma); return H.makroOrt(H.makroGunleri({ ogunler, hedef, bugun, bas: p.bas, bit: p.bit })).n; };
   Object.assign(mk, { tur: 'hafta', kayma: !dolu(0) && dolu(-1) ? -1 : 0 });
 }
-export function makroSayfasi({ ogunler, hedef, bugun, dilimli, geri, yenile, ac }) {
+export function makroSayfasi({ ogunler, hedef, bugun, dilimli, baslik, yenile, ac }) {
   const degis = (y) => { Object.assign(mk, y); yenile(); }, p = H.donem(mk.tur, bugun, mk.kayma), gunler = H.makroGunleri({ ogunler, hedef, bugun, bas: p.bas, bit: p.bit }), o = H.makroOrt(gunler), h = o.n ? o.hedef : hedef(p.bit < bugun ? p.bit : bugun), m = MAKRO[mk.hangi];
   const veri = p.cubuklar.map((c) => { const l = gunler.filter((g) => g.gun >= c.bas && g.gun <= c.bit); if (mk.tur === '6ay') return { ...c, deger: H.makroOrt(l)[mk.hangi] || 0 }; return { ...c, deger: l[0]?.[mk.hangi] || 0, soluk: l[0] && !l[0].sayilir }; });
   const kart = (k) => { const oran = o.n ? o[k] / h[k] : 0, fark = Math.round(o[k] - h[k]); return el('button', { type: 'button', class: 'makro-kart', 'aria-pressed': String(mk.hangi === k), onclick: () => degis({ hangi: k }) }, resim(MAKRO[k].ikon), el('b', {}, o.n ? tr(Math.round(o[k])) : '–', el('small', {}, ' g')), el('span', {}, MAKRO[k].ad), el('div', { class: 'cubuk' }, el('i', { style: `width:${Math.min(100, oran * 100)}%;background:${MAKRO[k].renk}` })), el('small', {}, !o.n ? `hedef ${tr(h[k])} g` : Math.abs(oran - 1) <= 0.1 ? 'hedefte' : `${tr(Math.abs(fark))} g ${fark < 0 ? 'eksik' : 'fazla'}`)); };
   const kcal = o.n ? Object.keys(MAKRO).map((k) => [k, o[k] * MAKRO[k].kcal]) : [], top = kcal.reduce((t, [, n]) => t + n, 0), yuzde = (n) => Math.round((n / top) * 100);
   const enCok = H.enCokMakro(ogunler.filter((x) => x.gun >= p.bas && x.gun <= p.bit), mk.hangi);
-  return [baslik('Makroların', geri),
+  return [baslik('besin', 'Makroların'),
     el('div', { class: 'kutu' }, dilimli('Dönem', { hafta: 'Hafta', ay: 'Ay', '6ay': '6 ay' }, mk.tur, (k) => degis({ tur: k, kayma: 0 })), donemSec(donemAdi(mk.tur, p), mk.kayma, (n) => degis({ kayma: n })),
       el('p', { class: 'ikincil', style: 'margin:4px 0 12px' }, o.n ? `Biten ${tr(o.n)} günün günlük ortalaması. Birine dokun, grafiği değişsin.` : mk.kayma ? 'Bu dönemde ortalamaya girecek gün yok.' : 'Henüz biten gün yok. Ortalama, günü tamamlayınca görünür.'),
       el('div', { class: 'makro-kartlar' }, Object.keys(MAKRO).map(kart)),
@@ -59,13 +58,13 @@ export function siparisSozu(o, sinir) { // sınır koyduysa kalan, koymadıysa o
   if (sinir) return o.toplam > sinir ? `Aylık sınırını ${lira(o.toplam - sinir)} geçtin` : `Aylık sınırına ${lira(sinir - o.toplam)} kaldı`;
   return o.ort ? `${tr(o.adet)} sipariş, ortalama ${lira(o.ort)}` : `${tr(o.adet)} sipariş`;
 }
-export function siparisSayfasi({ ogunler, sinir, bugun, geri, yenile, ac, sinirKoy }) {
+export function siparisSayfasi({ ogunler, sinir, bugun, baslik, yenile, ac, sinirKoy }) {
   const p = H.donem('ay', bugun, sp.kayma), o = H.harcamaOzeti(ogunler, p.bas, p.bit), once = H.donem('ay', bugun, sp.kayma - 1), surer = p.bit >= bugun;
   // Ay bitmediyse geçen ayın aynı gününe kadar olan kısmıyla kıyasla
   const onceBit = surer ? [once.bit, H.gunKaydir(once.bas, H.gunNo(bugun) - H.gunNo(p.bas))].sort()[0] : once.bit, e = H.harcamaOzeti(ogunler, once.bas, onceBit), fark = o.toplam - e.toplam, y = H.yerKalorisi(ogunler, p.bas, p.bit, bugun);
   const aylar = Array.from({ length: 6 }, (_, i) => { const a = H.donem('ay', bugun, sp.kayma - 5 + i); return { bas: a.bas, bit: a.bit, deger: H.harcamaOzeti(ogunler, a.bas, a.bit).toplam }; }), ayAdi = tarih(p.bas, { month: 'long' });
   const giris = el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: 'Örneğin 4.000', value: sinir ? tr(sinir) : '' }), hata = el('p', { class: 'hata', role: 'alert' });
-  return [baslik('Siparişler', geri),
+  return [baslik('siparis', 'Siparişler'),
     el('div', { class: 'kutu' }, donemSec(tarih(p.bas, { month: 'long', year: 'numeric' }), sp.kayma, (n) => { sp.kayma = n; yenile(); }),
       el('p', { class: 'buyuk harcama' }, tr(o.toplam), el('small', {}, ' ₺')), el('p', { style: 'text-align:center' }, o.adet ? `${tr(o.adet)} kez sipariş verdin ya da dışarıda yedin${o.ort ? `, ortalama ${lira(o.ort)}` : ''}.` : `${ayAdi} ayında sipariş kaydın yok.`),
       sinir ? el('div', { class: 'sinir' }, el('div', { class: 'cubuk' }, el('i', { style: `width:${Math.min(100, (o.toplam / sinir) * 100)}%;background:${o.toplam > sinir ? 'var(--mercan)' : 'var(--su)'}` })), el('p', {}, `${siparisSozu(o, sinir)}.`)) : '',

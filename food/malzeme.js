@@ -127,7 +127,11 @@ const LISTE = [
 export const BIRIM = { g: 'gram', ml: 'ml', adet: 'adet', dilim: 'dilim', yk: 'yemek kaşığı', tk: 'tatlı kaşığı', ck: 'çay kaşığı', bardak: 'su bardağı', avuc: 'avuç' };
 const HARF = { a: 'adet', d: 'dilim', y: 'yk', t: 'tk', c: 'ck', b: 'bardak', v: 'avuc', m: 'ml' };
 const TAHMIN = { adet: 100, dilim: 30, yk: 15, tk: 10, ck: 5, bardak: 200, avuc: 30, ml: 1 }; // ölçüsü bilinmeyen malzemede kaba değer, kullanıcıya "kontrol et" denir
-export const MALZEME = LISTE.map(([emoji, ad, tk, b, olc, es]) => ({ emoji, ad, tk: tk.split(','), b, es, olc: Object.fromEntries(Object.entries(olc).map(([k, n]) => [HARF[k], n])) }));
+// Seçicideki bölümler; her biri listede bu malzemeyle başlar
+const BOLUM_BASI = { 'Yumurta': 'Süt ve yumurta', 'Tereyağı': 'Yağ ve tatlı', 'Yulaf': 'Tahıl ve bakliyat', 'Tavuk göğsü (çiğ)': 'Et ve balık', 'Badem': 'Kuruyemiş', 'Bal': 'Yağ ve tatlı', 'Muz': 'Meyve', 'Domates': 'Sebze' };
+export const BOLUMLER = ['Et ve balık', 'Süt ve yumurta', 'Tahıl ve bakliyat', 'Meyve', 'Sebze', 'Kuruyemiş', 'Yağ ve tatlı'];
+let bolum = '';
+export const MALZEME = LISTE.map(([emoji, ad, tk, b, olc, es]) => ({ emoji, ad, bolum: (bolum = BOLUM_BASI[ad] ?? bolum), tk: tk.split(','), b, es, olc: Object.fromEntries(Object.entries(olc).map(([k, n]) => [HARF[k], n])) }));
 export const ozelMalzeme = (o) => ({ emoji: '🏷️', ad: o.ad, tk: [sade(o.ad)], b: o.b, olc: o.tane ? { adet: o.tane } : {}, ozel: true });
 
 export function sade(m) { return String(m ?? '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
@@ -186,19 +190,43 @@ export function topla(satirlar, porsiyon = 1) { const [kcal, protein, karb, yag]
 const kisaAd = (ad) => ad.replace(/ \(.*\)$/, '');
 export function tabakAdi(satirlar) { const a = [...new Set(satirlar.map((s) => kisaAd(s.ad)))].slice(0, 3).map((x, i) => (i ? x.toLocaleLowerCase('tr') : x)); return a.join(', ').slice(0, 60); }
 
-/* ---------- Dolap ---------- d.dolap: [{ ad, miktar, birim, n: { ogun: kaç kez }, sabit: [ogun], gizli: [ogun] }]
-   Öğüne göre değişir: elle konanlar önde, sonra o öğünde en çok kullanılanlar, kalan yeri başlangıç önerileri doldurur. */
+/* ---------- Dolap ---------- d.dolap: [{ ad, miktar, birim, elle, n: { ogun: kaç kez }, sabit: [ogun], gizli: [ogun] }]
+   Öğüne göre değişir: elle konanlar önde, sonra o öğünde en çok kullanılanlar, kalan yeri başlangıç önerileri doldurur.
+   Kişi sıraladıysa (d.dolapSira) onun sırası geçer. Dokunuşta eklenen miktarı yalnız kişi değiştirir (elle), yenen miktar onu büyütmez. */
 const ONERI = { kahvalti: ['Yumurta', 'Yulaf', 'Süt (tam yağlı)', 'Muz', 'Beyaz peynir (feta)', 'Tam buğday ekmeği', 'Bal', 'Domates', 'Fıstık ezmesi'], ogle: ['Tavuk göğsü (pişmiş)', 'Pirinç pilavı (yağsız, pişmiş)', 'Bulgur (pişmiş)', 'Yoğurt (tam yağlı)', 'Zeytinyağı', 'Domates', 'Salatalık', 'Tam buğday ekmeği', 'Ton balığı (konserve, suda, süzülmüş)'], aksam: ['Tavuk göğsü (çiğ)', 'Dana kıyma (%20 yağlı, çiğ)', 'Makarna (haşlanmış)', 'Mercimek (haşlanmış)', 'Patates (çiğ)', 'Zeytinyağı', 'Yoğurt (tam yağlı)', 'Marul', 'Somon (çiğ)'], ara: ['Süzme yoğurt', 'Muz', 'Elma', 'Badem', 'Ceviz', 'Hurma (medjool)', 'Kefir (az yağlı)', 'Fıstık ezmesi', 'Sütlü çikolata'] };
 const RAF = { 'Yulaf': [50, 'g'], 'Tavuk göğsü (pişmiş)': [150, 'g'], 'Tavuk göğsü (çiğ)': [150, 'g'], 'Dana kıyma (%20 yağlı, çiğ)': [150, 'g'], 'Pirinç pilavı (yağsız, pişmiş)': [150, 'g'], 'Bulgur (pişmiş)': [150, 'g'], 'Makarna (haşlanmış)': [200, 'g'], 'Mercimek (haşlanmış)': [200, 'g'], 'Yoğurt (tam yağlı)': [200, 'g'], 'Süzme yoğurt': [150, 'g'], 'Badem': [30, 'g'], 'Marul': [100, 'g'], 'Somon (çiğ)': [150, 'g'], 'Tam buğday ekmeği': [1, 'dilim'], 'Yeşil zeytin': [5, 'adet'] };
-export function dolapIcerigi(dolap, ogun, ozel = [], enCok = 11) {
-  const bak = (ad) => dolap.find((x) => x.ad === ad), l = dolap.filter((x) => !x.gizli?.includes(ogun) && (x.sabit?.includes(ogun) || x.n?.[ogun])).sort((a, b) => Boolean(b.sabit?.includes(ogun)) - Boolean(a.sabit?.includes(ogun)) || (b.n?.[ogun] || 0) - (a.n?.[ogun] || 0));
-  const sabit = l.filter((x) => x.sabit?.includes(ogun)).length, sonuc = l.slice(0, Math.max(enCok, sabit));
-  for (const ad of ONERI[ogun]) if (sonuc.length < Math.min(enCok, 9) && !sonuc.some((x) => x.ad === ad) && !bak(ad)?.gizli?.includes(ogun)) sonuc.push(bak(ad) || { ad, ...rafMiktari(malzemeBul(ad)) });
-  return sonuc.map((x) => ({ ...x, m: malzemeBul(x.ad, ozel) })).filter((x) => x.m);
+export function dolapIcerigi(dolap, ogun, ozel = [], sira = [], enCok = 11) {
+  const bak = (ad) => dolap.find((x) => x.ad === ad), gizli = (ad) => bak(ad)?.gizli?.includes(ogun), sonuc = sira.filter((ad) => !gizli(ad)).map((ad) => bak(ad) || { ad });
+  const l = dolap.filter((x) => !sira.includes(x.ad) && !gizli(x.ad) && (x.sabit?.includes(ogun) || x.n?.[ogun])).sort((a, b) => Boolean(b.sabit?.includes(ogun)) - Boolean(a.sabit?.includes(ogun)) || (b.n?.[ogun] || 0) - (a.n?.[ogun] || 0));
+  sonuc.push(...l.slice(0, Math.max(enCok - sonuc.length, l.filter((x) => x.sabit?.includes(ogun)).length)));
+  for (const ad of ONERI[ogun]) if (sonuc.length < Math.min(enCok, 9) && !sonuc.some((x) => x.ad === ad) && !gizli(ad)) sonuc.push(bak(ad) || { ad });
+  return sonuc.map((x) => { const m = malzemeBul(x.ad, ozel); return m && { ad: x.ad, m, ...(x.elle && x.miktar > 0 ? { miktar: x.miktar, birim: x.birim } : rafMiktari(m)) }; }).filter(Boolean);
 }
 export function rafMiktari(m) { const r = RAF[m.ad]; return r ? { miktar: r[0], birim: r[1] } : normalMiktar(m); }
-export function dolabaIsle(dolap, satirlar, ogun) { // yenen malzemeyi o öğünün rafında öne alır
+export function dolabaIsle(dolap, satirlar, ogun) { // yenen malzemeyi o öğünün rafında öne alır; kişinin çıkardığını geri getirmez
   const y = dolap.map((x) => ({ ...x, n: { ...x.n } }));
-  for (const s of satirlar) { let e = y.find((x) => x.ad === s.ad); if (!e) y.push(e = { ad: s.ad, n: {} }); e.miktar = s.miktar; e.birim = s.birim; e.n[ogun] = (e.n[ogun] || 0) + 1; if (e.gizli) e.gizli = e.gizli.filter((o) => o !== ogun); }
+  for (const s of satirlar) { let e = y.find((x) => x.ad === s.ad); if (!e) y.push(e = { ad: s.ad, n: {} }); e.n[ogun] = (e.n[ogun] || 0) + 1; }
   return y;
 }
+export function tasi(l, eski, yeni) { const y = [...l], [x] = y.splice(eski, 1); y.splice(yeni, 0, x); return y; }
+// Kişinin kendi ürünü değişince dolabı ve tarifleri de düzelir; yeni null ise ürün silinir, tariflerdeki değerleri kalır
+export function urunDegistir({ malzemeler, dolap, tarifler, dolapSira = {} }, ad, yeni) {
+  const m = yeni && ozelMalzeme(yeni), sira = (l) => (yeni ? l.map((x) => (x === ad ? yeni.ad : x)) : l.filter((x) => x !== ad));
+  return {
+    malzemeler: yeni ? malzemeler.map((x) => (x.ad === ad ? yeni : x)) : malzemeler.filter((x) => x.ad !== ad),
+    dolap: yeni ? dolap.map((x) => (x.ad === ad ? { ...x, ad: yeni.ad } : x)) : dolap.filter((x) => x.ad !== ad),
+    dolapSira: Object.fromEntries(Object.entries(dolapSira).map(([o, l]) => [o, sira(l)])),
+    tarifler: yeni ? tarifler.map((t) => ({ ...t, malzeme: t.malzeme.map((s) => (s.ad !== ad ? s : s.birim === 'g' || m.olc[s.birim] ? satirKur(m, s.miktar, s.birim) : { ...s, ad: m.ad, b: m.b })) })) : tarifler,
+  };
+}
+
+/* ---------- Miktar ---------- */
+// Tuş takımındaki hazır miktarlar
+export function hazirMiktar(m, birim) {
+  if (birim === 'ml') return [100, 150, 200, 250, 330]; if (birim !== 'g') return [0.5, 1, 2, 3, 4];
+  const az = m && !m.olc.adet && (!m.olc.bardak || m.b[0] > 800) && m.olc.yk && m.olc.yk <= 20; return az ? [5, 10, 15, 20, 30] : m?.b[0] > 500 ? [10, 20, 30, 40, 50] : [50, 100, 150, 200, 250];
+}
+// Ölçü değişince aynı ağırlığın yeni ölçüdeki karşılığı; adet gibi ölçüler yarıma yuvarlanır
+export function cevir(m, miktar, birim, yeni) { const g = gramla(m, miktar, birim), bir = gramla(m, 1, yeni); return yeni === 'g' || yeni === 'ml' ? Math.max(1, Math.round(g / bir)) : Math.max(0.5, Math.round((g / bir) * 2) / 2); }
+export const adimi = (miktar, birim, yon) => (birim === 'g' || birim === 'ml' ? (miktar + yon * 10 > 0 ? miktar + yon * 10 : miktar) : Math.max(0.5, miktar + yon * (miktar < 1 || (miktar === 1 && yon < 0) ? 0.5 : 1)));
+export const olcekle = (satirlar, k) => satirlar.map((s) => ({ ad: s.ad, miktar: Math.round(s.miktar * k * 100) / 100, birim: s.birim, gram: Math.round(s.gram * k * 10) / 10, b: s.b }));

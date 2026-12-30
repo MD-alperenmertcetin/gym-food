@@ -29,3 +29,28 @@ test('dolap öğüne göre değişir; kullanılan öne, konan en öne geçer, gi
   let d = M.dolabaIsle([], [{ ad: 'Çilek', miktar: 100, birim: 'g' }], 'kahvalti'); assert.equal(ad(d, 'kahvalti')[0], 'Çilek'); assert.ok(!ad(d, 'aksam').includes('Çilek'));
   d = [...d, { ad: 'Kivi', miktar: 1, birim: 'adet', sabit: ['kahvalti'] }, { ad: 'Yumurta', gizli: ['kahvalti'] }]; assert.deepEqual(ad(d, 'kahvalti').slice(0, 2), ['Kivi', 'Çilek']); assert.ok(!ad(d, 'kahvalti').includes('Yumurta'));
 });
+
+test('yenen miktar dolaptaki dokunuşu büyütmez; miktarı yalnız kişi değiştirir', () => {
+  const bul = (d) => M.dolapIcerigi(d, 'ara').find((x) => x.ad === 'Süzme yoğurt'); let d = []; assert.equal(bul(d).miktar, 150);
+  for (let i = 0; i < 3; i++) d = M.dolabaIsle(d, [{ ad: 'Süzme yoğurt', miktar: 300, birim: 'g' }], 'ara'); assert.equal(bul(d).miktar, 150); assert.equal(d[0].n.ara, 3);
+  assert.equal(bul([{ ad: 'Süzme yoğurt', miktar: 600, birim: 'g', n: { ara: 2 } }]).miktar, 150); // eski sürümde büyümüş kayıt kendiliğinden düzelir
+  assert.equal(bul([{ ad: 'Süzme yoğurt', miktar: 180, birim: 'g', elle: true, n: {} }]).miktar, 180);
+});
+test('kişinin sırası geçerli; çıkarılan yenince geri gelmez', () => {
+  const ad = (d, s) => M.dolapIcerigi(d, 'kahvalti', [], s).map((x) => x.ad), ilk = ad([]), s = M.tasi(ilk, 0, 3); assert.deepEqual(ad([], s), s); assert.equal(s[3], ilk[0]);
+  const d = M.dolabaIsle([{ ad: 'Bal', n: {}, gizli: ['kahvalti'] }], [{ ad: 'Bal' }, { ad: 'Çilek' }], 'kahvalti'); assert.ok(!ad(d, s).includes('Bal')); assert.equal(ad(d, s).at(-1), 'Çilek');
+});
+test('kendi ürünü düzelince tarif ve dolap da düzelir, silinince tarifin sayıları kalır', () => {
+  const k = { malzemeler: [{ ad: 'Toz', b: [400, 80, 8, 6], tane: 30 }], dolap: [{ ad: 'Toz', n: {}, sabit: ['ara'] }], dolapSira: { ara: ['Muz', 'Toz'] }, tarifler: [{ id: '1', ad: 'Shake', porsiyon: 1, malzeme: [{ ad: 'Toz', miktar: 2, birim: 'adet', gram: 60, b: [400, 80, 8, 6] }] }] };
+  const y = M.urunDegistir(k, 'Toz', { ad: 'Whey', b: [380, 75, 9, 5], tane: 25 }); assert.deepEqual(y.dolapSira.ara, ['Muz', 'Whey']); assert.equal(y.dolap[0].ad, 'Whey'); assert.deepEqual(y.tarifler[0].malzeme[0], { ad: 'Whey', miktar: 2, birim: 'adet', gram: 50, b: [380, 75, 9, 5] });
+  const z = M.urunDegistir(k, 'Toz', null); assert.deepEqual([z.malzemeler, z.dolap, z.dolapSira.ara], [[], [], ['Muz']]); assert.equal(z.tarifler[0].malzeme[0].gram, 60);
+});
+test('miktar: çevirme, adım, hazır tuşlar ve ölçekleme', () => {
+  const y = M.malzemeBul('Yumurta'); assert.equal(M.cevir(y, 2, 'adet', 'g'), 100); assert.equal(M.cevir(y, 120, 'g', 'adet'), 2.5); assert.equal(M.adimi(1, 'adet', -1), 0.5); assert.equal(M.adimi(0.5, 'adet', 1), 1); assert.equal(M.adimi(2, 'adet', -1), 1); assert.equal(M.adimi(10, 'g', -1), 10); assert.equal(M.adimi(150, 'g', 1), 160);
+  assert.equal(M.hazirMiktar(M.malzemeBul('Zeytinyağı'), 'g')[0], 5); assert.equal(M.hazirMiktar(M.malzemeBul('Tavuk göğsü (çiğ)'), 'g')[0], 50); assert.equal(M.olcekle([{ ad: 'Yumurta', miktar: 2, birim: 'adet', gram: 100, b: y.b }], 0.5)[0].gram, 50);
+  assert.ok(M.MALZEME.every((m) => M.BOLUMLER.includes(m.bolum))); assert.equal(M.malzemeBul('Kuru incir').bolum, 'Yağ ve tatlı');
+});
+test('kişinin düzeni: bozuk ya da eksik kayıt varsayılana döner', async () => {
+  const H = await import('../food/hesap.js'); assert.deepEqual(H.duzenOku(undefined), { menu: ['mutfak', 'oruc', 'kilo'], kartlar: H.KARTLAR, gizli: [], su: [200, 500] });
+  const y = H.duzenOku({ menu: ['besin', 'besin', 'x', 'kilo'], kartlar: ['su'], gizli: ['ogunler', 'oruc'], su: [330, 9] }); assert.deepEqual(y.menu, ['besin', 'kilo']); assert.equal(y.kartlar[0], 'su'); assert.equal(y.kartlar.length, 6); assert.deepEqual(y.gizli, ['oruc']); assert.deepEqual(y.su, [200, 500]); assert.deepEqual(H.duzenOku({ menu: [] }).menu, []);
+});

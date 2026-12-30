@@ -45,20 +45,18 @@
         <button type="button" id="egz-serit" class="egz-serit"></button>
       </div>
       <button type="button" id="ozet-kart" class="kutu oruc-kart ozet-kart" hidden></button>
-      <button type="button" id="seri-kart" class="kutu seri-kart" hidden></button>
-      <button type="button" id="suru-kart" class="kutu oruc-kart" hidden></button>
-      <button type="button" id="oruc-kart" class="kutu oruc-kart" hidden></button>
-      <div class="kutu su">
-        <i id="su-dolgu" class="su-dolgu"></i>
-        <div class="su-ust"><h2>Su</h2><span id="su-yazi"></span><button type="button" id="su-geri" class="geri-al" data-ses="geri">Geri al</button></div>
-        <div class="su-dugme">
-          <button type="button" data-su="200" data-ses="su"><img src="gorsel/i-bardak.webp" alt="" draggable="false"><span><b>Bardak</b><small>200 ml</small></span></button>
-          <button type="button" data-su="500" data-ses="su"><img src="gorsel/i-sise.webp" alt="" draggable="false"><span><b>Şişe</b><small>500 ml</small></span></button>
+      <div id="kartlar">
+        <button type="button" id="seri-kart" data-kart="seri" class="kutu seri-kart" hidden></button>
+        <button type="button" id="suru-kart" data-kart="suru" class="kutu oruc-kart" hidden></button>
+        <button type="button" id="oruc-kart" data-kart="oruc" class="kutu oruc-kart" hidden></button>
+        <div class="kutu su" data-kart="su">
+          <i id="su-dolgu" class="su-dolgu"></i>
+          <div class="su-ust"><h2>Su</h2><span id="su-yazi"></span><button type="button" id="su-geri" class="geri-al" data-ses="geri">Geri al</button></div>
+          <div id="su-dugme" class="su-dugme"></div>
         </div>
+        <div data-kart="ogunler"><h2 class="baslik">Öğünler</h2><div id="ogunler" class="liste"></div></div>
+        <button type="button" id="siparis-kart" data-kart="siparis" class="kutu oruc-kart siparis-kart"></button>
       </div>
-      <h2 class="baslik">Öğünler</h2>
-      <div id="ogunler" class="liste"></div>
-      <button type="button" id="siparis-kart" class="kutu oruc-kart siparis-kart"></button>
     </div>
   </section>
   <section id="g-mutfak" class="sayfa" hidden></section>
@@ -70,17 +68,16 @@
   <section id="g-egzersiz" class="sayfa" hidden></section>
   <section id="g-kilo" class="sayfa" hidden></section>
   <section id="g-ayar" class="sayfa" hidden></section>
+  <section id="g-duzen" class="sayfa" hidden></section>
   <section id="g-kurulum" hidden></section>
 </main>
 <nav id="menu" aria-label="Sayfalar" hidden>
   <i class="isaret" aria-hidden="true"></i>
   <a href="../" aria-label="Ana ekrana dön"><img src="gorsel/i-ev.webp" alt="" draggable="false">Ana</a>
   <button type="button" data-git="bugun"><img src="gorsel/i-dolukase.webp" alt="" draggable="false">Bugün</button>
-  <button type="button" data-git="mutfak"><img src="gorsel/i-kahvalti.webp" alt="" draggable="false">Mutfak</button>
-  <button type="button" data-git="oruc"><img src="gorsel/i-sure.webp" alt="" draggable="false">Oruç</button>
-  <button type="button" data-git="kilo"><img src="gorsel/i-tarti.webp" alt="" draggable="false">Kilo</button>
 </nav>
 <dialog id="ogun-d" aria-labelledby="ogun-baslik"></dialog>
+<dialog id="tus-d" aria-labelledby="tus-baslik"></dialog>
 <dialog id="onay-d"></dialog>
 <dialog id="kutla-d"></dialog>
 <div id="bildirim" role="status"></div>

@@ -428,6 +428,15 @@ export function yerKalorisi(ogunler, bas, bit, bugun) {
   return dis.length >= 3 && ev.length >= 3 ? { dis: ort(dis), ev: ort(ev), disGun: dis.length, evGun: ev.length } : null;
 }
 
+/* ---------- Kişinin düzeni ---------- alt menü (Ana ve Bugün sabit), Bugün'deki kartların sırası, gizlenenler ve su düğmeleri */
+export const MENU_SECENEK = ['mutfak', 'oruc', 'kilo', 'besin', 'siparis', 'egzersiz', 'seri'], MENU_EN_COK = 3, KARTLAR = ['seri', 'suru', 'oruc', 'su', 'ogunler', 'siparis'];
+export function duzenOku(x) {
+  const temiz = (l, izin) => [...new Set((Array.isArray(l) ? l : []).filter((k) => izin.includes(k)))], su = Array.isArray(x?.su) ? x.su.filter((n) => Number.isFinite(n) && n >= 50 && n <= 2000).slice(0, 2) : [], sira = temiz(x?.kartlar, KARTLAR);
+  return { menu: Array.isArray(x?.menu) ? temiz(x.menu, MENU_SECENEK).slice(0, MENU_EN_COK) : MENU_SECENEK.slice(0, MENU_EN_COK), kartlar: [...sira, ...KARTLAR.filter((k) => !sira.includes(k))], gizli: temiz(x?.gizli, KARTLAR).filter((k) => k !== 'ogunler'), su: su.length === 2 ? su : [200, 500] };
+}
+const nesneMi = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x), sayiVar = (n) => Number.isFinite(n) && n >= 0 && n < 1e15;
+export const satirGecerli = (s) => nesneMi(s) && typeof s.ad === 'string' && s.ad.length <= 60 && sayiVar(s.miktar) && typeof s.birim === 'string' && s.birim.length <= 10 && sayiVar(s.gram) && Array.isArray(s.b) && s.b.length === 4 && s.b.every(sayiVar);
+
 export function yedekGecerli(y) {
   const nesne = (x) => x && typeof x === 'object' && !Array.isArray(x);
   const gun = /^\d{4}-\d{2}-\d{2}$/;
@@ -439,11 +448,13 @@ export function yedekGecerli(y) {
     && yazi(y.profil.ad, 40) && (y.profil.isim == null || yazi(y.profil.isim, 40))
     && Array.isArray(y.hedefler) && y.hedefler.length && y.hedefler.every((h) => nesne(h) && gun.test(h.gun) && sayiMi(h.kcal) && sayiMi(h.su) && sayiMi(h.protein))
     && Array.isArray(y.ogunler) && y.ogunler.every((o) => nesne(o) && yazi(o.id, 60) && yazi(o.ad, 60) && gun.test(o.gun) && sayiMi(o.kcal) && sayiMi(o.zaman) && OGUN.includes(o.ogun) && [o.protein, o.karb, o.yag].every((x) => x == null || sayiMi(x)) && (o.saat == null || (typeof o.saat === 'string' && SAAT.test(o.saat)))
-      && (o.yer == null || Object.hasOwn(YER, o.yer)) && (o.tutar == null || sayiMi(o.tutar)) && (o.porsiyon == null || (sayiMi(o.porsiyon) && o.porsiyon > 0)))
+      && (o.yer == null || Object.hasOwn(YER, o.yer)) && (o.tutar == null || sayiMi(o.tutar)) && (o.porsiyon == null || (sayiMi(o.porsiyon) && o.porsiyon > 0)) && (o.malzeme == null || (Array.isArray(o.malzeme) && o.malzeme.every(satirGecerli))))
     && (y.favori === undefined || (Array.isArray(y.favori) && y.favori.every((x) => yazi(x, 60)))) && (y.siparisSiniri == null || sayiMi(y.siparisSiniri))
-    && (y.tarifler === undefined || (Array.isArray(y.tarifler) && y.tarifler.every((t) => nesne(t) && yazi(t.id, 60) && yazi(t.ad, 60) && sayiMi(t.porsiyon) && t.porsiyon > 0 && Array.isArray(t.malzeme) && t.malzeme.length && t.malzeme.every((s) => nesne(s) && yazi(s.ad, 60) && sayiMi(s.miktar) && yazi(s.birim, 10) && sayiMi(s.gram) && besin(s.b)))))
+    && (y.tarifler === undefined || (Array.isArray(y.tarifler) && y.tarifler.every((t) => nesne(t) && yazi(t.id, 60) && yazi(t.ad, 60) && sayiMi(t.porsiyon) && t.porsiyon > 0 && Array.isArray(t.malzeme) && t.malzeme.length && t.malzeme.every(satirGecerli))))
     && (y.malzemeler === undefined || (Array.isArray(y.malzemeler) && y.malzemeler.every((m) => nesne(m) && yazi(m.ad, 60) && besin(m.b) && (m.tane == null || sayiMi(m.tane)))))
     && (y.dolap === undefined || (Array.isArray(y.dolap) && y.dolap.every((x) => nesne(x) && yazi(x.ad, 60) && (x.miktar == null || (sayiMi(x.miktar) && yazi(x.birim, 10))) && nesne(x.n) && Object.values(x.n).every(sayiMi) && [x.sabit, x.gizli].every((l) => l === undefined || (Array.isArray(l) && l.every((o) => OGUN.includes(o)))))))
+    && (y.dolapSira === undefined || (nesne(y.dolapSira) && Object.entries(y.dolapSira).every(([o, l]) => OGUN.includes(o) && Array.isArray(l) && l.every((x) => yazi(x, 60)))))
+    && (y.duzen === undefined || (nesne(y.duzen) && Object.values(y.duzen).every((l) => Array.isArray(l) && l.every((x) => yazi(x, 20) || sayiMi(x)))))
     && (y.plan == null || (nesne(y.plan) && [0, ...ORUC_SAATLERI].includes(y.plan.oruc) && typeof y.plan.bas === 'string' && SAAT.test(y.plan.bas) && [2, 3, 4, 5].includes(y.plan.ogun) && typeof y.plan.kuruldu === 'string' && gun.test(y.plan.kuruldu)))
     && (y.egzersiz === undefined || (Array.isArray(y.egzersiz) && y.egzersiz.every((e) => nesne(e) && yazi(e.id, 60) && gun.test(e.gun) && sayiMi(e.zaman) && typeof e.tur === 'string' && Object.hasOwn(EGZERSIZ, e.tur) && sayiMi(e.dk) && e.dk <= 1440 && sayiMi(e.kcal))))
     && (y.ayar === undefined || (nesne(y.ayar) && Object.values(y.ayar).every((x) => typeof x === 'boolean')))

@@ -8,6 +8,7 @@ Antrenman ve beslenme takibi tek uygulamada. Yalnız telefon düzeni var. Hesap 
 
 - `index.html`, `ana/` ana ekran ve ortak yedek
 - `gym/` antrenman bölümü, Trak Fitness'tan (haktanerk/antrenmanlistesi)
+- `food/mutfak.js` dolap, tarifler ve kişinin kendi ürünleri; `food/tus.js` miktar tuş takımı; `food/surukle.js` basılı tutma ve sürükleme; `food/duzen.js` alt menü, Bugün kartları ve su düğmeleri (`duzen`, `dolapSira`). Dolapta dokununca eklenen miktarı yalnız kişi değiştirir (`elle`). Öğünler malzemelerini 45 gün saklar, sonra yalnız toplam kalır.
 - `ortak/karakter.js` bütün uygulamada ortak köpek ve takma ad (`gym-food-ben`). Yeni köpek eklemek: buraya, `gym/js/sozler.js` ve `food/sozler.js`'e sözleri, `gym/gorsel/<ad>-<poz>[-ember|-glacier].webp` görselleri, `food/dolap.js`'e şapka yerleri ve sunucuda `uye_avatar_check`. Görseller Gemini ile üretildi
 - `gym/js/hafif.js` hafif hafta: ne zaman önerileceği, set ve kilo azaltma. Hafif seanslar `workout_data.hafif` ile işaretlenir, düşük kiloları "son kilo" sayılmaz.
 - `gym/js/aylik.js` aylık özet görseli. Çizim yardımcıları `gym/js/paylasimkarti.js` içinde.
