@@ -10,7 +10,8 @@ import { openWorkoutMode } from './odak.js';
 import { getProgramList } from './olusturucu.js';
 import { escapeHtml, getLocalDateKey } from './ortak.js';
 import { foodBugun, gunZamani } from '../../ortak/kopru.js';
-import { suruHali } from '../../ortak/suru-baglanti.js';
+import { suruHalleri } from '../../ortak/suru-baglanti.js';
+import { ozetle } from '../../ortak/suru-hesap.js';
 
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
 const gunAdi = (d, i) => d.name || d.title || d.shortLabel || `Gün ${i + 1}`;
@@ -77,8 +78,8 @@ function kardiyoKarti() {
 }
 
 function suruKarti() { // yalnız sürüsü olana
-  const s = suruHali(); if (!s) return null; const a = document.createElement('a'); a.className = 'kardiyo-kart'; a.href = '../suru/';
-  a.innerHTML = `<span><b>Sürü: ${s.zincir} günlük zincir</b><small>${s.benTamam ? 'Sen bugün tamamsın' : 'Sürü bugün seni bekliyor'}, ${s.kalan ? `ortak ${s.kalan} hak var` : 'hak kalmadı'}</small></span><i aria-hidden="true">›</i>`; return a;
+  const o = ozetle(suruHalleri()); if (!o) return null; const a = document.createElement('a'); a.className = 'kardiyo-kart'; a.href = '../suru/';
+  a.innerHTML = `<span><b>${escapeHtml(o.baslik)}</b><small>${escapeHtml(o.kart)}</small></span><i aria-hidden="true">›</i>`; return a;
 }
 
 export function renderHomeMenu() {

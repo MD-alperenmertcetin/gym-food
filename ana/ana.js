@@ -4,8 +4,8 @@ import { antrenmanlariEsitle, foodBugun, gunZamani, gymOku, siradakiAntrenman } 
 import { yedekAlindi, yedekCoz, yedekGerekli, yedekHazirla, yedekSustur, yedekUygula } from '../ortak/yedek.js';
 
 import { durum, hesapKur } from './hesap.js';
-import { suruEsitle, suruHali, uyelik } from '../ortak/suru-baglanti.js';
-import { adlar } from '../ortak/suru-hesap.js';
+import { suruEsitle, suruHalleri, uyelikler } from '../ortak/suru-baglanti.js';
+import { ozetle } from '../ortak/suru-hesap.js';
 
 const $ = (s) => document.getElementById(s), tr = (n, k = 0) => n.toLocaleString('tr-TR', { maximumFractionDigits: k });
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
@@ -42,9 +42,7 @@ function foodCiz() {
 }
 function hatirlat() { const g = yedekGerekli(); $('hatirlat').hidden = g === null; if (g !== null) $('hatirlat-yazi').textContent = Number.isFinite(g) ? `${g} gündür yedek almadın` : 'Kayıtlarını yedekle'; }
 function suruCiz() {
-  const s = suruHali(); if (!s) { $('suru-baslik').textContent = uyelik() ? 'Sürün' : 'Sürü kur'; $('suru-alt').textContent = uyelik() ? 'Zincire bak' : 'Arkadaşlarınla zinciri birlikte tut'; return; }
-  const l = s.bekleyen.map((u) => (u.id === s.ben ? 'sen' : u.takma)); $('suru-baslik').textContent = `${tr(s.zincir)} günlük zincir`;
-  $('suru-alt').textContent = l.length > 2 ? `Bugün ${l.length} kişi bekleniyor` : l.length ? `Bugün beklenen: ${adlar(l)}` : s.tamam.length ? 'Bugün herkes tamam' : 'Bugün ilk sen ol';
+  const o = ozetle(suruHalleri()), uye = uyelikler().length > 0; $('suru-baslik').textContent = o?.baslik ?? (uye ? 'Sürün' : 'Sürü kur'); $('suru-alt').textContent = o?.alt ?? (uye ? 'Zincire bak' : 'Arkadaşlarınla zinciri birlikte tut');
 }
 const ciz = () => { antrenmanlariEsitle(); gymCiz(); foodCiz(); hatirlat(); suruCiz(); };
 

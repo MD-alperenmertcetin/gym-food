@@ -7,7 +7,8 @@ import { cubukGrafik, donemAdi } from './egzersiz.js';
 import { planAc, halka, saatGrafigi, sureYaz, sureUzun, pencere } from './oruc.js';
 import { lira, makroAc, makroSatiri, makroSayfasi, siparisAc, siparisSayfasi, siparisSozu } from './besin.js';
 import { mutfakAc, mutfakSayfasi, tarifOgunu } from './mutfak.js';
-import { suruEsitle, suruHali } from '../ortak/suru-baglanti.js';
+import { suruEsitle, suruHalleri } from '../ortak/suru-baglanti.js';
+import { ozetle } from '../ortak/suru-hesap.js';
 import { otomatikYedek } from '../ortak/hesap.js';
 import { cal, titret, hisAyari, hisKur, titresimVar } from './his.js';
 import { kaydirKur, kayiyor } from './kaydir.js';
@@ -137,8 +138,8 @@ function bugunCiz(soz) {
     el('span', { class: 'deger' }, tr(x.kcal)))) : [el('p', { class: 'bos-yazi' }, 'Henüz öğün yok. İlkini yukarıdan ekle.')]));
 }
 function suruKartCiz() { // yalnız sürüsü olana
-  const s = gun === H.gunAnahtari() ? suruHali() : null; $('#suru-kart').hidden = !s; if (!s) return;
-  $('#suru-kart').replaceChildren(resim('k-sevinc'), el('span', {}, el('b', {}, `Sürü: ${tr(s.zincir)} günlük zincir`), el('small', {}, `${s.benTamam ? 'Sen bugün tamamsın' : 'Sürü bugün seni bekliyor'}, ${s.kalan ? `ortak ${s.kalan} hak var` : 'hak kalmadı'}`)));
+  const o = gun === H.gunAnahtari() ? ozetle(suruHalleri()) : null; $('#suru-kart').hidden = !o; if (!o) return;
+  $('#suru-kart').replaceChildren(resim('k-sevinc'), el('span', {}, el('b', {}, o.baslik), el('small', {}, o.kart)));
 }
 function siparisKartCiz() {
   const bg = H.gunAnahtari(), p = H.donem('ay', bg), o = H.harcamaOzeti(d.ogunler, p.bas, p.bit), ay = new Date(`${p.bas}T00:00:00Z`).toLocaleDateString('tr-TR', { timeZone: 'UTC', month: 'long' });

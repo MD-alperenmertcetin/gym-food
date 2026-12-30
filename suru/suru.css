@@ -12,6 +12,7 @@ button:active{transform:translateY(4px);box-shadow:0 0 0 var(--alt)}button:disab
 .sade{background:none;box-shadow:none;color:var(--ikincil)}.tehlike{color:#B52F1E}
 :focus-visible{outline:3px solid #2A86DB;outline-offset:2px}
 .ikincil{color:var(--ikincil)}
+.suruler{display:flex;gap:8px;overflow-x:auto;margin:12px -14px 0;padding:0 14px 4px;scrollbar-width:none}.suruler button{flex:none;max-width:200px;min-height:54px;padding:4px 16px;background:rgb(255 255 255/.16);box-shadow:none;color:#fff;text-align:left}.suruler :is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}.suruler small{font-weight:400}.suruler [aria-pressed=true]{background:var(--sari);color:var(--murekkep)}
 /* Üst sahne: köpekler yan yana */
 .sahne{position:relative;background:var(--gece);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 14px 0;overflow:hidden}
 .ust{display:flex;align-items:center;gap:12px}.ust h1{flex:1}.yuvarlak{flex:none;display:grid;place-items:center;width:48px;min-height:48px;padding:0;border-radius:50%;background:rgb(255 255 255/.18);box-shadow:none;color:#fff;font-size:1.75rem;text-decoration:none;line-height:1}

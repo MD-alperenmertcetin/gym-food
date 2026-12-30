@@ -65,3 +65,14 @@ export function siralama(uyeler, olcu, bas) {
   return l.map((x) => ({ ...x, sira: l.findIndex((y) => y.n === x.n) + 1, birinci: x.n > 0 && x.n === l[0].n }));
 }
 export const adlar = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} ve ${l.at(-1)}` : l[0] || '');
+
+// Ana ekran, Gym ve Food'daki kısa haber. Birden çok sürü varsa hepsini bir satıra toplar
+export function ozetle(l) {
+  if (!l.length) return null; if (l.length === 1) {
+    const [s] = l, kim = s.bekleyen.map((u) => (u.id === s.ben ? 'sen' : u.takma));
+    return { baslik: `${s.zincir} günlük zincir`, alt: kim.length > 2 ? `Bugün ${kim.length} kişi bekleniyor` : kim.length ? `Bugün beklenen: ${adlar(kim)}` : s.tamam.length ? 'Bugün herkes tamam' : 'Bugün ilk sen ol', kart: `${s.benTamam ? 'Sen bugün tamamsın' : 'Sürü bugün seni bekliyor'}, ${s.kalan ? `ortak ${s.kalan} hak var` : 'hak kalmadı'}` };
+  }
+  const beni = l.filter((s) => !s.benTamam).map((s) => s.ad), eksik = l.filter((s) => s.bekleyen.length).map((s) => s.ad), kisa = (a) => (a.length === l.length ? 'hepsi' : adlar(a));
+  const alt = beni.length ? `Bugün seni bekleyen: ${kisa(beni)}` : eksik.length ? `Sen tamamsın, eksiği olan: ${kisa(eksik)}` : 'Bugün bütün sürüler tamam';
+  return { baslik: `${l.length} sürü: ${adlar(l.map((s) => String(s.zincir)))} gün`, alt, kart: alt };
+}
