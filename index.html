@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://vqyzirewhffayukgsksa.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Gym ve Food</title>
@@ -27,6 +27,7 @@
     <img class="resim" src="food/gorsel/i-halter.webp" alt="" draggable="false">
   </a>
   <aside id="hatirlat" hidden><button type="button" id="hatirlat-ac"><img src="food/gorsel/k-otur.webp" alt=""><span><b id="hatirlat-yazi"></b>Telefon kaybolursa geri gelsin</span></button><button type="button" id="hatirlat-sonra" aria-label="Bir hafta sonra hatırlat">Sonra</button></aside>
+  <a id="suru-serit" class="suru-serit" href="suru/"><span class="kopekler"><img src="gym/gorsel/demir-pazi.webp" alt="" draggable="false"><img src="gym/gorsel/boncuk-selam.webp" alt="" draggable="false"></span><span><b id="suru-baslik"></b><small id="suru-alt"></small></span><i aria-hidden="true">›</i></a>
   <a class="yari food" href="food/">
     <span class="ad">Food</span>
     <span class="durum"><b id="food-baslik"></b><span id="food-alt"></span></span>
@@ -37,7 +38,7 @@
 <button type="button" id="yedek-ac" class="kose" aria-label="Yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></button>
 <dialog id="yedek" aria-labelledby="yedek-baslik">
   <h2 id="yedek-baslik">Yedek</h2>
-  <p id="yedek-yazi">Kayıtların yalnız bu telefonda durur. Uygulamayı silersen onlar da gider, ayda bir yedek al.</p>
+  <p id="yedek-yazi">Kayıtların bu telefonda durur. Uygulamayı silersen onlar da gider, ayda bir yedek al.</p>
   <div class="dizi" id="yedek-ilk">
     <button type="button" class="ana" id="yedek-al">Yedeği indir</button>
     <button type="button" id="yedek-yukle">Yedekten geri yükle</button>

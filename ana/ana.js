@@ -3,6 +3,9 @@ import '../ortak/cevrimdisi.js';
 import { antrenmanlariEsitle, foodBugun, gunZamani, gymOku, siradakiAntrenman } from '../ortak/kopru.js';
 import { yedekAlindi, yedekCoz, yedekGerekli, yedekHazirla, yedekSustur, yedekUygula } from '../ortak/yedek.js';
 
+import { suruEsitle, suruHali, uyelik } from '../ortak/suru-baglanti.js';
+import { adlar } from '../ortak/suru-hesap.js';
+
 const $ = (s) => document.getElementById(s), tr = (n, k = 0) => n.toLocaleString('tr-TR', { maximumFractionDigits: k });
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
 const gunMetni = (t) => t.toDateString();
@@ -37,7 +40,12 @@ function foodCiz() {
   $('food-olcek').replaceChildren(olcek('Protein', 'protein', f.protein, f.proteinHedef, `${tr(f.protein)}/${tr(f.proteinHedef)} g`), olcek('Karb.', 'karb', f.karb, f.karbHedef, `${tr(f.karb)}/${tr(f.karbHedef)} g`), olcek('Yağ', 'yag', f.yag, f.yagHedef, `${tr(f.yag)}/${tr(f.yagHedef)} g`), olcek('Su', 'su', f.su, f.suHedef, `${tr(f.su / 1000, 1)}/${tr(f.suHedef / 1000, 1)} L`));
 }
 function hatirlat() { const g = yedekGerekli(); $('hatirlat').hidden = g === null; if (g !== null) $('hatirlat-yazi').textContent = Number.isFinite(g) ? `${g} gündür yedek almadın` : 'Kayıtlarını yedekle'; }
-const ciz = () => { antrenmanlariEsitle(); gymCiz(); foodCiz(); hatirlat(); };
+function suruCiz() {
+  const s = suruHali(); if (!s) { $('suru-baslik').textContent = uyelik() ? 'Sürün' : 'Sürü kur'; $('suru-alt').textContent = uyelik() ? 'Zincire bak' : 'Arkadaşlarınla zinciri birlikte tut'; return; }
+  const l = s.bekleyen.map((u) => (u.id === s.ben ? 'sen' : u.takma)); $('suru-baslik').textContent = `${tr(s.zincir)} günlük zincir`;
+  $('suru-alt').textContent = l.length > 2 ? `Bugün ${l.length} kişi bekleniyor` : l.length ? `Bugün beklenen: ${adlar(l)}` : s.tamam.length ? 'Bugün herkes tamam' : 'Bugün ilk sen ol';
+}
+const ciz = () => { antrenmanlariEsitle(); gymCiz(); foodCiz(); hatirlat(); suruCiz(); };
 
 /* ---------- Yedek ---------- */
 const ILK = $('yedek-yazi').textContent; let bekleyen = null;
@@ -71,3 +79,4 @@ ciz();
 window.addEventListener('pageshow', (e) => { if (e.persisted) ciz(); });
 window.addEventListener('storage', ciz);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ciz(); });
+suruEsitle(suruCiz);

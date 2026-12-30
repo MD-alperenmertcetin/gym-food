@@ -7,6 +7,7 @@ import { cubukGrafik, donemAdi } from './egzersiz.js';
 import { planAc, halka, saatGrafigi, sureYaz, sureUzun, pencere } from './oruc.js';
 import { lira, makroAc, makroSatiri, makroSayfasi, siparisAc, siparisSayfasi, siparisSozu } from './besin.js';
 import { mutfakAc, mutfakSayfasi, tarifOgunu } from './mutfak.js';
+import { suruEsitle, suruHali } from '../ortak/suru-baglanti.js';
 import { cal, titret, hisAyari, hisKur, titresimVar } from './his.js';
 import { kaydirKur, kayiyor } from './kaydir.js';
 import { giydir, kopekBasi } from './dolap.js';
@@ -125,7 +126,7 @@ function bugunCiz(soz) {
   $('#yenen').textContent = `${tr(h.kcal)} kalorinin ${tr(yenen)} kadarını yedin`;
   $('#makro').replaceChildren(makroSutun('i-tavuk', 'Protein', topla(o, 'protein'), h.protein, '#E94B35'), makroSutun('i-ekmek', 'Karbonhidrat', topla(o, 'karb'), m.karb, '#E09112'), makroSutun('i-avokado', 'Yağ', topla(o, 'yag'), m.yag, '#4F9A3A'));
   $('#egz-serit').replaceChildren(resim('i-ates'), el('span', {}, eg.adet ? `${tr(eg.dk)} dakika egzersiz` : 'Egzersiz yaptın mı?'), el('b', {}, eg.adet ? `${tr(eg.kcal)} kalori` : 'Ekle'));
-  seriKartCiz(); orucKartCiz(); siparisKartCiz();
+  seriKartCiz(); suruKartCiz(); orucKartCiz(); siparisKartCiz();
   $('#su-yazi').textContent = `${tr(su / 1000, 1)} / ${tr(suH / 1000, 1)} litre`;
   $('#su-dolgu').style.height = su ? `${Math.min(100, (su / suH) * 100)}%` : '0';
   $('#su-dolgu').style.visibility = su ? 'visible' : 'hidden';
@@ -133,6 +134,10 @@ function bugunCiz(soz) {
   $('#ogunler').replaceChildren(...(o.length ? o.map((x) => el('button', { type: 'button', class: 'satir', onclick: () => ogunAc(x) }, resim(`i-${x.ogun}`),
     el('span', {}, el('b', {}, x.ad), el('small', { class: 'ikincil' }, [H.ogunAni(x) !== null && H.saateYaz(H.ogunAni(x)), OGUN[x.ogun], x.yer && x.yer !== 'ev' && `${H.YER[x.yer].toLocaleLowerCase('tr')}${x.tutar ? ` ${lira(x.tutar)}` : ''}`].filter(Boolean).join(', ')), makroSatiri(x)),
     el('span', { class: 'deger' }, tr(x.kcal)))) : [el('p', { class: 'bos-yazi' }, 'Henüz öğün yok. İlkini yukarıdan ekle.')]));
+}
+function suruKartCiz() { // yalnız sürüsü olana
+  const s = gun === H.gunAnahtari() ? suruHali() : null; $('#suru-kart').hidden = !s; if (!s) return;
+  $('#suru-kart').replaceChildren(resim('k-sevinc'), el('span', {}, el('b', {}, `Sürü: ${tr(s.zincir)} günlük zincir`), el('small', {}, `${s.benTamam ? 'Sen bugün tamamsın' : 'Sürü bugün seni bekliyor'}, ${s.kalan ? `ortak ${s.kalan} hak var` : 'hak kalmadı'}`)));
 }
 function siparisKartCiz() {
   const bg = H.gunAnahtari(), p = H.donem('ay', bg), o = H.harcamaOzeti(d.ogunler, p.bas, p.bit), ay = new Date(`${p.bas}T00:00:00Z`).toLocaleDateString('tr-TR', { timeZone: 'UTC', month: 'long' });
@@ -600,7 +605,7 @@ $('#gun-ileri').onclick = () => { if (gun < H.gunAnahtari()) { gun = H.gunKaydir
 document.querySelectorAll('[data-su]').forEach((b) => { b.onclick = () => suEkle(Number(b.dataset.su)); });
 $('#su-geri').onclick = suGeri;
 $('#ekle').onclick = () => ogunAc();
-$('#egz-serit').onclick = () => { gymden = false; git('egzersiz'); }; $('#ayar-ac').onclick = () => git('ayar');
+$('#egz-serit').onclick = () => { gymden = false; git('egzersiz'); }; $('#ayar-ac').onclick = () => git('ayar'); $('#suru-kart').onclick = () => { location.href = '../suru/'; };
 $('#oruc-kart').onclick = () => git('oruc');
 $('#seri-kart').onclick = () => { haftaKayma = 0; git('seri'); };
 $('#makro').onclick = () => { makroAc({ ogunler: d.ogunler, hedef: makroHedefi, bugun: H.gunAnahtari() }); git('besin'); }; $('#siparis-kart').onclick = () => { siparisAc(); git('siparis'); };
@@ -636,3 +641,4 @@ git(gymden ? 'egzersiz' : 'bugun'); odulKontrol(1400);
 const tazele = () => { if ($('dialog[open]') || sayfa === 'kurulum' || sayfa === 'plan') return; d = oku(); if (d.profil) ciz(); else location.reload(); };
 window.addEventListener('pageshow', (e) => { if (e.persisted) tazele(); });
 window.addEventListener('storage', (e) => { if (e.key === ANAHTAR) tazele(); });
+suruEsitle(() => { if (sayfa === 'bugun' && !kayiyor()) suruKartCiz(); });

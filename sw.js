@@ -1,11 +1,12 @@
 /* Bu dosyayı elle değiştirme: araclar/surum.mjs üretir, kaynağı araclar/sw-kaynak.js.
    Dosyalar önce telefondaki kopyadan açılır, salonda çekmeyen internet uygulamayı bekletmez.
    Yeni sürüm arkada iner ve bir sonraki sayfa geçişinde devreye girer. */
-const DEPO = 'gym-food-e27fa6b339';
+const DEPO = 'gym-food-3302810797';
 const DOSYALAR = [
  "./",
  "food/",
  "gym/",
+ "suru/",
  "ana/ana.css",
  "ana/ana.js",
  "food/app.js",
@@ -201,7 +202,12 @@ const DOSYALAR = [
  "ortak/ikon-192.png",
  "ortak/ikon-512.png",
  "ortak/kopru.js",
- "ortak/yedek.js"
+ "ortak/suru-baglanti.js",
+ "ortak/suru-hesap.js",
+ "ortak/yedek.js",
+ "suru/index.html",
+ "suru/suru.css",
+ "suru/suru.js"
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(DEPO).then((c) => c.addAll(DOSYALAR.map((x) => new Request(x, { cache: 'reload' })))).then(() => self.skipWaiting()));

@@ -10,6 +10,7 @@ import { openWorkoutMode } from './odak.js';
 import { getProgramList } from './olusturucu.js';
 import { escapeHtml, getLocalDateKey } from './ortak.js';
 import { foodBugun, gunZamani } from '../../ortak/kopru.js';
+import { suruHali } from '../../ortak/suru-baglanti.js';
 
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
 const gunAdi = (d, i) => d.name || d.title || d.shortLabel || `Gün ${i + 1}`;
@@ -75,10 +76,15 @@ function kardiyoKarti() {
   return a;
 }
 
+function suruKarti() { // yalnız sürüsü olana
+  const s = suruHali(); if (!s) return null; const a = document.createElement('a'); a.className = 'kardiyo-kart'; a.href = '../suru/';
+  a.innerHTML = `<span><b>Sürü: ${s.zincir} günlük zincir</b><small>${s.benTamam ? 'Sen bugün tamamsın' : 'Sürü bugün seni bekliyor'}, ${s.kalan ? `ortak ${s.kalan} hak var` : 'hak kalmadı'}</small></span><i aria-hidden="true">›</i>`; return a;
+}
+
 export function renderHomeMenu() {
   const main = document.getElementById('main'), sayfa = document.createElement('div'), gunler = butunGunler(), kopek = anaKopek(renderHomeMenu, onerilenGun(gunler)?.ad);
   sayfa.className = 'bugun';
-  sayfa.append(...[kopek, antrenmanKarti(gunler), kardiyoKarti(), haftaKarti()].filter(Boolean));
+  sayfa.append(...[kopek, antrenmanKarti(gunler), kardiyoKarti(), suruKarti(), haftaKarti()].filter(Boolean));
   sayfa.addEventListener('click', (e) => { const b = e.target.closest('[data-git]'); if (!b) return; if (b.dataset.git === '2') S.historySubTab = 'gecmis'; sayfayaGit(Number(b.dataset.git)); });
   main.replaceChildren(sayfa);
 }

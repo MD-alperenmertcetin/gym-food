@@ -1,6 +1,8 @@
 # Gym ve Food
 
-Antrenman ve beslenme takibi tek uygulamada. Yalnız telefon düzeni var. Sunucusu ve hesabı yok, kayıtlar yalnız kullanılan telefonda durur ve internetsiz çalışır.
+Antrenman ve beslenme takibi tek uygulamada. Yalnız telefon düzeni var. Hesap yok, kayıtlar kullanılan telefonda durur ve internetsiz çalışır.
+
+Tek istisna isteğe bağlı **Sürü**: sürüye katılanın takma adı ve günlük sayıları (antrenman, set, toplam kilo, rekor, öğün sayısı, hedef tuttu mu) Supabase'deki `gym-food-suru` projesine gönderilir. Kilo, yenenler, kalori ve harcama gönderilmez. Tablolar dışarıya kapalıdır, uygulama yalnız `suru_*` işlevlerini çağırır; şema projedeki `suru_kurulumu` migration'ındadır.
 
 - `index.html`, `ana/` ana ekran ve ortak yedek
 - `gym/` antrenman bölümü, Trak Fitness'tan (haktanerk/antrenmanlistesi)

@@ -39,6 +39,10 @@ main{display:flex;flex-direction:column;min-height:100dvh}
 
 .kose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#1B1F29;color:#F3F5F8;display:grid;place-items:center;cursor:pointer}
 .kose svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Sürü: iki yarının ortasında */
+.suru-serit{position:relative;z-index:2;display:flex;align-items:center;gap:12px;min-height:68px;padding:6px 20px 6px 14px;background:#4F4B9A;color:#fff;text-decoration:none;touch-action:manipulation}
+.suru-serit .kopekler{flex:none;display:flex;align-items:flex-end;height:62px;margin:-16px 0 -6px}.suru-serit img{height:70px;margin-right:-14px}.suru-serit .kopekler+span{flex:1;min-width:0;padding-left:8px}
+.suru-serit :is(b,small){display:block;line-height:1.25}.suru-serit b{font-size:1.1875rem}.suru-serit small{font-size:.9375rem;color:#DAD7F5}.suru-serit i{font-style:normal;font-size:1.75rem;line-height:1}
 /* Ayda bir yedek hatırlatması, iki yarının birleştiği yerde */
 #hatirlat{display:flex;align-items:center;padding:4px 10px 4px 12px;background:#fff}
 #hatirlat button{font:400 .9375rem/1.25 Fredoka,sans-serif;color:#6B4A3A;border:0;background:none;cursor:pointer;min-height:52px;border-radius:16px}
@@ -58,7 +62,7 @@ dialog p{margin:8px 0 18px}
 
 /* Yatay ve geniş ekranda yan yana */
 @media(min-width:760px),(orientation:landscape){
-  main{flex-flow:row wrap}#hatirlat{order:-1;flex:1 0 100%}
+  main{flex-flow:row wrap}#hatirlat,.suru-serit{order:-1;flex:1 0 100%}
   .yari{--ic:clamp(24px,4vw,56px)}
   .gym .resim,.food .resim{width:min(34vw,46vh,430px)}
 }
