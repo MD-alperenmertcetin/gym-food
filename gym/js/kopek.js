@@ -7,49 +7,12 @@ import { S, oturum } from './durum.js';
 import { GUN_MS, getCoachPreferences, getExerciseHistoryStats, getScheduledWorkout, haftaBasi } from './istatistik.js';
 import { fmt, getLocalDateKey } from './ortak.js';
 import { gunZamani } from '../../ortak/kopru.js';
+import { gorsel, karakterim, katman, kimlikYaz } from '../../ortak/karakter.js';
+import { karakterSecici } from '../../ortak/karakter-secici.js';
+import { SOZ } from './sozler.js';
 
 const tr = (n) => String(fmt(Math.round(n * 10) / 10)).replace('.', ',');
-export const KARAKTERLER = {
-  tatli: { ad: 'Boncuk', tanim: 'Tatlı, seni yüreklendirir' },
-  sert: { ad: 'Demir', tanim: 'Sert, lafı dolandırmaz' }
-};
-const SOZ = {
-  tatli: {
-    ilk: 'Tanıştığımıza sevindim! İlk antrenmanını birlikte yapalım mı?', bitti: 'Bugünkü antrenman tamam. Seninle gurur duyuyorum!',
-    yorgun: 'Bugün yorgun görünüyorsun. Hafif geçelim ya da dinlenelim, ikisi de olur.', donus: 'Seni özledim! Kısa bir seans bile yeter.',
-    hedef: (n) => `Bu hafta ${n} gün geldin, hedefin tamam. Pati çak!`, rekor: (ad, k) => `${ad} rekoruna ${k} kilo kaldı. Hazır hissedersen deneriz.`,
-    bugun: (g) => `Bugün ${g} var. Ben ısındım, sen?`, dinlen: (g) => `Bugün dinlen, kasların toparlansın. Sırada ${g} var.`, bos: 'Bugün küçük bir adım atalım mı?',
-    molaArtti: (k) => `Geçen seferden ${k} kilo fazla. Harikasın!`, molaSon: 'Son set kaldı! Hadi bassss, yaparsın!', hazirlan: 'Hazır mısın? Birazdan sıra sende!', bas: 'Hadi bassss!',
-    mola: ['Derin nefes al, güzel gidiyorsun.', 'Bir yudum su iç, ben beklerim.', 'Omuzlarını gevşet, birazdan bassss!'],
-    yorum: { bos: () => 'İlk antrenmanından sonra burada birlikte bakarız.', az: (n) => `${n} antrenman daha, sonra sana gidişatını söyleyebilirim.`,
-      ilerleme: (ad, kg) => `${ad} son üç ayda ${kg} kilo arttı. Gözlerim doldu!`, cokArtti: (a, b) => `Bu hafta ${a} setten ${b} sete çıktın. Uykuna ve dinlenmene dikkat edelim.`,
-      eksikKas: (kas) => `${kas} iki haftadır hiç çalışmadı. Bir hareket ekleyelim mi?`, seyrek: (o, h) => `Haftada ortalama ${o} gün geliyorsun, hedefin ${h}. İstersen hedefi biraz küçültelim.`,
-      dusus: (ad) => `${ad} biraz geriledi, olur böyle. Hafif bir hafta iyi gelebilir.`, iyi: () => 'Her şey yolunda. Böyle devam edelim!' },
-    hafifGun: 'Bugün hafif gün. Biraz düşürelim, gelmiş olman yeter.', zorluk: 'Bitirdin, harikasın! Son set nasıldı?', ilkKez: 'Bu hareketi ilk kez yapıyoruz. Hafif başla, önce alışalım.', artir: (k) => `İki seanstır tekrarları tamamlıyorsun. ${k} kilo artırmayı deneyelim mi?`,
-    ayni: 'Geçen sefer hedefi tutturdun. Bir seans daha aynı kilo, sonra artırırız.', azalt: (k) => `Son iki seans zorlamıştı. ${k} kilo azaltalım, güzelce toparlan.`,
-    duraklama: 'Son dört seans aynı yerdeyiz, olur böyle. Bugün dinlenmeleri biraz uzatalım mı?', uygulandi: 'Harika, bunu yapabilirsin! Formunu koru yeter.',
-    cokFazla: (k) => `Geçen seferden ${k} kilo fazla. Önce bir ısınma seti yapalım mı?`, rekorAgirlik: 'Bu ağırlık yeni rekorun olur! Hazırsan yanındayım.',
-    son: (set) => `${set} set bitti! Şimdi güzelce dinlen, hak ettin.`, sonRekor: 'Rekor kırdın! Kuyruğum duramıyor!'
-  },
-  sert: {
-    ilk: 'Ben Demir. Laf değil set sayarım. İlk antrenmanı seç, başlayalım.', bitti: 'İş bitti. Şimdi ye, uyu, yarın konuşuruz.',
-    yorgun: 'Yorgunsun. Akıllı sporcu bugün yükü düşürür. Kahramanlık yok.', donus: 'Halter yerinde duruyor. Hafif başla, ritmi geri al.',
-    hedef: (n) => `Haftada ${n} gün. Söz verdin, tuttun. Saygı.`, rekor: (ad, k) => `${ad} rekoruna ${k} kilo var. Formun sağlamsa al onu.`,
-    bugun: (g) => `Bugün ${g}. Telefonu bırak, barı tut.`, dinlen: (g) => `Bugün dinlenme. Bu da antrenmanın parçası. Sırada ${g}.`, bos: 'Plan yoksa yap. Varsa uygula.',
-    molaArtti: (k) => `Geçen seferden ${k} kilo fazla. İşte bu.`, molaSon: 'Son set! Bas bas bas!', hazirlan: 'Hazırlan. Bar seni bekliyor.', bas: 'BASSSSS!',
-    mola: ['Nefesini topla. Süre bitince basıyoruz.', 'Su iç. Sohbet sonra. Sonra bassss.', 'Form bozulursa ağırlık düşer. Ego yok.'],
-    yorum: { bos: () => 'Kayıt yok, yorum yok. Önce bir antrenman yap.', az: (n) => `${n} antrenman daha yap, sonra konuşuruz.`,
-      ilerleme: (ad, kg) => `${ad}: üç ayda ${kg} kilo artış. Laf yok, sonuç var.`, cokArtti: (a, b) => `Bu hafta ${a} setten ${b} sete fırladın. Uyu ve ye, yoksa boşa gider.`,
-      eksikKas: (kas) => `${kas} iki haftadır yok. Programa bir hareket koy.`, seyrek: (o, h) => `Hedef ${h} gün, ortalaman ${o}. Ya hedefi değiştir ya takvimi.`,
-      dusus: (ad) => `${ad} geriledi. Bir hafta yükü düşür, sonra yeniden bas.`, iyi: () => 'Düzen oturmuş. Bozma.' },
-    hafifGun: 'Yorgunsun, bugün hafif. Yükü düş, formu çalış.', zorluk: 'Bitti. Dürüst ol, son set nasıldı?', ilkKez: 'Bu hareket yeni. Hafif al, formu öğren. Ağırlık sonra gelir.', artir: (k) => `İki seanstır hepsini bastın. ${k} kilo ekle.`,
-    ayni: 'Hedefi tutturdun. Bir seans daha aynı kilo. Sonra artırırız.', azalt: (k) => `Son iki seans fazla geldi. ${k} kilo düş, temiz bas.`,
-    duraklama: 'Dört seanstır yerinde sayıyorsun. Dinlenmeyi uzat, formu düzelt.', uygulandi: 'Güzel. Formu koru, bas.',
-    cokFazla: (k) => `Geçen seferden ${k} kilo fazla. Isınma seti yapmadan dokunma.`, rekorAgirlik: 'Bu ağırlık rekor olur. Formun sağlamsa BASSSS.',
-    son: (set) => `${set} set. Bahane sıfır. Aferin.`, sonRekor: 'BASTIN VE KIRDIN! Eski sen artık ısınma seti.'
-  }
-};
-const secili = () => { const k = getAppSettings().karakter; return Object.hasOwn(KARAKTERLER, k) ? k : null; };
+const secili = () => (getAppSettings().karakter === 'yok' ? null : karakterim()); // köpek bütün uygulamada ortak, yalnız Gym'de gizlenebilir
 
 /* ---------- Yorgun gün ---------- */
 export const yorgunMu = () => { const h = oturum().__meta_readiness?.[getLocalDateKey()]; return Boolean(h && (h.fatigue >= 4 || h.soreness >= 4)); };
@@ -102,12 +65,10 @@ function oneriSozu(k, { sinyal, son, enIyi, agirlik, adim }) {
 
 /* ---------- Çizim ---------- */
 // Pozlar gym/gorsel içinde. Tema rengini alan yerler (atlet, Boncuk'ta kurdele ve bileklik de) neon yeşil çizildi; öteki temalarda üstlerine o renkteki katman konur.
-const DOSYA = { tatli: 'boncuk', sert: 'demir' };
 function kopek(k, poz = 'pazi') {
-  const kap = document.createElement('span'), yol = `gorsel/${DOSYA[k]}-${poz}`, tema = getAppSettings().accentTheme;
+  const kap = document.createElement('span'), ust = katman(k, poz, getAppSettings().accentTheme);
   const resim = (src, sinif) => { const i = document.createElement('img'); i.src = src; i.alt = ''; i.draggable = false; i.className = sinif; return i; };
-  kap.className = 'kopek'; kap.setAttribute('aria-hidden', 'true'); kap.append(resim(`${yol}.webp`, 'govde'));
-  if (['ember', 'glacier'].includes(tema)) kap.append(resim(`${yol}-${tema}.webp`, 'atlet'));
+  kap.className = 'kopek'; kap.setAttribute('aria-hidden', 'true'); kap.append(resim(gorsel(k, poz), 'govde')); if (ust) kap.append(resim(ust, 'atlet'));
   return kap;
 }
 function konusan(k, metin, poz, buyuk) {
@@ -116,16 +77,10 @@ function konusan(k, metin, poz, buyuk) {
   return d;
 }
 export function kopekSecici(bitti) {
-  const d = document.createElement('div'); d.className = 'kopek-sec';
-  const dugme = (k, ad, tanim) => {
-    const b = document.createElement('button'), a = document.createElement('b'), t = document.createElement('small');
-    b.type = 'button'; a.textContent = ad; t.textContent = tanim; b.setAttribute('aria-pressed', String(getAppSettings().karakter === k));
-    if (k !== 'yok') b.append(kopek(k)); else b.className = 'yok';
-    b.append(a, t); b.onclick = () => { saveAppSettings({ karakter: k }); bitti(k); };
-    return b;
-  };
-  d.append(...Object.entries(KARAKTERLER).map(([k, v]) => dugme(k, v.ad, v.tanim)), dugme('yok', 'Köpek olmasın', 'Ayarlar’dan geri açabilirsin'));
-  return d;
+  const yok = getAppSettings().karakter === 'yok', d = document.createElement('div'), b = document.createElement('button'); d.className = 'kopek-sec';
+  const koy = (ayar) => { saveAppSettings({ karakter: ayar }); bitti(); };
+  b.type = 'button'; b.className = 'yok'; b.textContent = yok ? 'Gym’de köpek görünmüyor' : 'Gym’de köpek görünmesin'; b.setAttribute('aria-pressed', String(yok)); b.onclick = () => koy('yok');
+  d.append(karakterSecici(yok ? null : karakterim(), (k) => { kimlikYaz({ karakter: k }); koy('var'); }), b); return d;
 }
 // Gym ana ekranının üstü: seçim yapılmadıysa seçici, yapıldıysa günün sözü
 export function anaKopek(yenile, onerilen) {
@@ -177,7 +132,7 @@ export function rekorAni(ad, kg, fark) {
   if (k) d.append(kopek(k, 'kupa')); y.className = 'yazi'; y.innerHTML = '<strong>REKOR!</strong><b></b><span></span>'; y.querySelector('b').textContent = `${ad} ${kg} kg`; y.querySelector('span').textContent = `Eskisinden ${fark} kg fazla`; d.append(y);
   document.body.append(d); const kapat = () => d.remove(); d.onclick = kapat; setTimeout(kapat, 3200);
 }
-export const kopekResmi = (poz) => { const k = secili(), tema = getAppSettings().accentTheme; return k ? [`gorsel/${DOSYA[k]}-${poz}.webp`, ...(['ember', 'glacier'].includes(tema) ? [`gorsel/${DOSYA[k]}-${poz}-${tema}.webp`] : [])] : []; };
+export const kopekResmi = (poz) => { const k = secili(); return k ? [gorsel(k, poz), katman(k, poz, getAppSettings().accentTheme)].filter(Boolean) : []; };
 export const molaSus = (kap) => { clearTimeout(kap.zaman); kap.hidden = true; };
 export function ozetKopegi(entry, rekor) {
   const k = secili(); if (!k) return null;

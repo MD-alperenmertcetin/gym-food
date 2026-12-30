@@ -42,14 +42,14 @@ main{display:flex;flex-direction:column;min-height:100dvh}
 /* Sürü: iki yarının ortasında */
 .suru-serit{position:relative;z-index:2;display:flex;align-items:center;gap:12px;min-height:68px;padding:6px 20px 6px 14px;background:#4F4B9A;color:#fff;text-decoration:none;touch-action:manipulation}
 .suru-serit .kopekler{flex:none;display:flex;align-items:flex-end;height:62px;margin:-16px 0 -6px}.suru-serit img{height:70px;margin-right:-14px}.suru-serit .kopekler+span{flex:1;min-width:0;padding-left:8px}
-.suru-serit :is(b,small){display:block;line-height:1.25}.suru-serit b{font-size:1.1875rem}.suru-serit small{font-size:.9375rem;color:#DAD7F5}.suru-serit i{font-style:normal;font-size:1.75rem;line-height:1}
+.suru-serit :is(b,small){display:block;line-height:1.25}.suru-serit b{font-size:1.1875rem}.suru-serit small{font-size:.9375rem;color:#DAD7F5}.suru-serit em{flex:none;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:#E94B35;font-style:normal;font-weight:700;line-height:28px;text-align:center}.suru-serit i{font-style:normal;font-size:1.75rem;line-height:1}
 /* Ayda bir yedek hatırlatması, iki yarının birleştiği yerde */
-#hatirlat{display:flex;align-items:center;padding:4px 10px 4px 12px;background:#fff}
-#hatirlat button{font:400 .9375rem/1.25 Fredoka,sans-serif;color:#6B4A3A;border:0;background:none;cursor:pointer;min-height:52px;border-radius:16px}
-#hatirlat-ac{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}
-#hatirlat-ac img{height:58px;margin:-12px 0 -4px}
-#hatirlat-ac b{display:block;font-size:1.0625rem;color:#3B2130}
-#hatirlat-sonra{padding:0 14px;font-weight:700!important}
+.serit{display:flex;align-items:center;padding:4px 10px 4px 12px;background:#fff}
+.serit button{font:400 .9375rem/1.25 Fredoka,sans-serif;color:#6B4A3A;border:0;background:none;cursor:pointer;min-height:52px;border-radius:16px}
+.serit button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}
+.serit button:first-child img{height:58px;margin:-12px 0 -4px}
+.serit b{display:block;font-size:1.0625rem;color:#3B2130}
+.serit button:last-child{padding:0 14px;font-weight:700!important}
 
 dialog{border:0;border-radius:28px;padding:24px;width:min(calc(100% - 32px),400px);margin:auto;color:inherit;background:#fff}
 dialog::backdrop{background:rgb(11 13 17/.6)}
@@ -71,9 +71,24 @@ dialog p{margin:8px 0 18px}
 #yedek summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:#755F6B;cursor:pointer}#yedek details .dizi{margin-top:4px}#dosya-bolum{margin-top:12px;border-top:2px solid #F0EAF3}
 .kose.dikkat::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#E94B35;box-shadow:0 0 0 3px #0B0D11}
 
+/* Seçilen köpek iki yarıda da görünür */
+.gym .resim.kopekli{right:4px;bottom:0;width:min(46vw,230px);height:min(27dvh,230px);object-fit:contain;object-position:50% 100%;rotate:none}
+.food .resim.kopekli{right:2px;width:min(48vw,240px);height:min(28dvh,240px);object-fit:contain;object-position:50% 100%}
+.kimlik{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:6px 14px 6px 8px;border:0;border-radius:18px;background:#F6F2F8;color:inherit;font:400 1rem Fredoka,sans-serif;text-align:left;cursor:pointer}
+.kimlik img{width:60px;height:62px;object-fit:contain}.kimlik span{flex:1;min-width:0}.kimlik b,.kimlik small{display:block}.kimlik b{font-size:1.1875rem}.kimlik small{color:#755F6B}.kimlik i{font-style:normal;font-size:1.5rem}
+/* İlk açılış */
+#karsila{width:100%;max-width:520px;height:100dvh;max-height:none;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:auto}
+#karsila h2{font-size:1.75rem;line-height:1.15;outline:0}#karsila>p{margin:6px 0 14px;color:#6B4A3A}
+#karsila label{display:block;font-weight:700}#karsila input{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:58px;margin-top:6px;padding:8px 16px;border:0;border-radius:16px;background:#F6F2F8;color:inherit;font:700 1.25rem Fredoka,sans-serif}
+.ks-ust{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:48px}.ks-ust>:last-child{justify-self:end}.ks-ust>:first-child{justify-self:start}.ks-ust button{font:700 1.0625rem Fredoka,sans-serif;min-height:48px;padding:0 6px;border:0;background:none;color:#755F6B;cursor:pointer}
+.ks-nokta{display:flex;gap:7px}.ks-nokta i{width:26px;height:7px;border-radius:7px;background:#E6DDEA}.ks-nokta .dolu{background:#E94B35}
+.ks-alt{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));display:grid;margin:12px -18px 0;padding:10px 18px calc(8px + env(safe-area-inset-bottom));background:#fff}
+.ks-alt button{font:700 1.125rem Fredoka,sans-serif;min-height:54px;border:0;border-radius:18px;background:none;color:#755F6B;cursor:pointer}.ks-alt .ana{background:#E94B35;color:#fff}.ks-alt .sade{min-height:46px;font-size:1rem}.ks-alt button:disabled{opacity:.5}
+.ks-kopek{display:grid;place-items:center;margin:4px 0 10px;border-radius:26px;background:#FFD25A}.ks-kopek img{height:min(32dvh,260px);max-width:90%;object-fit:contain}
+
 /* Yatay ve geniş ekranda yan yana */
 @media(min-width:760px),(orientation:landscape){
-  main{flex-flow:row wrap}#hatirlat,.suru-serit{order:-1;flex:1 0 100%}
+  main{flex-flow:row wrap}.serit,.suru-serit{order:-1;flex:1 0 100%}
   .yari{--ic:clamp(24px,4vw,56px)}
   .gym .resim,.food .resim{width:min(34vw,46vh,430px)}
 }

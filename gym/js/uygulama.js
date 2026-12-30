@@ -1,5 +1,6 @@
 // Gym bölümünün girişi
-import { applySavedTheme, sesHazirla, toggleTheme } from './ayar.js';
+import { gorselleriHazirla } from '../../ortak/karakter.js';
+import { applySavedTheme, sesHazirla, toggleTheme, getAppSettings } from './ayar.js';
 import { importBackupJSON, yukle } from './depo.js';
 import { antrenmanAcik, goHomeMenu, openSettingsMenu, renderView, sayfayaGit, sonYereDon } from './gezinti.js';
 import { akisiAc, alignWMTrack, confirmFinishWorkoutMode, discardActiveWorkout, resumeActiveWorkout, yarimBitir, yarimSor } from './odak.js';
@@ -52,3 +53,4 @@ yarimSor();
 gelenProgram();
 suruEsitle(() => { if (!antrenmanAcik() && document.querySelector('#main > .bugun')) renderView(); });
 otomatikYedek();
+gorselleriHazirla(getAppSettings().accentTheme);

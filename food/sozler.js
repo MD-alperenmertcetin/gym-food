@@ -1,0 +1,22 @@
+/* Köpeklerin Food'da söyledikleri. Kural: az ya da çok yemek için kimse suçlanmaz, az yemek övülmez. */
+const GENEL = {
+  bos: 'Bugün ne yedin?', istah: ['Burnuma güzel kokular geliyor, kaseye az kaldı!', 'Karnım guruldamaya başladı. Akşam yemeğinde ne var?'],
+  bitkin: ['Kaseye gidecek hâlim kalmadı... Yediğin bir şeyi yazmayı mı unuttun?', 'Bugün kaseye yetişemedim. Az yediysen kendini aç bırakma, olur mu?'],
+  fazla: 'Bugün hedefi geçtik. Yarın yeniden başlarız.', tam: 'Kaseye ulaştım! Bugünün hedefi tamam.', su: 'Bir bardak su da iyi gider.', az: 'Kaseye daha çok yolum var.', yari: 'Yarı yoldayım, güzel gidiyoruz.', yakin: 'Kasenin kokusunu alıyorum!'
+};
+const KARAKTER = {
+  findik: { bitkin: ['Uzayacak hâlim kalmadı... Yediğin bir şeyi yazmayı mı unuttun?', GENEL.bitkin[1]] },
+  demir: { bos: 'Kas yemekle büyür. Bugün ne yedin?', fazla: 'Hedefi geçtik. Olur. Yarın plan aynı.', tam: 'Hedef tamam. Disiplin bu.', su: 'Su iç. Bahane yok.', yari: 'Yarı yol bitti. Devam.', yakin: 'Az kaldı. Bitir şunu.' },
+  boncuk: { bos: 'Merak ettim, bugün ne yedin?', fazla: 'Bugün biraz geçtik, hiç önemli değil. Yarın yeni gün.', tam: 'Kaseye ulaştık! Seninle gurur duyuyorum.', yakin: 'Azıcık kaldı, çok güzel gidiyoruz!' },
+  pasa: { bos: 'Hangi yemek? Hepsi mi? Anlat, dinliyorum.', istah: ['Yemek kokusu aldım. Yürüyorum bak, kıymetini bil.', 'Göbeğim konuşuyor. Akşam yemeği diyor.'], fazla: 'Hedefi geçtik. Aramızda kalsın, yarın devam.', tam: 'Hedef tamam. Şimdi göbeğe bir el at.', su: 'Su iç. Kalkmışken bana da.', yari: 'Yarı yoldayım. Yorulmadım, dinleniyorum.', yakin: 'Kaseye üç adım. Zor ama deneyeceğim.' },
+  lokum: { bos: 'Bugünkü menüde neler vardı canım?', fazla: 'Biraz kaçırdık, olur öyle. Hayat tatlı.', tam: 'Tam kararında. Zarafet budur.', su: 'Bir bardak su, cildimiz için.', yakin: 'Kase göründü, fiyongum düzgün mü?' },
+  duman: { bos: 'Kase... bomboş. Bu bir trajedi! Bugün ne yedin?', istah: ['Bu koku! Hayatımın kokusu!', 'Karnım öyle guruldadı ki komşular uyandı!'], fazla: 'Hedefi aştık! Destan biraz uzun sürdü. Yarın yeni bölüm.', tam: 'Kaseye ulaştım! AUUU! Zafer bizim!', su: 'Çöldeyim! Bir bardak su, yalvarırım!', az: 'Kase ufukta küçücük bir nokta...', yari: 'Yolun yarısı! Rüzgâr yüzüme vuruyor!', yakin: 'Görüyorum onu... Kase! Ağır çekimde koşuyorum!' },
+  yildiz: { bos: 'Günün menüsünü açıkla, seyirci merakta!', fazla: 'Bugün gala yemeğiydi. Yarın normal program.', tam: 'Mükemmel final! Kase alkışlıyor.', su: 'Kısa bir su molası, sonra sahne.', yakin: 'Kırmızı halının sonunda kase var!' },
+  kangal: { bos: 'Ne yedin yeğenim?', istah: ['Yemek kokusu geldi. Bereketli olsun.', 'Akşam oldu, sofrayı kur.'], bitkin: ['Halim kalmadı. Yazmayı mı unuttun yeğenim?', 'Aç kalınmaz yeğenim. Ye bir şeyler.'], fazla: 'Fazla oldu, afiyet olsun. Yarın yeni gün.', tam: 'Tamam. Bereket versin.', su: 'Su iç.', az: 'Yol uzun, acele yok.', yari: 'Yarıladık.', yakin: 'Vardık sayılır.' },
+  sultan: { bos: 'Sofrada bugün neler vardı?', fazla: 'Bugün şölen vardı. Yarın düzenimize döneriz.', tam: 'Sofra tam, düzen tam. Çok yakıştı.', su: 'Bir kadeh su, lütfen.', yakin: 'Kase huzuruma gelmek üzere.' },
+  biber: { bos: 'Ne yedin? ÇABUK söyle, meraktan titriyorum!', istah: ['O kase BENİM! Az kaldı!', 'İki kiloyum ama yirmi kiloluk açım!'], fazla: 'Geçtik! Kim sayıyor ki? Yarın yine geliriz!', tam: 'Kaseyi FETHETTİM! HAV!', su: 'Su! Hemen! Lütfen dedim say!', az: 'Uzak mı? Bacaklarım kısa ama hırsım uzun!', yari: 'Yarısı bitti! Kimse duramaz önümde!', yakin: 'Kaseyi gördüm! O da beni gördü, korktu!' },
+  fistik: { bos: 'Bugün ne yedik bakalım?', fazla: 'Biraz abarttık ama tarzımızdan ödün vermedik.', tam: 'Hedef tamam. Minik karnım, büyük gururum.', su: 'Su molası, pipetim nerede?', yakin: 'Kase benden büyük ama hallederiz.' },
+  bulut: { bos: 'Ne yedin? Kesin çok güzeldi! Anlat anlat!', istah: ['Yemek kokusu! En sevdiğim koku!', 'Karnım guruldadı, komikti! Akşam ne yiyoruz?'], fazla: 'Çok yedik, çok güzeldi! Yarın da güzel olacak!', tam: 'Kase! Kaseyi buldum! Yaşasın!', su: 'Su da çok güzel bir şey, biliyor musun?', yari: 'Yarısı oldu mu? Ne çabuk!', yakin: 'Kase orada! Bana gülümsedi!' },
+  pamuk: { bos: 'Peçetemi taktım. Bugün ne yedik?', fazla: 'Bugün ziyafet vardı, küpelerimi bile taktım. Yarın devam.', tam: 'Tam hedef! Işıltım yerinde.', su: 'Taşlı suluğum hazır, sen de bir bardak al.', yakin: 'Kaseye yaklaştık, tüylerimi düzelteyim.' }
+};
+export const sozler = (k) => ({ ...GENEL, ...KARAKTER[k ?? 'findik'] });

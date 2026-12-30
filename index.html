@@ -15,6 +15,7 @@
 <link rel="icon" href="ortak/ikon-192.png">
 <link rel="apple-touch-icon" href="ortak/ikon-180.png">
 <link rel="preload" href="food/yazi/fredoka-tr-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ortak/karakter.css">
 <link rel="stylesheet" href="ana/ana.css">
 </head>
 <body>
@@ -24,18 +25,20 @@
     <span class="ad">Gym</span>
     <span class="durum"><b id="gym-baslik"></b><span id="gym-alt"></span></span>
     <span class="hafta" id="gym-hafta" role="img"></span>
-    <img class="resim" src="food/gorsel/i-halter.webp" alt="" draggable="false">
+    <img class="resim" id="gym-resim" src="food/gorsel/i-halter.webp" alt="" draggable="false">
   </a>
-  <aside id="hatirlat" hidden><button type="button" id="hatirlat-ac"><img src="food/gorsel/k-otur.webp" alt=""><span><b id="hatirlat-yazi"></b>Telefon kaybolursa geri gelsin</span></button><button type="button" id="hatirlat-sonra" aria-label="Bir hafta sonra hatırlat">Sonra</button></aside>
-  <a id="suru-serit" class="suru-serit" href="suru/"><span class="kopekler"><img src="gym/gorsel/demir-pazi.webp" alt="" draggable="false"><img src="gym/gorsel/boncuk-selam.webp" alt="" draggable="false"></span><span><b id="suru-baslik"></b><small id="suru-alt"></small></span><i aria-hidden="true">›</i></a>
+  <aside id="hatirlat" class="serit" hidden><button type="button" id="hatirlat-ac"><img src="food/gorsel/k-otur.webp" alt=""><span><b id="hatirlat-yazi"></b>Telefon kaybolursa geri gelsin</span></button><button type="button" id="hatirlat-sonra" aria-label="Bir hafta sonra hatırlat">Sonra</button></aside>
+  <aside id="yeni-kopek" class="serit" hidden><button type="button" class="ac"><img src="gym/gorsel/pasa-selam.webp" alt=""><span><b>Yeni köpekler geldi</b>Bak, belki biri sana benziyor</span></button><button type="button" class="sonra">Sonra</button></aside>
+  <a id="suru-serit" class="suru-serit" href="suru/"><span class="kopekler"><img src="gym/gorsel/demir-pazi.webp" alt="" draggable="false"><img src="gym/gorsel/boncuk-selam.webp" alt="" draggable="false"></span><span><b id="suru-baslik"></b><small id="suru-alt"></small></span><em id="suru-yeni" hidden></em><i aria-hidden="true">›</i></a>
   <a class="yari food" href="food/">
     <span class="ad">Food</span>
     <span class="durum"><b id="food-baslik"></b><span id="food-alt"></span></span>
     <span class="olcekler" id="food-olcek" hidden></span>
-    <img class="resim" src="food/gorsel/k-yemek.webp" alt="" draggable="false">
+    <img class="resim" id="food-resim" src="food/gorsel/k-yemek.webp" alt="" draggable="false">
   </a>
 </main>
 <button type="button" id="yedek-ac" class="kose" aria-label="Hesap ve yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button>
+<dialog id="karsila" aria-labelledby="karsila-baslik"></dialog>
 <dialog id="yedek" aria-labelledby="yedek-baslik">
   <div class="d-ust"><h2 id="yedek-baslik">Hesap ve yedek</h2><button type="button" class="sade" id="yedek-kapat">Kapat</button></div>
   <div id="hesap-bolum"></div>

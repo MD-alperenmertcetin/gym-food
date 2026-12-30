@@ -3,9 +3,13 @@ import '../ortak/cevrimdisi.js';
 import { antrenmanlariEsitle, foodBugun, gunZamani, gymOku, siradakiAntrenman } from '../ortak/kopru.js';
 import { yedekAlindi, yedekCoz, yedekGerekli, yedekHazirla, yedekSustur, yedekUygula } from '../ortak/yedek.js';
 
-import { durum, hesapKur } from './hesap.js';
+import { durum, girisEkrani, hesapKur, kayitEkrani } from './hesap.js';
+import { karsilaAc } from './karsila.js';
+import { gorsel, gorselleriHazirla, karakterim, kimlik, kimlikYaz } from '../ortak/karakter.js';
+import { hesap, telefonDolu } from '../ortak/hesap.js';
 import { suruEsitle, suruHalleri, uyelikler } from '../ortak/suru-baglanti.js';
 import { ozetle } from '../ortak/suru-hesap.js';
+import { bildirimEsitle } from '../ortak/bildirim.js';
 
 const $ = (s) => document.getElementById(s), tr = (n, k = 0) => n.toLocaleString('tr-TR', { maximumFractionDigits: k });
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
@@ -42,9 +46,14 @@ function foodCiz() {
 }
 function hatirlat() { const g = yedekGerekli(); $('hatirlat').hidden = g === null; if (g !== null) $('hatirlat-yazi').textContent = Number.isFinite(g) ? `${g} gündür yedek almadın` : 'Kayıtlarını yedekle'; }
 function suruCiz() {
-  const o = ozetle(suruHalleri()), uye = uyelikler().length > 0; $('suru-baslik').textContent = o?.baslik ?? (uye ? 'Sürün' : 'Sürü kur'); $('suru-alt').textContent = o?.alt ?? (uye ? 'Zincire bak' : 'Arkadaşlarınla zinciri birlikte tut');
+  const l = suruHalleri(), yeni = l.reduce((n, s) => n + s.yeni, 0), o = ozetle(l), uye = uyelikler().length > 0; $('suru-baslik').textContent = o?.baslik ?? (uye ? 'Sürün' : 'Sürü kur'); $('suru-alt').textContent = o?.alt ?? (uye ? 'Zincire bak' : 'Arkadaşlarınla zinciri birlikte tut');
+  $('suru-yeni').hidden = !yeni; $('suru-yeni').textContent = yeni > 9 ? '9+' : yeni; $('suru-yeni').setAttribute('aria-label', `${yeni} yeni haber`);
 }
-const ciz = () => { antrenmanlariEsitle(); gymCiz(); foodCiz(); hatirlat(); suruCiz(); };
+function kopekCiz() {
+  const k = karakterim(); $('gym-resim').src = k ? gorsel(k, 'pazi') : 'food/gorsel/i-halter.webp'; $('gym-resim').classList.toggle('kopekli', Boolean(k)); $('food-resim').src = gorsel(k, 'otur'); $('food-resim').classList.toggle('kopekli', Boolean(k) && k !== 'findik');
+  $('yeni-kopek').hidden = Boolean(kimlik().karakter || kimlik().soruldu) || !telefonDolu();
+}
+const ciz = () => { antrenmanlariEsitle(); gymCiz(); foodCiz(); hatirlat(); suruCiz(); kopekCiz(); };
 
 /* ---------- Yedek ---------- */
 const ILK = $('yedek-yazi').textContent; let bekleyen = null;
@@ -78,5 +87,12 @@ ciz();
 window.addEventListener('pageshow', (e) => { if (e.persisted) ciz(); });
 window.addEventListener('storage', ciz);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ciz(); });
-suruEsitle(suruCiz);
-hesapKur(ciz);
+/* ---------- Köpek, takma ad ve ilk açılış ---------- */
+const hesapPenceresi = (ekran) => { $('dosya-bolum').open = false; ekran(); if (!$('yedek').open) $('yedek').showModal(); };
+const degisti = () => { ciz(); suruEsitle(suruCiz); gorselleriHazirla(); }, kopekSec = (sonra) => karsilaAc({ duzenle: true, degisti, sonra });
+$('yeni-kopek').querySelector('.ac').onclick = () => kopekSec(); $('yeni-kopek').querySelector('.sonra').onclick = () => { kimlikYaz({ soruldu: 1 }); kopekCiz(); };
+if (location.hash === '#kopek') { history.replaceState(null, '', location.pathname); kopekSec(); }
+else if (!kimlik().karakter && !hesap() && !telefonDolu() && !uyelikler().length) karsilaAc({ degisti, kayit: () => hesapPenceresi(kayitEkrani), giris: () => hesapPenceresi(girisEkrani) });
+
+suruEsitle(() => { suruCiz(); bildirimEsitle(); });
+hesapKur(ciz, kopekSec); gorselleriHazirla();

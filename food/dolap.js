@@ -1,5 +1,6 @@
 // Köpeğin takıları. Her duruşta her takının yeri: [sol, üst, en, dönme], duruş görselinin pikseliyle.
-import { el, resim } from './arac.js';
+import { baskaKopek, el, resim } from './arac.js';
+import { gorsel } from '../ortak/karakter.js';
 
 const YER = {
   'normal': { boy: [309, 419], parti: [92, -108, 100, 8], sef: [62, -118, 160, 8], kovboy: [22, -80, 230, 8], tac: [82, -72, 125, 9], kaptan: [62, -78, 175, 10], fular: [18, 172, 165, 6], papyon: [24, 170, 195, 6], gozluk: [117, 26, 100, 4] },
@@ -9,12 +10,21 @@ const YER = {
   'k-sevinc': { boy: [473, 491], parti: [190, -72, 100, 12], sef: [160, -82, 160, 12], kovboy: [118, -38, 230, 10], tac: [176, -40, 130, 12], kaptan: [148, -44, 175, 12] },
 };
 // taki: { kafa, goz, boyun }. Bu duruşta yeri olmayan takı gösterilmez (su içerken yalnız şapka kalır).
+/* Öteki köpeklerde yalnız üç şapka iyi duruyor; kalan takılar yandan çizildiği için yalnız Sosis'e takılır.
+   BAS: oturan pozda şapkanın yeri, [orta x, y, genişlik], görselin eninin yüzdesiyle. Oranlar Sosis'tekinden gelir. */
+const BAS = { pasa: [120, 50, 3, 50], lokum: [134, 45, 12, 40], kangal: [119, 51, 2, 36], biber: [145, 50, 19, 42], duman: [127, 48, 14, 44], pamuk: [127, 47, 12, 42], demir: [156, 50, 3, 46], boncuk: [152, 46, 6, 42] }; // ad: [boy, x, y, genişlik]
+const ORTAK_TAKI = ['parti', 'sef', 'tac'];
+export const takilabilir = (id) => !baskaKopek() || ORTAK_TAKI.includes(id);
+function yerBul(k) {
+  if (!BAS[k]) return null; const [boy, x, ust0, en0] = BAS[k], s = en0 / 160;
+  return { boy: [100, boy], ...Object.fromEntries(ORTAK_TAKI.map((id) => { const [sol, ust, en] = YER.normal[id]; return [id, [x + (sol - 142) * s, ust0 + (ust + 10) * s, en * s, 0]]; })) };
+}
 export function takilar(durus, taki) {
-  const y = YER[durus]; if (!y || !taki) return [];
+  const y = YER[durus] ?? yerBul(durus); if (!y || !taki) return [];
   return ['boyun', 'goz', 'kafa'].map((k) => taki[k]).filter((id) => id && y[id]).map((id) => {
     const [sol, ust, en, don] = y[id], [g, h] = y.boy;
     return el('img', { class: 'taki', src: `gorsel/t-${id}.webp`, alt: '', draggable: 'false', style: `left:${(sol / g) * 100}%;top:${(ust / h) * 100}%;width:${(en / g) * 100}%;transform:rotate(${don}deg)` });
   });
 }
 export function giydir(kap, durus, taki) { kap.querySelectorAll('.taki').forEach((x) => x.remove()); kap.append(...takilar(durus, taki)); }
-export const kopekBasi = (taki) => el('div', { class: 'kopek-basi' }, resim('normal-on'), takilar('normal', taki));
+export const kopekBasi = (taki) => { const k = baskaKopek(); return k ? el('div', { class: 'kopek-basi tam' }, el('span', {}, el('img', { src: gorsel(k, 'otur'), alt: '', draggable: 'false' }), takilar(k, taki))) : el('div', { class: 'kopek-basi' }, resim('normal-on'), takilar('normal', taki)); };

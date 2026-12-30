@@ -4,11 +4,13 @@ Antrenman ve beslenme takibi tek uygulamada. Yalnız telefon düzeni var. Hesap 
 
 **Hesap ve otomatik yedek** (`ortak/hesap.js`, `ortak/sifre.js`): kullanıcı adı ve şifre, e-posta yok. Şifre telefondan çıkmaz; ondan türetilen giriş anahtarının özeti sunucuda durur. Yedek telefonda AES-GCM ile şifrelenir, projeyi yöneten de okuyamaz. Şifre ve kurtarma kodu birlikte kaybolursa yedek açılamaz. Şema: `hesap_ve_yedek` migration'ı.
 
-**Sürü**: sürüye katılanın takma adı ve günlük sayıları (antrenman, set, toplam kilo, rekor, öğün sayısı, hedef tuttu mu) Supabase'deki `gym-food-suru` projesine gönderilir. Kilo, yenenler, kalori ve harcama gönderilmez. Tablolar dışarıya kapalıdır, uygulama yalnız `suru_*` işlevlerini çağırır; şema projedeki `suru_kurulumu` migration'ındadır.
+**Sürü**: sürüye katılanın takma adı ve günlük sayıları (antrenman, set, toplam kilo, rekor, öğün sayısı, hedef tuttu mu) Supabase'deki `gym-food-suru` projesine gönderilir. Kilo, yenenler, kalori ve harcama gönderilmez. Akıştaki mesajlar telefonda şifrelenir: davet kodunun son 12 harfi (sır) mesaj anahtarıdır ve sunucuya hiç gönderilmez, sunucu yalnız `s1:` ile başlayan şifreli yazıyı kabul eder. 30 gün sonra silinirler. Kurucu davet kodunu yenileyebilir. Rekorda hareketin adı ancak kişi açarsa görünür. Bildirimler Web Push ile gider: sıra `ic.kuyruk`, gönderici `bildir` işlevi, akşam 20.30 ve sabah 10.00 işleri pg_cron'da (`akis_bildirim_lig` migration'ı). Zincir kuralı hem `ortak/suru-hesap.js`'te hem `ic.zincir_bul`'da yazılıdır, ikisi birlikte değişmeli. Tablolar dışarıya kapalıdır, uygulama yalnız `suru_*` işlevlerini çağırır; şema projedeki `suru_kurulumu` migration'ındadır.
 
 - `index.html`, `ana/` ana ekran ve ortak yedek
 - `gym/` antrenman bölümü, Trak Fitness'tan (haktanerk/antrenmanlistesi)
-- `gym/js/kopek.js` antrenman arkadaşı: karakterler ve sözleri (görselleri Gemini ile üretildi)
+- `ortak/karakter.js` bütün uygulamada ortak köpek ve takma ad (`gym-food-ben`). Yeni köpek eklemek: buraya, `gym/js/sozler.js` ve `food/sozler.js`'e sözleri, `gym/gorsel/<ad>-<poz>[-ember|-glacier].webp` görselleri, `food/dolap.js`'e şapka yerleri ve sunucuda `uye_avatar_check`. Görseller Gemini ile üretildi
+- `gym/js/kopek.js` köpeğin Gym'de ne zaman ne diyeceği
+- `ana/karsila.js` ilk açılış: köpek, takma ad, hesap
 - `gym/css/telefon.css` telefon düzeni: dokunma boyutları, çentik boşlukları, alt menü
 - `food/` beslenme bölümü, Kilo Takip'ten (ambitiousslime/kilo-takip)
 - `ortak/kopru.js` iki bölümün birbirinin verisine dokunduğu tek yer

@@ -57,6 +57,10 @@ main{position:relative;max-width:480px;margin:0 auto;overflow-x:clip;touch-actio
 .uzun.yiyor{animation:hop .34s ease-in-out 4 alternate}
 [data-hal=istah] .u-orta{background-image:url(gorsel/istah-orta.webp)}[data-hal=bitkin] .u-orta{background-image:url(gorsel/bitkin-orta.webp)}
 .uzun[data-hal=istah]{--boy:140.2px}.uzun[data-hal=bitkin]{--boy:55.2px}
+/* Sosis dışındaki köpekler uzamaz, kaseye doğru yürür */
+.uzun.yuruyen{--boy:146px;transform-origin:50% 100%}.yuruyen .u-arka{display:none}.yuruyen .u-orta{background:none;width:calc(var(--oran)*(100% - var(--uclar,120px)))}
+.kopek-basi.tam{width:auto;display:grid;justify-items:center}.kopek-basi.tam::before{display:none}.kopek-basi.tam>span{position:relative;height:100%;display:block}.kopek-basi.tam>span>img:first-child{display:block;height:100%;width:auto}
+a.ayar-satir{color:inherit;text-decoration:none}
 /* Sabırsızca yerinde zıplar; bitkinken ağır ağır nefes alır */
 .uzun[data-hal=istah]:not(.yiyor){animation:sabirsiz 3.600s ease-in-out infinite}
 .uzun[data-hal=bitkin]:not(.yiyor){animation:nefes 3.800s ease-in-out infinite;transform-origin:50% 100%}

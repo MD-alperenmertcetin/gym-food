@@ -28,6 +28,12 @@ const ac = async (anahtar, s, amac) => new Uint8Array(await crypto.subtle.decryp
 const HARF = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 export const yeniKod = () => [...rastgele(20)].map((b) => HARF[b % 32]).join('').replace(/(.{5})(?=.)/g, '$1-');
 export const kodDuzelt = (k) => String(k).toUpperCase().replace(/[^0-9A-Z]/g, '');
+/* Sürü mesajları: davet kodunun son 12 harfi (sır) sunucuya hiç gitmez. Mesaj anahtarı ondan türetilir, sunucu yalnız şifreli yazıyı görür. */
+export const yeniSir = () => [...rastgele(12)].map((b) => HARF[b % 32]).join('');
+const mesajAnahtarlari = new Map();
+const mesajAnahtari = (sir) => { if (!mesajAnahtarlari.has(sir)) mesajAnahtarlari.set(sir, turet(sir, 'mesaj', 'sifre').then((t) => t.sargi)); return mesajAnahtarlari.get(sir); };
+export const mesajKilitle = async (sir, metin) => `s1:${url64(await kilitle(await mesajAnahtari(sir), yaz.encode(metin), 'suru-mesaj'))}`;
+export async function mesajAc(sir, s) { try { return oku.decode(await ac(await mesajAnahtari(sir), urlden(String(s).slice(3)), 'suru-mesaj')); } catch { return null; } } // sır yanlışsa null
 export const yeniKasa = () => url64(rastgele(32));
 export async function sifreyleSar(kasa, sifre, ad) { const t = await turet(sifre, ad, 'sifre'); return { giris: t.giris, sarili: url64(await kilitle(t.sargi, urlden(kasa), 'kasa-sifre')) }; }
 export async function kodlaSar(kasa, kod, ad) { const t = await turet(kodDuzelt(kod), ad, 'kurtarma'); return { giris: t.giris, sarili: url64(await kilitle(t.sargi, urlden(kasa), 'kasa-kurtarma')) }; }

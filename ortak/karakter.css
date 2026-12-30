@@ -1,0 +1,12 @@
+/* Köpek seçici. Renkleri bulunduğu sayfa --kr-* ile değiştirir */
+.kr{--zemin:var(--kr-zemin,#F6F2F8);--secili:var(--kr-secili,#E94B35);--balon:var(--kr-balon,#fff);display:grid;gap:12px;min-width:0}
+.kr-buyuk{display:flex;align-items:center;gap:14px;min-height:172px;padding:12px 14px;border-radius:22px;background:var(--zemin)}
+.kr-buyuk img{flex:none;width:38%;height:152px;object-fit:contain}
+.kr-buyuk div{min-width:0}.kr-buyuk b{display:block;font-size:1.375rem;line-height:1.15}.kr-buyuk small{display:block;margin-top:2px;font-size:.9375rem;line-height:1.3;opacity:.8}
+.kr .kr-buyuk p{margin:10px 0 0;padding:9px 12px;border-radius:14px;background:var(--balon);font-size:.9375rem;line-height:1.35;text-wrap:pretty}
+.kr-izgara{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kr .kr-izgara button{display:grid;justify-items:center;align-content:end;gap:4px;min-width:0;min-height:98px;margin:0;padding:8px 2px 7px;border:0;border-radius:16px;background:var(--zemin);color:inherit;box-shadow:none;font:inherit;text-transform:none;letter-spacing:0;cursor:pointer;touch-action:manipulation}
+.kr .kr-izgara button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--secili)}
+.kr-izgara img{width:100%;height:62px;object-fit:contain}.kr-izgara b{font-size:.8125rem;line-height:1.15;text-align:center}
+@media(prefers-reduced-motion:no-preference){.kr-buyuk img{animation:kr-gel .35s cubic-bezier(.3,1.7,.5,1)}}
+@keyframes kr-gel{from{transform:scale(.82) translateY(8px)}}

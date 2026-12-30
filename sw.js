@@ -1,7 +1,7 @@
 /* Bu dosyayı elle değiştirme: araclar/surum.mjs üretir, kaynağı araclar/sw-kaynak.js.
    Dosyalar önce telefondaki kopyadan açılır, salonda çekmeyen internet uygulamayı bekletmez.
    Yeni sürüm arkada iner ve bir sonraki sayfa geçişinde devreye girer. */
-const DEPO = 'gym-food-8057960784';
+const DEPO = 'gym-food-8837472cba';
 const DOSYALAR = [
  "./",
  "food/",
@@ -10,6 +10,7 @@ const DOSYALAR = [
  "ana/ana.css",
  "ana/ana.js",
  "ana/hesap.js",
+ "ana/karsila.js",
  "food/app.js",
  "food/arac.js",
  "food/besin.js",
@@ -91,11 +92,13 @@ const DOSYALAR = [
  "food/mutfak.js",
  "food/oruc.js",
  "food/seri.js",
+ "food/sozler.js",
  "food/stil.css",
  "food/yazi/fredoka-tr-400.woff2",
  "food/yazi/fredoka-tr-700.woff2",
  "gym/css/gym.css",
  "gym/css/telefon.css",
+ "gym/gorsel/biber-selam.webp",
  "gym/gorsel/boncuk-bas-ember.webp",
  "gym/gorsel/boncuk-bas-glacier.webp",
  "gym/gorsel/boncuk-bas.webp",
@@ -138,6 +141,11 @@ const DOSYALAR = [
  "gym/gorsel/demir-su-ember.webp",
  "gym/gorsel/demir-su-glacier.webp",
  "gym/gorsel/demir-su.webp",
+ "gym/gorsel/duman-selam.webp",
+ "gym/gorsel/kangal-selam.webp",
+ "gym/gorsel/lokum-selam.webp",
+ "gym/gorsel/pamuk-selam.webp",
+ "gym/gorsel/pasa-selam.webp",
  "gym/index.html",
  "gym/js/ana.js",
  "gym/js/analiz.js",
@@ -172,6 +180,7 @@ const DOSYALAR = [
  "gym/js/programkur.js",
  "gym/js/seansduzelt.js",
  "gym/js/sirala.js",
+ "gym/js/sozler.js",
  "gym/js/tema-erken.js",
  "gym/js/temizle.js",
  "gym/js/uygulama.js",
@@ -198,11 +207,15 @@ const DOSYALAR = [
  "gym/yazi/plex-700.woff2",
  "index.html",
  "manifest.webmanifest",
+ "ortak/bildirim.js",
  "ortak/cevrimdisi.js",
  "ortak/hesap.js",
  "ortak/ikon-180.png",
  "ortak/ikon-192.png",
  "ortak/ikon-512.png",
+ "ortak/karakter-secici.js",
+ "ortak/karakter.css",
+ "ortak/karakter.js",
  "ortak/kopru.js",
  "ortak/sifre.js",
  "ortak/sunucu.js",
@@ -222,5 +235,18 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.open(DEPO).then((c) => c.match(e.request, { ignoreSearch: true })).then((r) => r ?? fetch(e.request)));
+  e.respondWith(caches.open(DEPO).then(async (c) => {
+    const var_ = await c.match(e.request, { ignoreSearch: true }); if (var_) return var_;
+    const r = await fetch(e.request); if (r.ok && r.status === 200 && new URL(e.request.url).pathname.includes('/gym/gorsel/')) c.put(e.request, r.clone()).catch(() => {}); // köpek pozları görüldükçe saklanır
+    return r;
+  }));
+});
+// Sürü bildirimi. Aynı etiketli olan öncekinin yerine geçer, telefon bildirimle dolmaz.
+self.addEventListener('push', (e) => {
+  let y = {}; try { y = e.data.json(); } catch { /* boş bildirim de gösterilmek zorunda */ }
+  e.waitUntil(self.registration.showNotification(y.baslik || 'Sürü', { body: y.metin || '', tag: y.etiket || 'suru', renotify: Boolean(y.etiket), icon: 'ortak/ikon-192.png', badge: 'ortak/ikon-192.png', data: { ac: 'suru/' } }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close(); const hedef = new URL(e.notification.data?.ac || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => { const p = l.find((x) => x.url.startsWith(hedef)); return p ? p.focus() : self.clients.openWindow(hedef); }));
 });

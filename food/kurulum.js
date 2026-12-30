@@ -1,6 +1,7 @@
 // Açılış: her sayfada tek soru. Ayarlar'dan tek bir soruyu düzeltmek için de aynı sayfalar kullanılır.
+import { kopekAdi, takmaAdim } from '../ortak/karakter.js';
 import * as H from './hesap.js';
-import { el, resim, tr } from './arac.js';
+import { baskaKopek, el, resim, tr } from './arac.js';
 
 const HAREKET = {
   az: ['i-koltuk', 'Çoğunlukla oturarak', 'Ders, bilgisayar'],
@@ -15,7 +16,7 @@ const hizlar = (y) => (H.amac(y) > 0 ? ALMA_HIZI : HIZ);
 
 export const SORULAR = [
   { alan: 'ad', renk: 'sari', poz: 'k-kutu', soru: () => 'Köpeğinin adı ne olsun?', alt: () => 'Her gün onunla görüşeceksin.', etiket: 'Köpeğinin adı', yaz: (p) => p.ad },
-  { alan: 'isim', renk: 'pembe', poz: 'k-otur', soru: () => 'Senin adın ne?', alt: (y) => `${y.ad || 'Köpeğin'} sana böyle seslenecek.`, etiket: 'Senin adın', yaz: (p) => p.isim || 'Yazılmadı' },
+  { alan: 'isim', renk: 'pembe', poz: 'k-otur', soru: () => 'Senin adın ne?', alt: (y) => `${kopekAdi(y)} sana böyle seslenecek.`, etiket: 'Senin adın', yaz: (p) => p.isim || 'Yazılmadı' },
   { alan: 'cinsiyet', renk: 'mor', poz: 'k-merak', soru: () => 'Erkek misin, kadın mı?', alt: () => 'Vücudunun harcadığı kalori buna göre değişiyor.', etiket: 'Cinsiyet', yaz: (p) => (p.cinsiyet === 'erkek' ? 'Erkek' : 'Kadın') },
   { alan: 'yas', renk: 'sari', poz: 'k-pasta', soru: () => 'Kaç yaşındasın?', etiket: 'Yaş', yaz: (p) => `${p.yas}` },
   { alan: 'boy', renk: 'yesil', poz: 'k-boy', soru: () => 'Boyun kaç?', etiket: 'Boy', yaz: (p) => `${tr(p.boy, p.boy % 1 ? 1 : 0)} cm` },
@@ -66,8 +67,9 @@ function kartlar(secenek, secili, sec) {
 
 // tek: yalnız bu alanı sor. bitti(y, hedef|null): kaydet.
 export function kurulumAc(kok, { profil, simdiki, sonKilo, tek, bitti, vazgec }) {
-  const y = { ...(profil ?? {}) }; if (sonKilo) y.kilo = sonKilo;
-  const sorular = tek ? SORULAR.filter((s) => s.alan === tek) : SORULAR;
+  const y = { ...(profil ?? {}) }, takma = takmaAdim(); if (sonKilo) y.kilo = sonKilo;
+  if (!profil) { if (baskaKopek()) y.ad = 'Sosis'; if (takma) y.isim = takma; } // köpek ve ad ilk açılışta seçildiyse yeniden sorulmaz
+  const sorular = tek ? SORULAR.filter((s) => s.alan === tek) : SORULAR.filter((s) => !(s.alan === 'ad' && baskaKopek()) && !(s.alan === 'isim' && takma));
   let i = 0;
   const cubuk = el('i'), geri = el('button', { type: 'button', class: 'yuvarlak', 'aria-label': 'Geri', onclick: () => (i === 0 ? vazgec?.() : ciz(i - 1, -1)) }, '‹');
   const sahne = el('div', { class: 'k-sahne' }), hata = el('p', { class: 'hata', role: 'alert' });

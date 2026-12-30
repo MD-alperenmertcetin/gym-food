@@ -1,7 +1,7 @@
 // Seri kartı, seri sayfasının parçaları, haftalık özet ve kutlama penceresi
 import * as H from './hesap.js';
 import { el, svg, resim, tr } from './arac.js';
-import { kopekBasi } from './dolap.js';
+import { kopekBasi, takilabilir } from './dolap.js';
 
 const tarih = (gun, secenek) => new Date(`${gun}T00:00:00Z`).toLocaleDateString('tr-TR', { timeZone: 'UTC', ...secenek });
 const HAFTA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
@@ -87,7 +87,7 @@ const kosul = (o) => (o.tur === 'seri' ? `${o.esik} gün üst üste` : o.esik ==
 export const kosulCumlesi = (o, s) => (o.tur === 'seri' ? `${o.ad}: ${o.esik} gün üst üste yazınca açılır, ${o.esik - s.seri} gün kaldı.` : `${o.ad}: ${o.esik === 1 ? 'kalorini ilk tutturduğun gün' : `${o.esik} tam günde`} açılır${o.esik === 1 ? '' : `, ${o.esik - s.tam} gün kaldı`}.`);
 export function dolapKutusu({ s, alinan, taki, sec }) {
   return el('div', { class: 'kutu dolap' }, kopekBasi(taki),
-    el('div', { class: 'dolap-raf' }, H.ODULLER.map((o) => {
+    el('div', { class: 'dolap-raf' }, H.ODULLER.filter((o) => takilabilir(o.id)).map((o) => {
       const var_ = Object.hasOwn(alinan, o.id);
       return el('button', { type: 'button', class: var_ ? '' : 'kilitli', 'aria-pressed': var_ ? String(taki?.[o.yer] === o.id) : null, 'aria-label': var_ ? o.ad : `${o.ad}, kilitli`, onclick: () => sec(o, var_) }, resim(o.id === 'gozluk' ? 'i-gozluk' : `t-${o.id}`), el('b', {}, o.ad), el('small', {}, var_ ? (taki?.[o.yer] === o.id ? 'Takılı' : 'Tak') : kosul(o)));
     })));

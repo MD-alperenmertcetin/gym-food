@@ -1,13 +1,15 @@
 // "Hesap ve yedek" penceresinin hesap kısmı
 import { el } from '../food/arac.js';
+import { kimlikSatiri } from './karsila.js';
+import { kimlik, takmaAdim } from '../ortak/karakter.js';
 import { adDuzelt, adGecerli, kodDuzelt, sifreHatasi } from '../ortak/sifre.js';
 import { hesap, hesapAc, hesapCik, hesapGir, hesapKurtar, hesapSil, kodSaklandi, kodYenile, otomatikYedek, sifreDegistir, telefonDolu, yedekle, yedektenDon } from '../ortak/hesap.js';
 
-const $ = (s) => document.getElementById(s); let yenile = () => {};
+const $ = (s) => document.getElementById(s); let yenile = () => {}, kopekSec = () => {};
 const zaman = (t) => new Date(t).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const dugme = (ad, is, sinif = '') => el('button', { type: 'button', class: sinif, onclick: is }, ad);
 // Bölümü değiştirir. Hesapla ilgili bir adımdayken dosyayla yedek gizlenir, ekran sade kalır
-function goster(tek, ...ic) { $('hesap-bolum').replaceChildren(...ic.filter(Boolean)); $('dosya-bolum').hidden = tek; $('yedek').scrollTop = 0; isaret(); }
+function goster(tek, ...ic) { $('hesap-bolum').replaceChildren(...(tek ? [] : [kimlikSatiri(() => { $('yedek').close(); kopekSec(); })]), ...ic.filter(Boolean)); $('dosya-bolum').hidden = tek; $('yedek').scrollTop = 0; isaret(); }
 function isaret() { const h = hesap(); $('yedek-ac').classList.toggle('dikkat', Boolean(h && (!h.kodTamam || h.karar || h.kapali))); }
 async function calis(b, hata, is) { const ad = b.textContent; b.disabled = true; b.textContent = 'Bekle...'; hata.textContent = ''; await new Promise((r) => setTimeout(r, 30)); try { await is(); } catch (e) { console.error(e.message); hata.textContent = e.kod || !/[A-Z][a-z]+Error/.test(e.name) ? e.message : 'Bir şey ters gitti, yeniden dene.'; if (e.kod === 'OTURUM_YOK') durum(); } finally { b.disabled = false; b.textContent = ad; } }
 const hataKutu = () => el('p', { class: 'hata', role: 'alert' });
@@ -31,7 +33,8 @@ const cikisDugmesi = () => dugme('Çıkış yap', () => onay('Çıkınca otomati
 function onay(soru, ad, is) { const hata = hataKutu(); goster(true, el('p', {}, soru), hata, el('div', { class: 'dizi' }, el('button', { type: 'button', class: 'ana', onclick: (e) => calis(e.currentTarget, hata, is) }, ad), dugme('Vazgeç', () => durum(), 'sade'))); }
 
 function kayit() {
-  const ad = adKutu(), s = sifreKutu(true);
+  if (!kimlik().takma) { $('yedek').close(); return kopekSec(() => { kayit(); $('yedek').showModal(); }); } // hesaptan önce köpek ve takma ad seçilir
+  const oneri = adDuzelt(takmaAdim()).replace(/ı/g, 'i').normalize('NFD').replace(/[^a-z0-9_]/g, ''), ad = adKutu(adGecerli(oneri) ? oneri : ''), s = sifreKutu(true);
   goster(true, form((b, hata) => { const a = adDuzelt(ad.value); if (!adGecerli(a)) { hata.textContent = 'Kullanıcı adı 3-20 karakter olsun: harf, rakam ve alt çizgi.'; ad.focus(); return; } const z = sifreHatasi(s.i.value, a); if (z) { hata.textContent = z; s.i.focus(); return; } calis(b, hata, async () => kodGoster(await hesapAc(a, s.i.value))); },
     el('label', {}, 'Kullanıcı adı', ad), el('label', {}, 'Şifre', s.kutu), el('p', { class: 'soluk' }, 'En az 10 karakter. Kayıtların telefonundan çıkmadan bu şifreyle kilitlenir, uygulamayı yöneten de okuyamaz.'), gonder('Hesap aç')), geri());
 }
@@ -60,4 +63,5 @@ function yeniSifre(not = 'Yeni şifre belirleyince diğer telefonlarda oturumun 
   const h = hesap(), s = sifreKutu(true); goster(true, el('p', {}, not), form((b, hata) => { const z = sifreHatasi(s.i.value, h.ad); if (z) { hata.textContent = z; return; } calis(b, hata, async () => { await sifreDegistir(s.i.value); durum('Şifren değişti.'); }); }, el('input', { type: 'text', name: 'username', autocomplete: 'username', value: h.ad, hidden: true }), el('label', {}, 'Yeni şifre', s.kutu), gonder('Şifreyi kaydet')), geri(() => durum()));
 }
 // Arka plandaki yedek bitince yalnız durum ekranı tazelenir; kurtarma kodu ya da yarım form silinmesin
-export function hesapKur(ciz) { yenile = ciz; isaret(); otomatikYedek(() => { isaret(); ciz(); if ($('yedek').open && $('hesap-bolum').querySelector('.durum-ekrani') && !$('hesap-bolum').querySelector('.iyi')) durum(); }); }
+export const kayitEkrani = () => kayit(), girisEkrani = () => giris();
+export function hesapKur(ciz, sec) { yenile = ciz; kopekSec = sec; isaret(); otomatikYedek(() => { isaret(); ciz(); if ($('yedek').open && $('hesap-bolum').querySelector('.durum-ekrani') && !$('hesap-bolum').querySelector('.iyi')) durum(); }); }

@@ -1,3 +1,5 @@
+import { gecerli, gorsel, karakterim } from '../ortak/karakter.js';
+
 export const tr = (n, b = 0) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: b, minimumFractionDigits: b }).format(n);
 // Metin her zaman düz yazı olarak girer, HTML olarak yorumlanmaz
 export function el(etiket, ozellik = {}, ...cocuk) {
@@ -18,4 +20,8 @@ export function svg(etiket, ozellik = {}, ...cocuk) {
   for (const [k, v] of Object.entries(ozellik)) e.setAttribute(k, v);
   e.append(...cocuk); return e;
 }
-export const resim = (ad, sinif = '') => el('img', { src: `gorsel/${ad}.webp`, alt: '', class: sinif, draggable: 'false' });
+// Seçilen köpek Sosis değilse köpek görsellerinin yerine onun pozu gelir
+const POZ = { 'k-otur': 'otur', 'k-yemek': 'otur', 'k-merak': 'selam', 'k-kutu': 'selam', 'k-boy': 'pazi', 'k-kos': 'bas', 'k-sevinc': 'kupa', 'k-madalya': 'kupa', 'k-pasta': 'kupa', 'k-uyku': 'dinlen', 'k-su': 'su', 'k-saat': 'isaret', 'k-tarti': 'isaret' };
+export const baskaKopek = () => { const k = karakterim(); return gecerli(k) && k !== 'findik' ? k : null; };
+export const resimYolu = (ad) => { const k = POZ[ad] && baskaKopek(); return k ? gorsel(k, POZ[ad]) : `gorsel/${ad}.webp`; };
+export const resim = (ad, sinif = '') => el('img', { src: resimYolu(ad), alt: '', class: sinif, draggable: 'false' });

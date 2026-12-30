@@ -1,7 +1,7 @@
 import '../ortak/cevrimdisi.js';
 import { antrenmanlariEsitle } from '../ortak/kopru.js';
 import * as H from './hesap.js';
-import { el, svg, resim, tr } from './arac.js';
+import { baskaKopek, el, svg, resim, resimYolu, tr } from './arac.js';
 import { kurulumAc, SORULAR } from './kurulum.js';
 import { cubukGrafik, donemAdi } from './egzersiz.js';
 import { planAc, halka, saatGrafigi, sureYaz, sureUzun, pencere } from './oruc.js';
@@ -12,7 +12,9 @@ import { ozetle } from '../ortak/suru-hesap.js';
 import { otomatikYedek } from '../ortak/hesap.js';
 import { cal, titret, hisAyari, hisKur, titresimVar } from './his.js';
 import { kaydirKur, kayiyor } from './kaydir.js';
-import { giydir, kopekBasi } from './dolap.js';
+import { giydir, kopekBasi, takilabilir } from './dolap.js';
+import { sozler } from './sozler.js';
+import { KARAKTERLER, gorsel, gorselleriHazirla, karakterim, kopekAdi } from '../ortak/karakter.js';
 import { seriKarti, seriUst, haftaKutusu, dolapKutusu, tasKutusu, seriBilgi, kosulCumlesi, kutla, KARAR } from './seri.js';
 
 // Başka bir sitenin içine gömülüp kandırma amacıyla kullanılmasın
@@ -77,7 +79,7 @@ function gunAdi(g) {
 let pozZ;
 function pozGoster(ad, sure = 1900) {
   const p = $('#poz'), park = p.parentElement; clearTimeout(pozZ);
-  $('img', p).src = `gorsel/${ad}.webp`; giydir(p, ad, d.taki); p.hidden = false; park.classList.add('pozda');
+  $('img', p).src = resimYolu(ad); giydir(p, baskaKopek() ? '' : ad, d.taki); p.hidden = false; park.classList.add('pozda');
   pozZ = setTimeout(() => { p.hidden = true; park.classList.remove('pozda'); }, sure);
 }
 function pozKapat() { clearTimeout(pozZ); $('#poz').hidden = true; $('.park').classList.remove('pozda'); }
@@ -86,27 +88,25 @@ function uclariOlc() { const g = $('.u-arka').offsetWidth + $('.u-on').offsetWid
 function saatSimdi() { const t = new Date(); return t.getHours() + t.getMinutes() / 60; }
 // Köpeğin hâline göre üç parçalı gövde görselini değiştirir
 function halKoy(hal) {
-  const u = $('#uzun'); giydir($('.u-bas'), hal, d.taki); if (u.dataset.hal === hal) return; u.dataset.hal = hal;
+  const u = $('#uzun'), k = baskaKopek(); u.classList.toggle('yuruyen', Boolean(k));
+  if (k) { const yat = hal === 'bitkin'; giydir($('.u-bas'), yat ? '' : k, d.taki); u.dataset.hal = `${k}-${hal}`; $('.u-on').src = gorsel(k, yat ? 'dinlen' : 'otur'); return; } // yalnız Sosis uzar, ötekiler kaseye yürür
+  giydir($('.u-bas'), hal, d.taki); if (u.dataset.hal === hal) return; u.dataset.hal = hal;
   $('.u-arka').src = `gorsel/${hal}-arka.webp`; $('.u-on').src = `gorsel/${hal}-on.webp`;
 }
-const HAL_SOZU = {
-  istah: ['Burnuma güzel kokular geliyor, kaseye az kaldı!', 'Karnım guruldamaya başladı. Akşam yemeğinde ne var?'],
-  bitkin: ['Uzayacak hâlim kalmadı... Yediğin bir şeyi yazmayı mı unuttun?', 'Bugün kaseye yetişemedim. Az yediysen kendini aç bırakma, olur mu?'],
-};
 function sozSec() {
-  const o = gununOgunleri(gun), h = hedefi(gun), oran = topla(o, 'kcal') / h.kcal, su = d.su[gun] || 0, { ad, isim } = d.profil;
+  const o = gununOgunleri(gun), h = hedefi(gun), oran = topla(o, 'kcal') / h.kcal, su = d.su[gun] || 0, { isim } = d.profil, S = sozler(karakterim());
   if (gun === H.gunAnahtari() && gunEgzersizi(gun).kcal >= 600) return 'Bugün çok hareket ettin! Acıkırsan hedefi biraz geçmen sorun değil.';
   if (gun !== H.gunAnahtari()) return o.length ? 'Unuttuğun bir şey varsa buraya ekleyebilirsin.' : 'Bu gün boş. Hatırladığını ekleyebilirsin.';
-  if (!d.ogunler.length) return `Merhaba${isim ? ` ${isim}` : ''}, ben ${ad}! Sen yedikçe kaseye doğru uzayacağım.`;
+  if (!d.ogunler.length) return `Merhaba${isim ? ` ${isim}` : ''}, ben ${kopekAdi(d.profil)}! Sen yedikçe kaseye doğru ${baskaKopek() ? 'yürüyeceğim' : 'uzayacağım'}.`;
   const hal = H.kopekHali(saatSimdi(), oran);
-  if (hal === 'bitkin') return HAL_SOZU.bitkin[o.length ? 1 : 0];
+  if (hal === 'bitkin') return S.bitkin[o.length ? 1 : 0];
   if (hal === 'istah' && d.plan?.oruc && o.length && H.orucDurumu({ ogunler: d.ogunler, plan: d.plan, simdi: H.simdiDk() }).evre === 'oruc') return 'Yemek penceremiz kapandı. Çok açsan yine de bir şeyler ye.';
-  if (hal === 'istah') return HAL_SOZU.istah[oran >= 0.6 ? 0 : 1];
-  if (!o.length) return isim ? `${isim}, bugün ne yedin?` : 'Bugün ne yedin?';
-  if (oran > H.tamUst(gunEgzersizi(gun).kcal)) return 'Bugün hedefi geçtik. Yarın yeniden başlarız.';
-  if (oran >= H.TAM_ALT) return 'Kaseye ulaştım! Bugünün hedefi tamam.';
-  if (su < suHedefi(gun) / 2 && new Date().getHours() >= 15) return 'Bir bardak su da iyi gider.';
-  return oran < 0.35 ? 'Kaseye daha çok yolum var.' : oran < 0.7 ? 'Yarı yoldayım, güzel gidiyoruz.' : 'Kasenin kokusunu alıyorum!';
+  if (hal === 'istah') return S.istah[oran >= 0.6 ? 0 : 1];
+  if (!o.length) return S.bos;
+  if (oran > H.tamUst(gunEgzersizi(gun).kcal)) return S.fazla;
+  if (oran >= H.TAM_ALT) return S.tam;
+  if (su < suHedefi(gun) / 2 && new Date().getHours() >= 15) return S.su;
+  return oran < 0.35 ? S.az : oran < 0.7 ? S.yari : S.yakin;
 }
 const gunEgzersizi = (g) => H.egzersizOzeti(d.egzersiz, g, g);
 const suHedefi = (g) => hedefi(g).su + H.egzersizSuyu(gunEgzersizi(g).dk);
@@ -121,7 +121,7 @@ function bugunCiz(soz) {
   const oran = Math.min(1, yenen / h.kcal);
   halKoy(gun === H.gunAnahtari() && d.ogunler.length ? H.kopekHali(saatSimdi(), oran) : 'normal');
   uclariOlc(); $('#uzun').style.setProperty('--oran', oran.toFixed(3));
-  $('#uzun').setAttribute('aria-label', `${d.profil.ad}, günlük hedefin yüzde ${Math.round((yenen / h.kcal) * 100)} kadarına uzandı.`);
+  $('#uzun').setAttribute('aria-label', `${kopekAdi(d.profil)}, günlük hedefin yüzde ${Math.round((yenen / h.kcal) * 100)} kadarına vardı.`);
   $('#soz').textContent = soz ?? sozSec();
   $('#kalan').textContent = tr(Math.abs(kalan));
   $('#kalan-ad').textContent = kalan >= 0 ? 'kalori kaldı' : 'kalori fazla';
@@ -306,7 +306,8 @@ function odulKontrol(gecikme) {
     if (!d.profil || sayfa === 'kurulum' || sayfa === 'plan') return; if ($('dialog[open]') || kayiyor()) { odulKontrol(1500); return; }
     const v = seriVerisi(), id = H.yeniOduller({ seri: v.s, kilolar: d.kilo, hedefKilo: d.profil.hedefKilo, alinan: d.oduller })[0]; if (!id) return;
     d.oduller = { ...d.oduller, [id]: v.bugun }; if (!yaz()) return;
-    const o = H.ODULLER.find((x) => x.id === id), devam = () => { if (sayfa === 'seri') seriCiz(); else if (sayfa === 'bugun') bugunCiz(); odulKontrol(400); };
+    const o = H.ODULLER.find((x) => x.id === id); if (o && !takilabilir(id)) { odulKontrol(400); return; } // bu köpeğe takılmıyor; kaydı durur, Sosis seçilirse gardıropta çıkar
+    const devam = () => { if (sayfa === 'seri') seriCiz(); else if (sayfa === 'bugun') bugunCiz(); odulKontrol(400); };
     pozKapat(); cal('odul'); titret([40, 70, 40, 70, 90]);
     if (o) { kutla($('#kutla-d'), { gorsel: kopekBasi({ ...d.taki, [o.yer]: id }), baslik: `${o.ad} kazandın!`, metin: o.tur === 'seri' ? `${o.esik} gün üst üste yazdın.` : o.esik === 1 ? 'Kalorini ilk kez tam tutturdun.' : `${o.esik} tam güne ulaştın.`, dugme: 'Tak', ikinci: 'Sonra', tamam: (tak) => { if (tak) { d.taki = { ...d.taki, [o.yer]: id }; yaz(); } devam(); } }); return; }
     const e = H.kiloEgilimi(d.kilo), t = H.kiloTaslari(d.kilo, d.profil.hedefKilo).find((x) => x.id === id);
@@ -542,7 +543,7 @@ function ayarCiz() {
   } }, el('label', {}, 'Kalori', g('kcal', h.kcal)), el('div', { class: 'iki' }, el('label', {}, 'Su (ml)', g('su', h.su)), el('label', {}, 'Protein (gram)', g('protein', h.protein))), el('p', { class: 'ikincil' }, `Geri kalan kalori yaklaşık ${tr(H.makrolar(h).karb)} g karbonhidrat ve ${tr(H.makrolar(h).yag)} g yağ eder.`), hata, el('button', { class: 'ana' }, 'Hedefleri kaydet'));
   const dosya = el('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: () => yedekYukle(dosya) });
   $('#g-ayar').replaceChildren(geriBaslik('Ayarlar'),
-    el('div', { class: 'kutu liste-kutu' }, SORULAR.filter((s) => s.alan !== 'kilo').map((s) => el('button', { type: 'button', class: 'ayar-satir', onclick: () => git('kurulum', s.alan) }, el('span', {}, s.etiket), el('b', {}, s.yaz(d.profil))))),
+    el('div', { class: 'kutu liste-kutu' }, el('a', { class: 'ayar-satir', href: '../#kopek' }, el('span', {}, 'Köpeğin'), el('b', {}, KARAKTERLER[karakterim() ?? 'findik'].ad)), SORULAR.filter((s) => s.alan !== 'kilo' && !(s.alan === 'ad' && baskaKopek())).map((s) => el('button', { type: 'button', class: 'ayar-satir', onclick: () => git('kurulum', s.alan) }, el('span', {}, s.etiket), el('b', {}, s.yaz(d.profil))))),
     el('h2', {}, 'Günlük hedeflerin'), el('div', { class: 'kutu' }, form),
     el('details', { class: 'kutu kaynak' }, el('summary', {}, 'Bu sayılar nereden geliyor?'),
       el('p', {}, 'Kalori: Mifflin-St Jeor denklemi ve hareket düzeyin. Hareketsiz gün için Avrupa Gıda Güvenliği Otoritesi (EFSA), diğerleri için ABD Ulusal Akademileri değerleri.'),
@@ -645,3 +646,4 @@ window.addEventListener('pageshow', (e) => { if (e.persisted) tazele(); });
 window.addEventListener('storage', (e) => { if (e.key === ANAHTAR) tazele(); });
 suruEsitle(() => { if (sayfa === 'bugun' && !kayiyor()) suruKartCiz(); });
 otomatikYedek();
+gorselleriHazirla();
