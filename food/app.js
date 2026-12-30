@@ -8,6 +8,7 @@ import { planAc, halka, saatGrafigi, sureYaz, sureUzun, pencere } from './oruc.j
 import { lira, makroAc, makroSatiri, makroSayfasi, siparisAc, siparisSayfasi, siparisSozu } from './besin.js';
 import { mutfakAc, mutfakSayfasi, tarifOgunu } from './mutfak.js';
 import { suruEsitle, suruHali } from '../ortak/suru-baglanti.js';
+import { otomatikYedek } from '../ortak/hesap.js';
 import { cal, titret, hisAyari, hisKur, titresimVar } from './his.js';
 import { kaydirKur, kayiyor } from './kaydir.js';
 import { giydir, kopekBasi } from './dolap.js';
@@ -642,3 +643,4 @@ const tazele = () => { if ($('dialog[open]') || sayfa === 'kurulum' || sayfa ===
 window.addEventListener('pageshow', (e) => { if (e.persisted) tazele(); });
 window.addEventListener('storage', (e) => { if (e.key === ANAHTAR) tazele(); });
 suruEsitle(() => { if (sayfa === 'bugun' && !kayiyor()) suruKartCiz(); });
+otomatikYedek();

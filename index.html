@@ -35,20 +35,22 @@
     <img class="resim" src="food/gorsel/k-yemek.webp" alt="" draggable="false">
   </a>
 </main>
-<button type="button" id="yedek-ac" class="kose" aria-label="Yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></button>
+<button type="button" id="yedek-ac" class="kose" aria-label="Hesap ve yedek"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></button>
 <dialog id="yedek" aria-labelledby="yedek-baslik">
-  <h2 id="yedek-baslik">Yedek</h2>
-  <p id="yedek-yazi">Kayıtların bu telefonda durur. Uygulamayı silersen onlar da gider, ayda bir yedek al.</p>
+  <div class="d-ust"><h2 id="yedek-baslik">Hesap ve yedek</h2><button type="button" class="sade" id="yedek-kapat">Kapat</button></div>
+  <div id="hesap-bolum"></div>
+  <details id="dosya-bolum"><summary>Dosyayla yedek</summary>
+  <p id="yedek-yazi">Bütün kayıtlarını tek dosyaya indirir. Dosya şifreli değildir, kimseyle paylaşma.</p>
   <div class="dizi" id="yedek-ilk">
-    <button type="button" class="ana" id="yedek-al">Yedeği indir</button>
-    <button type="button" id="yedek-yukle">Yedekten geri yükle</button>
-    <button type="button" class="sade" id="yedek-kapat">Kapat</button>
+    <button type="button" id="yedek-al">Yedeği indir</button>
+    <button type="button" id="yedek-yukle">Dosyadan geri yükle</button>
   </div>
   <div class="dizi" id="yedek-onay" hidden>
     <button type="button" class="ana" id="onay-evet">Geri yükle</button>
     <button type="button" class="sade" id="onay-hayir">Vazgeç</button>
   </div>
   <input type="file" id="yedek-dosya" accept="application/json,.json" hidden>
+  </details>
 </dialog>
 <script type="module" src="ana/ana.js"></script>
 </body>

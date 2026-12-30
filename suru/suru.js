@@ -1,5 +1,6 @@
 // Sürü sayfası: ortak zincir, bugün kim tamamladı, haftalık kapışma
 import '../ortak/cevrimdisi.js';
+import { otomatikYedek } from '../ortak/hesap.js';
 import * as H from '../food/hesap.js';
 import { el, tr } from '../food/arac.js';
 import { foodAdi } from '../ortak/kopru.js';
@@ -70,7 +71,7 @@ function ayarAc(s) {
   const ben = s.uyeler.find((u) => u.id === s.ben), k = kimlikAlanlari(ben.takma, ben.avatar), hata = el('p', { class: 'hata', role: 'alert' });
   const kaydet = el('button', { type: 'button', class: 'ana', onclick: () => { if (!k.dogru()) { hata.textContent = 'Takma adın en az 2 harf olsun.'; return; } calis(kaydet, hata, async () => { const v = k.oku(); await suruGuncelle(v.takma, v.avatar); $('#pencere').close(); ciz(); haber('Kaydedildi.'); }); } }, 'Kaydet');
   const onay = (soru, dugme, is) => { const h = el('p', { class: 'hata', role: 'alert' }), b = el('button', { type: 'button', class: 'ana', onclick: () => calis(b, h, is) }, dugme); pencere('Emin misin?', el('div', { class: 'dizi' }, el('p', {}, soru), h, b)); };
-  pencere('Sürü ayarları', el('div', { class: 'dizi' }, ...k.alanlar, hata, kaydet, el('div', { class: 'uyeler' }, s.uyeler.map((u) => el('div', {}, el('span', {}, el('b', {}, u.takma), el('small', {}, `${u.kurucu ? 'Kurucu, ' : ''}${sonGorulme(u)}`)), ben.kurucu && u.id !== s.ben && el('button', { type: 'button', class: 'tehlike', onclick: () => onay(`${u.takma} sürüden çıkarılsın mı? Sürüdeki sayıları silinir, kendi telefonundaki kayıtları durur.`, 'Sürüden çıkar', async () => { await suruCikar(u.id); $('#pencere').close(); ciz(); haber(`${u.takma} çıkarıldı.`); }) }, 'Çıkar')))),
+  pencere('Sürü ayarları', el('div', { class: 'dizi' }, ...k.alanlar, hata, kaydet, el('div', { class: 'uyeler' }, s.uyeler.map((u) => el('div', {}, el('span', {}, el('b', {}, u.takma), el('small', {}, `${u.kurucu ? 'Kurucu, ' : ''}${sonGorulme(u)}`)), (ben.kurucu || Date.now() - new Date(u.son) > 3 * 864e5) && u.id !== s.ben && el('button', { type: 'button', class: 'tehlike', onclick: () => onay(`${u.takma} sürüden çıkarılsın mı? Sürüdeki sayıları silinir, kendi telefonundaki kayıtları durur.`, 'Sürüden çıkar', async () => { await suruCikar(u.id); $('#pencere').close(); ciz(); haber(`${u.takma} çıkarıldı.`); }) }, 'Çıkar')))), el('p', { class: 'ikincil' }, '3 gündür girmeyeni herkes çıkarabilir. Diğerlerini yalnız kurucu çıkarır.'),
     gorunenler(), el('button', { type: 'button', class: 'sade tehlike', onclick: () => onay('Sürüden ayrılırsan sunucudaki takma adın ve sayıların silinir. Telefonundaki kayıtların durur.', 'Sürüden ayrıl', async () => { await suruAyril(); $('#pencere').close(); ciz(); haber('Sürüden ayrıldın.'); }) }, 'Sürüden ayrıl')));
 }
 function suruSayfasi(s) {
@@ -92,3 +93,4 @@ function ciz() {
 ciz(); suruEsitle((s) => { if (s === null) haber('Bu sürüde artık değilsin.'); if (!$('dialog[open]')) ciz(); });
 if (gelenKod && !uyelik()) girisAc(false);
 window.addEventListener('pageshow', (e) => { if (e.persisted) ciz(); });
+otomatikYedek();

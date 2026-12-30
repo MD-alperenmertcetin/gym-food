@@ -3,6 +3,7 @@ import '../ortak/cevrimdisi.js';
 import { antrenmanlariEsitle, foodBugun, gunZamani, gymOku, siradakiAntrenman } from '../ortak/kopru.js';
 import { yedekAlindi, yedekCoz, yedekGerekli, yedekHazirla, yedekSustur, yedekUygula } from '../ortak/yedek.js';
 
+import { durum, hesapKur } from './hesap.js';
 import { suruEsitle, suruHali, uyelik } from '../ortak/suru-baglanti.js';
 import { adlar } from '../ortak/suru-hesap.js';
 
@@ -52,8 +53,8 @@ const ILK = $('yedek-yazi').textContent; let bekleyen = null;
 function adim(yazi, onay) { $('yedek-yazi').textContent = yazi; $('yedek-ilk').hidden = onay; $('yedek-onay').hidden = !onay; }
 $('hatirlat-sonra').onclick = () => { yedekSustur(); hatirlat(); };
 $('hatirlat-ac').onclick = () => $('yedek-ac').click();
-$('yedek-ac').onclick = () => { bekleyen = null; adim(ILK, false); $('yedek').showModal(); };
-$('yedek-kapat').onclick = $('onay-hayir').onclick = () => $('yedek').close();
+$('yedek-ac').onclick = () => { bekleyen = null; adim(ILK, false); $('dosya-bolum').open = false; durum(); $('yedek').showModal(); };
+$('yedek-kapat').onclick = () => $('yedek').close(); $('onay-hayir').onclick = () => adim(ILK, false);
 $('yedek-al').onclick = async () => {
   const t = new Date(), iki = (n) => String(n).padStart(2, '0'), dosya = new File([JSON.stringify(yedekHazirla())], `gym-food-yedek-${t.getFullYear()}-${iki(t.getMonth() + 1)}-${iki(t.getDate())}.json`, { type: 'application/json' });
   // Telefonda paylaşım menüsü dosyayı istenen yere koydurur, bilgisayarda indirilir
@@ -80,3 +81,4 @@ window.addEventListener('pageshow', (e) => { if (e.persisted) ciz(); });
 window.addEventListener('storage', ciz);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ciz(); });
 suruEsitle(suruCiz);
+hesapKur(ciz);

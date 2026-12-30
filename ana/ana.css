@@ -60,6 +60,17 @@ dialog p{margin:8px 0 18px}
 .dizi .ana{background:#E94B35;color:#fff}
 .dizi .sade{background:none;color:#755F6B}
 
+/* Hesap ve yedek */
+#yedek{max-height:92dvh;overflow:auto;padding:16px 20px 20px}.d-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.d-ust button{font:700 1.0625rem Fredoka,sans-serif;min-height:48px;padding:0 8px;border:0;background:none;color:#755F6B;cursor:pointer}
+#hesap-bolum{display:grid;gap:12px}#hesap-bolum p{margin:0}.soluk{color:#755F6B;font-size:.9375rem}.hata{color:#B52F1E;font-weight:700}.iyi{color:#1F8A57;font-weight:700}:is(.hata,.iyi):empty{display:none}
+#yedek label{display:block;font-weight:700}#yedek input:is([type=text],[type=password]){-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:54px;margin-top:6px;padding:8px 14px;border:0;border-radius:16px;background:#F6F2F8;color:inherit;font:700 1.125rem Fredoka,sans-serif}
+.sifre-kutu{position:relative}.sifre-kutu input{padding-right:86px!important}.dizi .goz{position:absolute;right:5px;top:5px;min-height:44px;padding:0 12px;border-radius:12px;background:#fff;font-size:.9375rem}
+.kurtarma{padding:14px 10px;border-radius:16px;background:#FFF1D6;text-align:center;font-weight:700;font-size:1.125rem;-webkit-user-select:all;user-select:all}
+.onay{display:flex!important;align-items:center;gap:12px;min-height:48px}.onay input{width:26px;height:26px;accent-color:#E94B35}.dizi .tehlike{color:#B52F1E}.dizi button:disabled{opacity:.55}
+.dizi .secenek{padding:10px 16px;text-align:left}.secenek b,.secenek small{display:block}.secenek small{font-weight:400;color:#755F6B}
+#yedek summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:#755F6B;cursor:pointer}#yedek details .dizi{margin-top:4px}#dosya-bolum{margin-top:12px;border-top:2px solid #F0EAF3}
+.kose.dikkat::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#E94B35;box-shadow:0 0 0 3px #0B0D11}
+
 /* Yatay ve geniş ekranda yan yana */
 @media(min-width:760px),(orientation:landscape){
   main{flex-flow:row wrap}#hatirlat,.suru-serit{order:-1;flex:1 0 100%}

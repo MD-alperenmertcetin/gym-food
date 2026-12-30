@@ -1,8 +1,10 @@
 # Gym ve Food
 
-Antrenman ve beslenme takibi tek uygulamada. Yalnız telefon düzeni var. Hesap yok, kayıtlar kullanılan telefonda durur ve internetsiz çalışır.
+Antrenman ve beslenme takibi tek uygulamada. Yalnız telefon düzeni var. Hesap zorunlu değil, kayıtlar kullanılan telefonda durur ve internetsiz çalışır. Sunucuya yalnız isteğe bağlı iki şey gider.
 
-Tek istisna isteğe bağlı **Sürü**: sürüye katılanın takma adı ve günlük sayıları (antrenman, set, toplam kilo, rekor, öğün sayısı, hedef tuttu mu) Supabase'deki `gym-food-suru` projesine gönderilir. Kilo, yenenler, kalori ve harcama gönderilmez. Tablolar dışarıya kapalıdır, uygulama yalnız `suru_*` işlevlerini çağırır; şema projedeki `suru_kurulumu` migration'ındadır.
+**Hesap ve otomatik yedek** (`ortak/hesap.js`, `ortak/sifre.js`): kullanıcı adı ve şifre, e-posta yok. Şifre telefondan çıkmaz; ondan türetilen giriş anahtarının özeti sunucuda durur. Yedek telefonda AES-GCM ile şifrelenir, projeyi yöneten de okuyamaz. Şifre ve kurtarma kodu birlikte kaybolursa yedek açılamaz. Şema: `hesap_ve_yedek` migration'ı.
+
+**Sürü**: sürüye katılanın takma adı ve günlük sayıları (antrenman, set, toplam kilo, rekor, öğün sayısı, hedef tuttu mu) Supabase'deki `gym-food-suru` projesine gönderilir. Kilo, yenenler, kalori ve harcama gönderilmez. Tablolar dışarıya kapalıdır, uygulama yalnız `suru_*` işlevlerini çağırır; şema projedeki `suru_kurulumu` migration'ındadır.
 
 - `index.html`, `ana/` ana ekran ve ortak yedek
 - `gym/` antrenman bölümü, Trak Fitness'tan (haktanerk/antrenmanlistesi)

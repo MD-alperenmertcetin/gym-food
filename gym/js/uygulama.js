@@ -7,6 +7,7 @@ import { closeConfirmModal, closeImageModal, onayla, openExternalImg, showAppToa
 import { gelenProgram } from './paylas.js';
 import '../../ortak/cevrimdisi.js';
 import { suruEsitle } from '../../ortak/suru-baglanti.js';
+import { otomatikYedek } from '../../ortak/hesap.js';
 import { FOOD, GYM_GECMIS, GYM_VERI, antrenmanlariEsitle } from '../../ortak/kopru.js';
 
 const ISLER = {
@@ -50,3 +51,4 @@ renderView();
 yarimSor();
 gelenProgram();
 suruEsitle(() => { if (!antrenmanAcik() && document.querySelector('#main > .bugun')) renderView(); });
+otomatikYedek();
