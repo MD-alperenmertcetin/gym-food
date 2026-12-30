@@ -18,7 +18,7 @@ export const KARAKTERLER = {
   pamuk: { ad: 'Pamuk', cins: 'Samoyed', tanim: 'Süslü, ekipmanı tam', selam: 'Küpeler tamam, suluk tamam. Şimdi spor.' }
 };
 // Çizimi henüz bitmeyenler seçilemez; başka bir telefondan gelirse yerine Sosis görünür
-export const YAKINDA = ['yildiz', 'sultan', 'fistik', 'bulut'];
+export const YAKINDA = [];
 export const gecerli = (k) => typeof k === 'string' && Object.hasOwn(KARAKTERLER, k) && !YAKINDA.includes(k);
 export const POZLAR = ['pazi', 'bas', 'su', 'isaret', 'selam', 'kupa', 'dinlen', 'otur'];
 

@@ -12,7 +12,7 @@ const YER = {
 // taki: { kafa, goz, boyun }. Bu duruşta yeri olmayan takı gösterilmez (su içerken yalnız şapka kalır).
 /* Öteki köpeklerde yalnız üç şapka iyi duruyor; kalan takılar yandan çizildiği için yalnız Sosis'e takılır.
    BAS: oturan pozda şapkanın yeri, [orta x, y, genişlik], görselin eninin yüzdesiyle. Oranlar Sosis'tekinden gelir. */
-const BAS = { pasa: [120, 50, 3, 50], lokum: [134, 45, 12, 40], kangal: [119, 51, 2, 36], biber: [145, 50, 19, 42], duman: [127, 48, 14, 44], pamuk: [127, 47, 12, 42], demir: [156, 50, 3, 46], boncuk: [152, 46, 6, 42] }; // ad: [boy, x, y, genişlik]
+const BAS = { yildiz: [128, 47, 14, 42], sultan: [114, 47, 3, 38], fistik: [140, 51, 18, 40], bulut: [123, 50, 11, 40], pasa: [120, 50, 3, 50], lokum: [134, 45, 12, 40], kangal: [119, 51, 2, 36], biber: [145, 50, 19, 42], duman: [127, 48, 14, 44], pamuk: [127, 47, 12, 42], demir: [156, 50, 3, 46], boncuk: [152, 46, 6, 42] }; // ad: [boy, x, y, genişlik]
 const ORTAK_TAKI = ['parti', 'sef', 'tac'];
 export const takilabilir = (id) => !baskaKopek() || ORTAK_TAKI.includes(id);
 function yerBul(k) {

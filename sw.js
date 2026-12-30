@@ -1,7 +1,7 @@
 /* Bu dosyayı elle değiştirme: araclar/surum.mjs üretir, kaynağı araclar/sw-kaynak.js.
    Dosyalar önce telefondaki kopyadan açılır, salonda çekmeyen internet uygulamayı bekletmez.
    Yeni sürüm arkada iner ve bir sonraki sayfa geçişinde devreye girer. */
-const DEPO = 'gym-food-cbda31a198';
+const DEPO = 'gym-food-fe03cb573a';
 const DOSYALAR = [
  "./",
  "food/",
@@ -120,6 +120,7 @@ const DOSYALAR = [
  "gym/gorsel/boncuk-su-ember.webp",
  "gym/gorsel/boncuk-su-glacier.webp",
  "gym/gorsel/boncuk-su.webp",
+ "gym/gorsel/bulut-selam.webp",
  "gym/gorsel/demir-bas-ember.webp",
  "gym/gorsel/demir-bas-glacier.webp",
  "gym/gorsel/demir-bas.webp",
@@ -142,10 +143,13 @@ const DOSYALAR = [
  "gym/gorsel/demir-su-glacier.webp",
  "gym/gorsel/demir-su.webp",
  "gym/gorsel/duman-selam.webp",
+ "gym/gorsel/fistik-selam.webp",
  "gym/gorsel/kangal-selam.webp",
  "gym/gorsel/lokum-selam.webp",
  "gym/gorsel/pamuk-selam.webp",
  "gym/gorsel/pasa-selam.webp",
+ "gym/gorsel/sultan-selam.webp",
+ "gym/gorsel/yildiz-selam.webp",
  "gym/index.html",
  "gym/js/ana.js",
  "gym/js/analiz.js",
