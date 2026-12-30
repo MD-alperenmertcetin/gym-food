@@ -95,7 +95,7 @@ function durtAc(s, u) {
 }
 function bildirimKutusu() {
   const h = bildirimHali(); if (h === 'acik' || h === 'yok') return ''; const hata = el('p', { class: 'hata', role: 'alert' });
-  const yazi = { simge: 'Bildirim için uygulamayı ana ekrandaki simgeden aç. Yoksa Safari’de Paylaş → Ana Ekrana Ekle.', yasak: 'Bildirimler telefon ayarlarından kapalı. Ayarlar → Bildirimler → Gym Food’dan açabilirsin.', kapali: 'Biri dürtünce ya da akşam günün eksik kalınca haber verelim mi? Gece 23.00 ile 08.00 arası telefonun çalmaz.' }[h];
+  const yazi = { simge: 'Bildirim için uygulamayı ana ekrandaki simgeden aç. Yoksa Safari’de Paylaş → Ana Ekrana Ekle.', yasak: 'Bildirimler telefon ayarlarından kapalı. Ayarlar → Bildirimler → Gym&Food’dan açabilirsin.', kapali: 'Biri dürtünce ya da akşam günün eksik kalınca haber verelim mi? Gece 23.00 ile 08.00 arası telefonun çalmaz.' }[h];
   return el('div', { class: 'kutu dizi bildirim' }, el('p', {}, el('b', {}, 'Bildirimler kapalı')), el('p', { class: 'ikincil' }, yazi), hata, h === 'kapali' && el('button', { type: 'button', class: 'ana', onclick: (e) => calis(e.currentTarget, hata, async () => { await bildirimAc(); ciz(); haber('Bildirimler açıldı.'); }) }, 'Bildirimleri aç'));
 }
 function gorevKutusu(s) {

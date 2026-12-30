@@ -1,4 +1,4 @@
-# Gym ve Food
+# Gym&Food
 
 Antrenman ve beslenme takibi tek uygulamada. Yalnız telefon düzeni var. Hesap zorunlu değil, kayıtlar kullanılan telefonda durur ve internetsiz çalışır. Sunucuya yalnız isteğe bağlı iki şey gider.
 
