@@ -92,7 +92,7 @@ function hareketGecmisi() {
       if (!onbellek.has(ad)) onbellek.set(ad, { name: ex.name, last: null, bestWeight: 0, best1RM: 0, bestVolume: 0, series: [] });
       const kayit = onbellek.get(ad), nokta = seansNoktasi(row, ex);
       kayit.name = ex.name;
-      if (!nokta) continue;
+      if (!nokta || (row.workout_data.hafif && kayit.last && nokta.weight < kayit.last.weight)) continue; // hafif haftanın düşük kilosu "son kilo" ve gerileme sayılmaz
       kayit.series.push(nokta); kayit.last = nokta;
       kayit.bestWeight = Math.max(kayit.bestWeight, nokta.weight);
       kayit.best1RM = Math.max(kayit.best1RM, nokta.ham1RM);

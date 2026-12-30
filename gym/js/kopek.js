@@ -52,8 +52,9 @@ function molaSozu(k, ex) {
 }
 
 /* Setten önceki öneri. sinyal: antrenman.js'teki ilerleme sinyali. [söz, poz, uygulanacak ağırlık] ya da null */
-function oneriSozu(k, { sinyal, son, enIyi, agirlik, adim }) {
+function oneriSozu(k, { sinyal, son, enIyi, agirlik, adim, hafif: hafta }) {
   const s = SOZ[k], artis = son ? getSuggestedLoadIncrement(son, adim) : 0;
+  if (hafta) return [s.hafifHafta, 'dinlen'];
   if (!son) return [s.ilkKez, 'selam'];
   if (yorgunMu()) { const hafif = Math.round(son * .9 / adim) * adim; return agirlik <= hafif ? [s.uygulandi, 'pazi'] : [s.hafifGun, 'dinlen', hafif]; }
   if (asiriArtis(agirlik, son)) return [s.cokFazla(tr(agirlik - son)), 'isaret'];
@@ -90,6 +91,8 @@ export function anaKopek(yenile, onerilen) {
   kart.className = 'feature-card'; h.textContent = 'Antrenman arkadaşını seç'; kart.append(h, kopekSecici(yenile));
   return kart;
 }
+// Hafif hafta önerisi. Köpek gizliyse null, çağıran düz yazıyla gösterir
+export function hafifKopegi(neden) { const k = secili(); return k ? konusan(k, SOZ[k][neden === 'tuken' ? 'hafifTuken' : 'hafifDurak'], 'dinlen') : null; }
 // Mola balonunun üç anı: başında bir söz, son 10 saniyede "hazırlan", süre bitince büyüyen "BASSSSS!"
 export function molaKopegi(kap, ex, an = 'mola') {
   const k = secili(); kap.dataset.an = an; clearTimeout(kap.zaman);

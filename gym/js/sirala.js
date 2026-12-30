@@ -6,14 +6,26 @@ export function tutamac(ad) {
   b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>'; b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }); return b;
 }
 /* liste: satırları doğrudan içeren öğe; her satırda bir .tutamac bulunur. bitti(eski, yeni) bırakınca çağrılır.
-   kayan: kenara gelince kaydırılacak öğe. */
+   kayan: kenara gelince kaydırılacak öğe.
+   Satır ancak TUT kadar basılı tutulunca kalkar. Parmak daha önce oynarsa sayfa kaydırılıyordur, sıra değişmez. */
+const TUT = 380, OYNAMA = 8;
 export function siralanabilir(liste, bitti, kayan = document.scrollingElement) {
+  let tasiniyor = false; // satır kalktıktan sonra sayfa parmakla kaymasın
+  liste.addEventListener('touchmove', (e) => { if (tasiniyor && e.cancelable) e.preventDefault(); }, { passive: false });
+  liste.addEventListener('contextmenu', (e) => { if (e.target.closest('.tutamac')) e.preventDefault(); });
   const satirlar = () => [...liste.children].filter(s => s.querySelector('.tutamac'));
   liste.addEventListener('keydown', (e) => { if (!e.target.closest('.tutamac') || !['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault(); const l = satirlar(), i = l.findIndex(s => s.contains(e.target)), k = i + (e.key === 'ArrowUp' ? -1 : 1); if (l[k]) bitti(i, k); });
   liste.addEventListener('pointerdown', (e) => {
-    const t = e.target.closest('.tutamac'); if (!t || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault();
-    const l = satirlar(), eski = l.findIndex(s => s.contains(t)), satir = l[eski], kutu = l.map(s => { const r = s.getBoundingClientRect(); return { orta: r.top + r.height / 2, boy: r.height }; }), aralik = l[1] ? l[1].getBoundingClientRect().top - l[0].getBoundingClientRect().bottom : 0, y0 = e.clientY, kay0 = kayan.scrollTop, adim = kutu[eski].boy + aralik, enAlt = Math.max(0, kayan.scrollHeight - kayan.clientHeight), ilkUst = kutu[0].orta - kutu[0].boy / 2, sonAlt = kutu.at(-1).orta + kutu.at(-1).boy / 2;
-    let yeni = eski, y = y0, kare = 0; t.setPointerCapture(e.pointerId); satir.classList.add('suruklenen'); liste.classList.add('siralaniyor'); navigator.vibrate?.(15);
+    const t = e.target.closest('.tutamac'); if (!t || tasiniyor || !e.isPrimary || (e.pointerType === 'mouse' && e.button)) return;
+    const satir = satirlar().find(s => s.contains(t)), olaylar = [['pointermove', bak], ['pointerup', birak], ['pointercancel', birak]]; let sonY = e.clientY; satir.classList.add('tutuluyor');
+    const saat = setTimeout(() => { birak(); kaldir(e, t, sonY); }, TUT);
+    function bak(m) { if (m.pointerId !== e.pointerId) return; sonY = m.clientY; if (Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) > OYNAMA) birak(); }
+    function birak() { clearTimeout(saat); satir.classList.remove('tutuluyor'); olaylar.forEach(([ad, f]) => window.removeEventListener(ad, f)); }
+    olaylar.forEach(([ad, f]) => window.addEventListener(ad, f));
+  });
+  function kaldir(e, t, basY) {
+    const l = satirlar(), eski = l.findIndex(s => s.contains(t)), satir = l[eski], kutu = l.map(s => { const r = s.getBoundingClientRect(); return { orta: r.top + r.height / 2, boy: r.height }; }), aralik = l[1] ? l[1].getBoundingClientRect().top - l[0].getBoundingClientRect().bottom : 0, y0 = basY, kay0 = kayan.scrollTop, adim = kutu[eski].boy + aralik, enAlt = Math.max(0, kayan.scrollHeight - kayan.clientHeight), ilkUst = kutu[0].orta - kutu[0].boy / 2, sonAlt = kutu.at(-1).orta + kutu.at(-1).boy / 2;
+    let yeni = eski, y = y0, kare = 0; try { t.setPointerCapture(e.pointerId); } catch { return; } tasiniyor = true; satir.classList.add('suruklenen'); liste.classList.add('siralaniyor'); navigator.vibrate?.(25);
     const yerlestir = () => {
       const ust = kutu[eski].orta - kutu[eski].boy / 2, fark = Math.min(sonAlt - ust - kutu[eski].boy + 12, Math.max(ilkUst - ust - 12, y - y0 + kayan.scrollTop - kay0)), orta = kutu[eski].orta + fark; satir.style.transform = `translateY(${fark}px) scale(1.02)`;
       yeni = eski; kutu.forEach((k, i) => { if (i < eski && orta < k.orta) yeni = Math.min(yeni, i); if (i > eski && orta > k.orta) yeni = Math.max(yeni, i); });
@@ -23,11 +35,11 @@ export function siralanabilir(liste, bitti, kayan = document.scrollingElement) {
       yerlestir(); } kare = requestAnimationFrame(dongu); };
     const oyna = (m) => { if (m.pointerId === e.pointerId) { y = m.clientY; yerlestir(); } };
     const son = (m) => {
-      if (m.pointerId !== e.pointerId) return; cancelAnimationFrame(kare); for (const [ad, f] of [['pointermove', oyna], ['pointerup', son], ['pointercancel', son]]) t.removeEventListener(ad, f);
+      if (m.pointerId !== e.pointerId) return; tasiniyor = false; cancelAnimationFrame(kare); for (const [ad, f] of [['pointermove', oyna], ['pointerup', son], ['pointercancel', son]]) t.removeEventListener(ad, f);
       satir.classList.remove('suruklenen'); liste.classList.remove('siralaniyor'); l.forEach(s => { s.style.transform = ''; }); if (m.type === 'pointerup' && yeni !== eski) bitti(eski, yeni);
     };
-    t.addEventListener('pointermove', oyna); t.addEventListener('pointerup', son); t.addEventListener('pointercancel', son); kare = requestAnimationFrame(dongu);
-  });
+    t.addEventListener('pointermove', oyna); t.addEventListener('pointerup', son); t.addEventListener('pointercancel', son); yerlestir(); kare = requestAnimationFrame(dongu);
+  }
 }
 /* Bir hareketi taşır. Süper set bağı yan yanalığa bağlıdır: taşınanın eski bağları ve araya girdiği bağ kopar. */
 export function tasi(l, eski, yeni) {

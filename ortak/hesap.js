@@ -33,7 +33,7 @@ async function gonder(zorla) {
   const h = hesap(), c = icerik(); if (!h || !c.dolu) return h; const veri = await yedekKilitle(h.kasa, c.metin);
   const r = await cagir('yedek_yaz', { p_oturum: h.oturum, p_veri: veri, p_surum: h.surum, p_zorla: zorla }, { sure: 40000 }).catch(cikti);
   if (r.hata) { ekle({ cakisma: r.an, karar: true, sunucuAn: r.an }); return hesap(); }
-  ekle({ surum: r.surum, an: Date.now(), iz: await iz(c.oz), cakisma: null, karar: false }); yedekAlindi(); return hesap();
+  ekle({ surum: r.surum, an: Date.now(), iz: await iz(c.oz), cakisma: null, karar: false, acil: false }); yedekAlindi(); return hesap();
 }
 export async function yedektenDon() {
   const h = hesap(), r = await cagir('yedek_oku', { p_oturum: h.oturum }, { sure: 40000 }).catch(cikti); if (!r) throw new Error('Hesabında henüz yedek yok.');
@@ -41,10 +41,12 @@ export async function yedektenDon() {
   yedekUygula(yedekCoz(m)); ekle({ surum: r.surum, an: new Date(r.an).getTime(), iz: await iz(icerik().oz), cakisma: null, karar: false }); yedekAlindi();
 }
 // Açılışta ve öne gelince: bir şey değiştiyse ve son yedek 4 saatten eskiyse sessizce gönderir
-export function otomatikYedek(degisti = () => {}) {
-  const bak = async () => {
-    const h = hesap(); if (!h || !h.kodTamam || h.karar || h.kapali || Date.now() - (h.an || 0) < ARA) return;
-    try { if (h.iz && h.iz === await iz(icerik().oz)) return; await yedekle(); degisti(); } catch (e) { if (e.kod !== 'AG') console.error(e.message); if (e.kod === 'OTURUM_YOK') degisti(); }
-  };
-  setTimeout(bak, 2500); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') bak(); });
+async function bak(degisti = () => {}) {
+    const h = hesap(); if (!h || !h.kodTamam || h.karar || h.kapali || (!h.acil && Date.now() - (h.an || 0) < ARA)) return;
+    try { if (h.iz && h.iz === await iz(icerik().oz)) return void (h.acil && ekle({ acil: false })); await yedekle(); degisti(); } catch (e) { if (e.kod !== 'AG') console.error(e.message); if (e.kod === 'OTURUM_YOK') degisti(); }
 }
+export function otomatikYedek(degisti = () => {}) {
+  setTimeout(() => bak(degisti), 2500); window.addEventListener('online', () => bak(degisti)); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') bak(degisti); });
+}
+// Antrenman bitince beklemeden yedekler. İnternet yoksa işaret kalır, bağlanınca ya da sonraki açılışta gider
+export function simdiYedekle() { if (hesap()) { ekle({ acil: true }); bak(); } }

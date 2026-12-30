@@ -387,3 +387,7 @@ dialog::backdrop{background:rgb(59 33 48/.55)}
 .egz-tur span .emoji{width:44px;height:44px;padding:0;background:none!important;box-shadow:none!important;transform:none!important;font-size:2rem}
 @media(max-width:359px){.raf-oge{font-size:.8125rem}.tabak-bar .ana{padding:0 12px}}
 @media(max-width:359px){.egz-tur span{font-size:.75rem}#g-mutfak .d-ust h2{font-size:1.25rem}#g-mutfak .dilimli button{padding:0 4px}}
+
+/* Öğün ekle her telefonda alt menünün üstünde, kaydırmadan görünür */
+.ozet #ekle{margin:14px 0 18px}
+@media(max-height:620px){.sahne .soz{font-size:.9375rem;padding:8px 12px}.sahne .park{height:104px}.sahne .uzun.yuruyen{--boy:96px}#yenen{display:none}.ozet #ekle{margin:8px 0 14px;min-height:52px}}

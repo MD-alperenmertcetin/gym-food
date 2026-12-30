@@ -5,6 +5,7 @@ import { getAppSettings, playTimerBeep, sesHazirla } from './ayar.js';
 import { kaydet, seansKaydet, yarimSeansOku, yarimSeansSil, yarimSeansYaz } from './depo.js';
 import { S } from './durum.js';
 import { antrenmanAcik, renderView } from './gezinti.js';
+import { hafifKalan, hafifKilo, hafifSet } from './hafif.js';
 import { MUSCLE_LABELS } from './hareket-verisi.js';
 import { ADIMLAR, adimYaz, kasBilgisi, kiloAdimi } from './hareketler.js';
 import { hareketSec } from './hareketsec.js';
@@ -12,6 +13,7 @@ import { getExerciseHistoryStats } from './istatistik.js';
 import { kasModeli } from './kasmodeli.js';
 import { molaKopegi, molaSus, oneriKopegi, rekorAni, zorlukSorusu } from './kopek.js';
 import { clearPageIntervals, cpUid, escapeHtml, fmtTime, openImageModal, showAppToast, showConfirmModal } from './ortak.js';
+import { simdiYedekle } from '../../ortak/hesap.js';
 import { gunZamani } from '../../ortak/kopru.js';
 import { showWorkoutCompletionSummary } from './ozet.js';
 import { pencereAc, pencereKapat } from './pencere.js';
@@ -37,10 +39,16 @@ function durumKur(ex, idx) {
   return { id: ex.id, originalIdx: idx, name: ex.name, muscleKey: ex.muscleKey, secondaryMuscles: ex.secondaryMuscles, sr: ex.sr || `${ex.sets}x${defaultReps}`, defaultReps, rest: ex.rest || '90 sn', superset: Boolean(ex.superset),
     setsTotal: l.length, setsDone: l.filter(x => x.done).length, weight: w, restSeconds, timeLeft: restSeconds, timerRunning: false, targetEndTime: 0 };
 }
+// Hafif haftada setler azalır, kilo düşer; programdaki kilo antrenman bitince eski hâline döner
+function hafiflet(ex) {
+  const gunId = S.wmCurrentDayObj.id, son = getExerciseHistoryStats(ex.name).last?.weight || ex.weight; ex.asilKilo = ex.weight; if (ex.setsDone) return;
+  ex.setsTotal = hafifSet(ex.setsTotal); ex.sr = `${ex.setsTotal}x${ex.defaultReps}`; if (son > 0) ex.weight = hafifKilo(son, kiloAdimi(ex.name));
+  clearSetLogsForExercise(gunId, ex.originalIdx, ex); getSetLogs(gunId, ex.originalIdx, ex, ex.setsTotal, ex.weight, ex.defaultReps);
+}
 export function openWorkoutMode(dayObj) {
   clearPageIntervals(); sesHazirla();
   S.wmCurrentDayObj = dayObj; S.wmActiveIndex = 0; S.wmSessionNote = ''; S.wmGlobalStartTime = S.wmSon = Date.now();
-  S.wmState = dayObj.exercises.map(durumKur);
+  S.wmHafif = hafifKalan() > 0; S.wmState = dayObj.exercises.map(durumKur); if (S.wmHafif) S.wmState.forEach(hafiflet);
   ekraniAc(); sakla();
 }
 export function resumeActiveWorkout() {
@@ -49,7 +57,7 @@ export function resumeActiveWorkout() {
   yarimiKur(y); ekraniAc();
 }
 function yarimiKur(y) {
-  S.wmCurrentDayObj = y.dayObj; S.wmActiveIndex = Math.min(y.activeIndex || 0, y.state.length - 1); S.wmGlobalStartTime = y.startTime || Date.now(); S.wmSessionNote = y.sessionNote || '';
+  S.wmCurrentDayObj = y.dayObj; S.wmActiveIndex = Math.min(y.activeIndex || 0, y.state.length - 1); S.wmGlobalStartTime = y.startTime || Date.now(); S.wmSessionNote = y.sessionNote || ''; S.wmHafif = Boolean(y.hafif);
   S.wmState = y.state.map(ex => ({ ...ex, timerRunning: false, timeLeft: ex.restSeconds }));
   S.wmSon = sonAn(y);
 }
@@ -83,7 +91,7 @@ function ekraniAc() {
 function sakla(islem = true) {
   if (!antrenmanAcik()) return;
   if (islem) { const an = Date.now(); if (an - S.wmSon > ARA) S.wmGlobalStartTime += an - S.wmSon; S.wmSon = an; }
-  yarimSeansYaz({ dayObj: S.wmCurrentDayObj, activeIndex: S.wmActiveIndex, state: S.wmState, startTime: S.wmGlobalStartTime, son: S.wmSon, sessionNote: S.wmSessionNote });
+  yarimSeansYaz({ dayObj: S.wmCurrentDayObj, activeIndex: S.wmActiveIndex, state: S.wmState, startTime: S.wmGlobalStartTime, son: S.wmSon, sessionNote: S.wmSessionNote, hafif: S.wmHafif });
 }
 function setleriTemizle(gunId, state) {
   state.forEach(ex => {
@@ -172,9 +180,9 @@ function kartKur(ex, i) {
     q('.dots').replaceChildren(...s.slice(0, 12).map(x => { const n = document.createElement('span'); n.className = `set-dot${x.done ? ' filled' : ''}${x.type === 'W' ? ' isinma' : ''}`; if (x.done) n.textContent = `${tr(Number(x.w) || 0)}×${x.r}`; return n; }));
     q('.set-label').textContent = !sira ? 'Setler tamam ✓' : sira.type === 'W' ? `Isınma: ${tr(sira.w)} kg × ${sira.r} bitti` : `${no + 1}. seti bitir`;
     q('.set-btn').classList.toggle('complete', !sira); card.classList.toggle('bitti', !sira); if (sira) q('.kopek-soru').hidden = true;
-    hap.hidden = !eski || !sira; if (eski) { const w = Number(eski.w) || 0, ayni = w === ex.weight && Number(eski.r) === r; hap.innerHTML = `Geçen sefer ${sira?.type === 'W' ? '' : `${no + 1}. set `}<b>${tr(w)} kg × ${eski.r}</b>${ayni ? '' : '<span>Kullan</span>'}`; hap.disabled = ayni; hap.onclick = () => { kiloKoy(w); tekrarKoy(eski.r); }; }
+    hap.hidden = !eski || !sira || S.wmHafif; if (eski) { const w = Number(eski.w) || 0, ayni = w === ex.weight && Number(eski.r) === r; hap.innerHTML = `Geçen sefer ${sira?.type === 'W' ? '' : `${no + 1}. set `}<b>${tr(w)} kg × ${eski.r}</b>${ayni ? '' : '<span>Kullan</span>'}`; hap.disabled = ayni; hap.onclick = () => { kiloKoy(w); tekrarKoy(eski.r); }; }
     q('.pr-live-slot').innerHTML = hist.bestWeight > 0 && ex.weight > hist.bestWeight ? '<span class="pr-badge">★ Rekor</span>' : '';
-    oneriKopegi(q('.kopek-oneri'), { sinyal, son: hist.last?.weight || 0, enIyi: hist.bestWeight, agirlik: ex.weight, gizle: ex.setsDone > 0, adim: adim() }, kiloKoy);
+    oneriKopegi(q('.kopek-oneri'), { sinyal, son: hist.last?.weight || 0, enIyi: hist.bestWeight, agirlik: ex.weight, gizle: ex.setsDone > 0, adim: adim(), hafif: S.wmHafif }, kiloKoy);
     card.querySelectorAll('[data-adim]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.adim) === adim())));
     q('.wm-skip-btn').textContent = siradaki(i) === -1 ? 'Antrenmanı bitir' : 'Sonraki hareket';
     if (detayDa) detay?.refresh(); ilerlemeYaz();
@@ -285,7 +293,7 @@ export function akisiAc() {
   }
   // Henüz başlanmamış hareketin önüne çekilen hareket, sıradaki hareket olur
   siralanabilir(liste, (eski, yeni) => yeniSira(() => { const h = S.wmState[eski], a = S.wmState[S.wmActiveIndex]; tasi(S.wmState, eski, yeni); return !a.setsDone && h.setsDone < h.setsTotal && S.wmState.indexOf(h) < S.wmState.indexOf(a) ? h : a; }), govde);
-  govde.append(Object.assign(document.createElement('p'), { className: 'akis-not', textContent: 'Sırayı değiştirmek için sağdaki üç çizgiyi basılı tutup sürükle.' }), liste, alt); ciz();
+  govde.append(Object.assign(document.createElement('p'), { className: 'akis-not', textContent: 'Sırayı değiştirmek için üç çizgiye basılı tut, satır kalkınca sürükle.' }), liste, alt); ciz();
 }
 // Programdaki asıl gün; yarım kalan antrenmanda dayObj kopya olduğu için kimlikle aranır
 const programGunu = () => S.veri.saved_programs.flatMap(p => p.days || []).find(d => d.id === S.wmCurrentDayObj.id && d.exercises?.every(e => e.id !== undefined));
@@ -330,11 +338,12 @@ function bitir(not = '') {
   const gun = S.wmCurrentDayObj, exercises = S.wmState.map(s => summarizeExerciseForHistory(s.name, getSetLogs(gun.id, s.originalIdx, s, s.setsTotal, s.weight, s.defaultReps), s.weight, s.setsTotal, getExNote(gun.id, s.originalIdx, s))).filter(s => s.sets > 0);
   const an = bitisAni(), entry = exercises.length ? {
     dayLabel: gun.name || gun.title || gun.shortLabel || 'Antrenman', dateStr: gunZamani(an).toLocaleDateString('tr-TR'), exercises, duration: fmtTime(gecenSn()),
-    totalVolume: Math.round(exercises.reduce((n, e) => n + (e.volume || 0), 0)), cardio: gun.cardio || null, note: not || ''
+    totalVolume: Math.round(exercises.reduce((n, e) => n + (e.volume || 0), 0)), cardio: gun.cardio || null, note: not || '', ...(S.wmHafif ? { hafif: true } : {})
   } : null;
   if (entry && !seansKaydet(entry, an).ok) { S.wmSessionNote = not; return; } // kaydedilemezse ekran açık kalır, setler silinmez
   clearInterval(S.wmGlobalTimerInterval); S.wmGlobalTimerInterval = null; kartlar.forEach(k => k.durdur()); kartlar = []; $('wm-track').replaceChildren();
-  setleriTemizle(gun.id, S.wmState); yarimSeansSil(); kaydet();
+  if (S.wmHafif) S.wmState.forEach(x => { if (x.asilKilo) setWeight(gun.id, x.originalIdx, x, x.asilKilo); });
+  setleriTemizle(gun.id, S.wmState); yarimSeansSil(); kaydet(); if (entry) simdiYedekle();
   $('workout-mode-screen').style.display = 'none'; ekraniBirak();
   if (entry) { showWorkoutCompletionSummary(entry, exercises.filter(e => e.isPR).length, an); return; }
   $('app-screen').style.display = 'block'; showAppToast('Set yapılmadığı için antrenman kaydedilmedi.'); renderView();

@@ -45,7 +45,7 @@ export function temizSeans(r) {
     id: kimlik(r.id, true), created_at: an.toISOString(),
     workout_data: {
       dayLabel: yazi(w.dayLabel, 80, 'Antrenman'), dateStr: yazi(w.dateStr, 20), duration: /^[\d:]{1,9}$/.test(w.duration) ? w.duration : '',
-      totalVolume: sayi(w.totalVolume, 0, 1e6), cardio: temizKardiyo(w.cardio), note: yazi(w.note, 2000),
+      totalVolume: sayi(w.totalVolume, 0, 1e6), cardio: temizKardiyo(w.cardio), note: yazi(w.note, 2000), ...(w.hafif ? { hafif: true } : {}),
       exercises: w.exercises.filter(x => nesne(x) && x.name).slice(0, 60).map(x => ({
         name: yazi(x.name, 90), sets: sayi(x.sets, 0, 100), setsTotal: sayi(x.setsTotal, 0, 100), weight: sayi(x.weight, 0, 2000), repsAvg: sayi(x.repsAvg, 0, 1000),
         est1RM: sayi(x.est1RM, 0, 3000), volume: sayi(x.volume, 0, 1e6), rpe: bosOlur(x.rpe, 0, 10) || null, rir: bosOlur(x.rir, 0, 10) === '' ? null : bosOlur(x.rir, 0, 10),
@@ -73,6 +73,7 @@ export function temizDurum(d) {
     __meta_movement_overrides: esle(d.__meta_movement_overrides, (n) => yazi(n, 20)),
     __meta_coach_preferences: nesne(d.__meta_coach_preferences) ? { goal: yazi(d.__meta_coach_preferences.goal, 20), equipment: yazi(d.__meta_coach_preferences.equipment, 20), level: yazi(d.__meta_coach_preferences.level, 10), trainingDays: sayi(d.__meta_coach_preferences.trainingDays, 1, 7, 4) } : undefined,
     __meta_readiness: esle(d.__meta_readiness, (r) => (nesne(r) && GUN.test(r.date) ? { date: r.date, sleepHours: sayi(r.sleepHours, 0, 24), fatigue: sayi(r.fatigue, 1, 5, 3), soreness: sayi(r.soreness, 1, 5, 3), motivation: sayi(r.motivation, 1, 5, 3) } : undefined)),
+    __meta_hafif: nesne(d.__meta_hafif) ? { ...(GUN.test(d.__meta_hafif.bas) ? { bas: d.__meta_hafif.bas, bitti: Boolean(d.__meta_hafif.bitti) } : {}), ...(GUN.test(d.__meta_hafif.sus) ? { sus: d.__meta_hafif.sus } : {}) } : undefined,
     __meta_weekly_schedule: dizi(d.__meta_weekly_schedule, (x) => ({ weekday: sayi(x.weekday, 0, 6), programId: yazi(x.programId, 60), dayId: yazi(x.dayId, 60) })),
     __meta_body_metrics: dizi(d.__meta_body_metrics, temizOlcum), __meta_custom_exercises: dizi(d.__meta_custom_exercises, temizHareket),
     __meta_program_versions: esle(d.__meta_program_versions, (l) => dizi(l, (v) => { const program = temizProgram(v.program, { kimlikKoru: true }); return program && { id: kimlik(v.id, true), label: yazi(v.label, 70), createdAt: yazi(v.createdAt, 30), program }; })),

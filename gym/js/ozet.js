@@ -24,7 +24,7 @@ export function showWorkoutCompletionSummary(entry, rekor, an = Date.now()) { //
   const kopek = ozetKopegi(entry, rekor); if (kopek) e.append(kopek);
   e.append(oge('div', 'ozet-sayilar', sayilar.map(([ad, d]) => `<div><b>${d}</b><span>${ad}</span></div>`).join('')));
   // Aynı günün önceki antrenmanıyla kıyas; yalnız artış söylenir
-  const once = S.gecmis.find(r => r.workout_data !== entry && r.workout_data.dayLabel === entry.dayLabel), fark = once ? entry.totalVolume - rowMetrics(once).volume : 0;
+  const once = S.gecmis.find(r => r.workout_data !== entry && !r.workout_data.hafif && r.workout_data.dayLabel === entry.dayLabel), fark = once ? entry.totalVolume - rowMetrics(once).volume : 0;
   if (fark > 50) e.append(oge('p', 'ozet-kiyas', `Geçen ${escapeHtml(entry.dayLabel)} antrenmanından <b>${tr(Math.round(fark))} kg</b> fazla kaldırdın.`));
   const kas = kasSetleri(entry.exercises, calismaSeti);
   if (Object.keys(kas).length) { const k = oge('section', 'kas-karti', `<h3>${bugunku ? 'Bugün bunlar' : 'Bunlar'} çalıştı</h3>`); k.append(kasModeli(oranla(kas)), oge('p', 'not', `En çok ${kasAdlari(kas)}`)); e.append(k); }

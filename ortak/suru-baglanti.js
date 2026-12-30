@@ -23,6 +23,8 @@ export function anahtarlariEkle(l) { const x = oku(), gelen = new Map(l.map((u) 
 
 const REKOR = 'gym-food-suru-rekor'; export const rekorAdiAcik = () => localStorage.getItem(REKOR) === '1', rekorAdiYaz = (x) => localStorage.setItem(REKOR, x ? '1' : '0');
 const benim = (u) => bildigim(gunOzetleri({ food: foodOku(), gecmis: gymOku().gecmis, bugun: H.gunAnahtari(), rekorAdi: rekorAdiAcik() }), u.gonderilen);
+// Mesajın tamamı yapıştırılsa da içindeki kodu bulur
+export const davetKodu = (metin) => (String(metin).match(/kodu?:\s*((?:[0-9a-z]{4}[-–]?){2,5})/i)?.[1] ?? String(metin)).replace(/[^0-9a-z]/gi, '').toUpperCase(), davetGecerli = (kod) => [8, 20].includes(kod.length);
 const yeniAnahtar = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 const yeniUye = (anahtar, sir) => { const x = oku(); yaz({ liste: [...x.liste, { anahtar, sir }], secili: anahtar }); return getir(anahtar); };
 const sinir = () => { if (oku().liste.length >= EN_COK_SURU) throw Object.assign(new Error(`En çok ${EN_COK_SURU} sürüde olabilirsin.`), { kod: 'COK' }); };

@@ -1,5 +1,6 @@
 // Gelişim: tek soru, "ilerliyor muyum?" Üstte köpeğin yorumu, altında rekorlar, kaslar ve geçmiş
 import { renderMovementPanel } from './analiz.js';
+import { aylikOzet } from './aylik.js';
 import { seansSil } from './depo.js';
 import { S } from './durum.js';
 import { sayfayaGit } from './gezinti.js';
@@ -27,7 +28,8 @@ function yorumlar() {
   const iyi = hareketler.find(h => h.oran >= .03 && h.kg > 0), kotu = hareketler.findLast(h => h.oran <= -.05);
   if (iyi) l.push(['ilerleme', iyi.ad, tr(iyi.kg)]);
   const set = (a, b) => S.gecmis.reduce((n, r) => { const g = (simdi - new Date(r.created_at)) / GUN_MS; return g >= a && g < b ? n + rowMetrics(r).sets : n; }, 0), bu = set(0, 7), once = set(7, 14);
-  if (once >= 8 && bu >= once * 1.4) l.push(['cokArtti', once, bu]);
+  const hafifti = S.gecmis.some(r => r.workout_data.hafif && (simdi - new Date(r.created_at)) / GUN_MS < 14); // hafif haftadan dönüş sıçrama sayılmaz
+  if (!hafifti && once >= 8 && bu >= once * 1.4) l.push(['cokArtti', once, bu]);
   const gun = new Set(recentRows(14).map(x => getLocalDateKey(gunZamani(x.date)))).size, { sets: kas, taninmayan } = aggregateMuscleVolume(14), eksik = taninmayan.length ? null : ['sirt', 'gogus', 'quad', 'hamstring', 'omuz', 'kalca', 'karin'].find(k => !kas[k]);
   if (gun >= 3 && eksik) l.push(['eksikKas', MUSCLE_LABELS[eksik]]);
   const ort = new Set(recentRows(28).map(x => getLocalDateKey(gunZamani(x.date)))).size / 4, hedef = getCoachPreferences().trainingDays;
@@ -142,7 +144,7 @@ export function renderGelisim() {
   if (S.gecmis.length) {
     const bu = topla(bas, Infinity), once = topla(bas - 7 * GUN_MS, bas), kutu = oge('section', undefined, 'hafta-ozeti');
     kutu.innerHTML = [['antrenman', bu.seans, once.seans], ['set', bu.set, once.set], ['ton', bu.ton, once.ton]].map(([ad, a, b]) => `<div><b>${tr(a)}</b><span>${ad}</span><small>önceki ${tr(b)}</small></div>`).join('');
-    sayfa.append(oge('h2', 'Bu hafta'), kutu);
+    const ay = oge('button', 'Aylık özetini gör', 'bugun-ikinci'); ay.type = 'button'; ay.onclick = () => aylikOzet(); sayfa.append(oge('h2', 'Bu hafta'), kutu, ay);
   }
   const sekme = oge('div', undefined, 'sekmeler'); sekme.setAttribute('role', 'tablist');
   Object.entries(BOLUM).forEach(([k, ad]) => { const b = oge('button', ad); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(S.historySubTab === k)); b.onclick = () => { S.historySubTab = k; const yer = window.scrollY; renderGelisim(); window.scrollTo(0, yer); }; sekme.append(b); });
